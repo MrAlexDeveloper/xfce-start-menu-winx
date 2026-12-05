@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 22:00+0500\n"
-"PO-Revision-Date: 2026-11-21 11:50+0500\n"
+"POT-Creation-Date: 2026-12-05 13:31+0500\n"
+"PO-Revision-Date: 2026-12-05 11:20+0300\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -17,178 +17,215 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/start-menu-app-constants.py:249 src/start-menu-app-constants.py:265
+#: src/start-menu-app-constants.py:220 src/start-menu-app-window.py:660
+#: src/sys_winx_menu.py:221 src/sys_winx_menu.py:222
+msgid "Sign out"
+msgstr "Выход"
+
+#: src/start-menu-app-constants.py:221 src/sys_actions.py:137
+#: src/sys_actions.py:140 src/sys_winx_menu.py:223
+msgid "Sleep"
+msgstr "Сон"
+
+#: src/start-menu-app-constants.py:222 src/sys_actions.py:145
+#: src/sys_actions.py:148 src/sys_winx_menu.py:224
+msgid "Hibernate"
+msgstr "Гибернация"
+
+#: src/start-menu-app-constants.py:223 src/sys_actions.py:153
+#: src/sys_actions.py:156 src/sys_winx_menu.py:225
+msgid "Restart"
+msgstr "Перезагрузка"
+
+#: src/start-menu-app-constants.py:224 src/sys_winx_menu.py:226
+msgid "Shutdown"
+msgstr "Выключить"
+
+#: src/start-menu-app-constants.py:277 src/start-menu-app-constants.py:292
 msgid "Small"
-msgstr ""
+msgstr "Мелкий"
 
-#: src/start-menu-app-constants.py:250 src/start-menu-app-constants.py:259
-#: src/start-menu-app-constants.py:266
+#: src/start-menu-app-constants.py:278 src/start-menu-app-constants.py:286
+#: src/start-menu-app-constants.py:293
 msgid "Normal"
-msgstr ""
+msgstr "Нормальный"
 
-#: src/start-menu-app-constants.py:251 src/start-menu-app-constants.py:267
+#: src/start-menu-app-constants.py:279 src/start-menu-app-constants.py:294
 msgid "Large"
-msgstr ""
+msgstr "Большой"
 
-#: src/start-menu-app-constants.py:252 src/start-menu-app-constants.py:268
+#: src/start-menu-app-constants.py:280 src/start-menu-app-constants.py:295
 msgid "Huge"
-msgstr ""
+msgstr "Огромный"
 
-#: src/start-menu-app-constants.py:258
+#: src/start-menu-app-constants.py:285
 msgid "Tight"
-msgstr ""
+msgstr "Плотно"
 
-#: src/start-menu-app-constants.py:260
+#: src/start-menu-app-constants.py:287
 msgid "Relaxed"
-msgstr ""
+msgstr "Свободно"
 
-#: src/start-menu-app-constants.py:261
+#: src/start-menu-app-constants.py:288
 msgid "Wide"
-msgstr ""
+msgstr "Широко"
 
 #: src/start-menu-app-data.py:60
 msgid "Path not found"
 msgstr "Путь не найден"
 
-#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:566
+#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:999
 msgid "File:"
 msgstr "Файл:"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:567
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1000
 msgid "Categories:"
-msgstr ""
+msgstr "Категории:"
 
 #: src/start-menu-app-pinned.py:40
 msgid "Pinned"
-msgstr ""
+msgstr "Закреплено"
 
-#: src/start-menu-app-pinned.py:56
+#: src/start-menu-app-pinned.py:58
 msgid "No pinned apps yet (right-click an app to pin)"
-msgstr ""
+msgstr "Нет закреплённых приложений (ПКМ по приложению, чтобы закрепить)"
 
-#: src/start-menu-app-pinned.py:266 src/start-menu-app-window.py:683
+#: src/start-menu-app-pinned.py:268 src/start-menu-app-window.py:1122
 msgid "Unpin from top"
-msgstr ""
+msgstr "Открепить"
 
-#: src/start-menu-app-pinned.py:273
+#: src/start-menu-app-pinned.py:275
 msgid "Move left"
-msgstr ""
+msgstr "Переместить влево"
 
-#: src/start-menu-app-pinned.py:277
+#: src/start-menu-app-pinned.py:279
 msgid "Move right"
-msgstr ""
-
-#: src/start-menu-app-window.py:104
-msgid "Icon size"
-msgstr ""
+msgstr "Переместить вправо"
 
 #: src/start-menu-app-window.py:122
+msgid "Icon size"
+msgstr "Размер значков"
+
+#: src/start-menu-app-window.py:133
 msgid "Item spacing"
-msgstr ""
+msgstr "Интервал элементов"
 
-#: src/start-menu-app-window.py:140
+#: src/start-menu-app-window.py:144
 msgid "Label size"
-msgstr ""
+msgstr "Размер подписей"
 
-#: src/start-menu-app-window.py:206
-msgid "Search for apps..."
-msgstr ""
+#: src/start-menu-app-window.py:154
+msgid "Show power buttons"
+msgstr "Показывать кнопки питания"
 
-#: src/start-menu-app-window.py:212
-msgid "Appearance settings"
-msgstr ""
+#: src/start-menu-app-window.py:159
+msgid "Confirm power actions"
+msgstr "Спрашивать при выходе"
+
+#: src/start-menu-app-window.py:224
+msgid "View: Category"
+msgstr "Вид: Категории"
+
+#: src/start-menu-app-window.py:225
+msgid "View: Category (Grid)"
+msgstr "Вид: Категории (сетка)"
+
+#: src/start-menu-app-window.py:226 src/start-menu-app-window.py:230
+msgid "View: List 1"
+msgstr "Вид: Список 1"
+
+#: src/start-menu-app-window.py:227
+msgid "View: List 2"
+msgstr "Вид: Список 2"
+
+#: src/start-menu-app-window.py:228
+msgid "View: Grid"
+msgstr "Вид: Сетка"
 
 #: src/start-menu-app-window.py:250
+msgid "Search for apps..."
+msgstr "Поиск приложений..."
+
+#: src/start-menu-app-window.py:256
+msgid "Appearance settings"
+msgstr "Настройки внешнего вида"
+
+#: src/start-menu-app-window.py:286
 msgid "Back to categories"
-msgstr ""
+msgstr "Назад к категориям"
 
-#: src/start-menu-app-window.py:264 src/start-menu-app-window.py:472
-#: src/start-menu-app-window.py:635 src/start-menu-app-window.py:648
-#: src/start-menu-app-window.py:962
+#: src/start-menu-app-window.py:301 src/start-menu-app-window.py:557
+#: src/start-menu-app-window.py:1071 src/start-menu-app-window.py:1086
+#: src/start-menu-app-window.py:1414
 msgid "All"
-msgstr ""
+msgstr "Все"
 
-#: src/start-menu-app-window.py:287 src/start-menu-app-window.py:475
-msgid "View: Category"
-msgstr ""
-
-#: src/start-menu-app-window.py:288 src/start-menu-app-window.py:293
-#: src/start-menu-app-window.py:477 src/start-menu-app-window.py:480
-msgid "View: List 1"
-msgstr ""
-
-#: src/start-menu-app-window.py:289 src/start-menu-app-window.py:478
-msgid "View: List 2"
-msgstr ""
-
-#: src/start-menu-app-window.py:290 src/start-menu-app-window.py:476
-msgid "View: Grid"
-msgstr ""
-
-#: src/start-menu-app-window.py:319
-#, fuzzy
+#: src/start-menu-app-window.py:360
 msgid "Application"
-msgstr "Меню приложений"
+msgstr "Приложение"
 
-#: src/start-menu-app-window.py:344
+#: src/start-menu-app-window.py:385
 msgid "Categories"
-msgstr ""
+msgstr "Категории"
 
-#: src/start-menu-app-window.py:442
+#: src/start-menu-app-window.py:525
 msgid "Category"
-msgstr ""
+msgstr "Категории"
 
-#: src/start-menu-app-window.py:443
+#: src/start-menu-app-window.py:526
+msgid "Category (Grid)"
+msgstr "Категории (сетка)"
+
+#: src/start-menu-app-window.py:527
 msgid "Grid"
-msgstr ""
+msgstr "Сетка"
 
-#: src/start-menu-app-window.py:444
+#: src/start-menu-app-window.py:528
 msgid "List 1"
-msgstr ""
+msgstr "Список 1"
 
-#: src/start-menu-app-window.py:445
+#: src/start-menu-app-window.py:529
 msgid "List 2"
-msgstr ""
+msgstr "Список 2"
 
-#: src/start-menu-app-window.py:642
-#, fuzzy
+#: src/start-menu-app-window.py:1080
 msgid "Search results"
-msgstr "Поиск"
+msgstr "Результаты поиска"
 
-#: src/start-menu-app-window.py:683
+#: src/start-menu-app-window.py:1122
 msgid "Pin to top"
-msgstr ""
+msgstr "Закрепить сверху"
 
-#: src/start-menu-app-window.py:690
+#: src/start-menu-app-window.py:1129
 msgid "Move to category:"
-msgstr ""
+msgstr "Переместить в категорию:"
 
-#: src/start-menu-app-window.py:706
+#: src/start-menu-app-window.py:1145
 msgid "Reset to automatic"
-msgstr ""
+msgstr "Сбросить на автоматическую"
 
-#: src/start-menu-sys.py:31
+#: src/start-menu-sys.py:171
 msgid "Left-click"
-msgstr "Left-click"
+msgstr "ЛКМ"
 
-#: src/start-menu-sys.py:31
+#: src/start-menu-sys.py:171
 msgid "Applications Menu"
 msgstr "Меню приложений"
 
-#: src/start-menu-sys.py:32 src/start-menu-sys.py:33
+#: src/start-menu-sys.py:172 src/start-menu-sys.py:173
 msgid "Right-click"
-msgstr "Right-click"
+msgstr "ПКМ"
 
-#: src/start-menu-sys.py:32 src/sys_actions.py:51 src/sys_actions.py:81
-#: src/sys_actions.py:356 src/sys_shortcuts.py:153
+#: src/start-menu-sys.py:172 src/sys_actions.py:42 src/sys_actions.py:72
+#: src/sys_actions.py:471 src/sys_shortcuts.py:171
 msgid "System Menu"
 msgstr "Системное меню"
 
-#: src/start-menu-sys.py:33
+#: src/start-menu-sys.py:173
 msgid "Panel Preferences"
-msgstr "Настройки панели"
+msgstr "Параметры панели"
 
-#: src/sys_actions.py:52
+#: src/sys_actions.py:43
 #, python-brace-format
 msgid ""
 "Failed to execute command '{cmd}':\n"
@@ -197,7 +234,7 @@ msgstr ""
 "Не удалось выполнить команду «{cmd}»:\n"
 "{err}"
 
-#: src/sys_actions.py:73
+#: src/sys_actions.py:64
 #, python-brace-format
 msgid ""
 "Application '{bin}' is not installed.\n"
@@ -206,15 +243,63 @@ msgstr ""
 "Приложение «{bin}» не установлено.\n"
 "Установить пакет «{pkg}» сейчас?"
 
-#: src/sys_actions.py:86
+#: src/sys_actions.py:77
 msgid "Installation complete. You can close this terminal."
 msgstr "Установка завершена. Вы можете закрыть этот терминал."
 
-#: src/sys_actions.py:87
+#: src/sys_actions.py:78
 msgid "Installation failed! You can close this terminal."
 msgstr "Ошибка установки! Вы можете закрыть этот терминал."
 
-#: src/sys_actions.py:172
+#: src/sys_actions.py:129 src/sys_actions.py:132
+msgid "Log Out"
+msgstr "Выйти"
+
+#: src/sys_actions.py:130
+msgid "Log out of the current session?"
+msgstr "Завершить текущий сеанс?"
+
+#: src/sys_actions.py:131
+msgid "All open applications will be closed."
+msgstr "Все открытые приложения будут закрыты."
+
+#: src/sys_actions.py:138
+msgid "Put the computer to sleep?"
+msgstr "Перевести компьютер в спящий режим?"
+
+#: src/sys_actions.py:139
+msgid "The session will remain in memory with minimal power consumption."
+msgstr "Сеанс останется в памяти с минимальным энергопотреблением."
+
+#: src/sys_actions.py:146
+msgid "Hibernate the computer?"
+msgstr "Перевести компьютер в режим гибернации?"
+
+#: src/sys_actions.py:147
+msgid "The current session will be saved to disk and power turned off."
+msgstr "Текущий сеанс будет сохранён на диск, а питание отключено."
+
+#: src/sys_actions.py:154
+msgid "Restart the computer?"
+msgstr "Перезагрузить компьютер?"
+
+#: src/sys_actions.py:155 src/sys_actions.py:163
+msgid "All unsaved changes in open applications will be lost."
+msgstr "Все несохранённые изменения в открытых приложениях будут потеряны."
+
+#: src/sys_actions.py:161 src/sys_actions.py:164
+msgid "Shut Down"
+msgstr "Выключить"
+
+#: src/sys_actions.py:162
+msgid "Shut down the computer?"
+msgstr "Выключить компьютер?"
+
+#: src/sys_actions.py:224 src/sys_actions.py:288 src/sys_cmd.py:146
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/sys_actions.py:287
 #, python-brace-format
 msgid ""
 "Continue with\n"
@@ -223,11 +308,7 @@ msgstr ""
 "Продолжить с\n"
 "{cmd}"
 
-#: src/sys_actions.py:173 src/sys_cmd.py:146
-msgid "Cancel"
-msgstr "Отмена"
-
-#: src/sys_actions.py:189
+#: src/sys_actions.py:304
 #, python-brace-format
 msgid ""
 "Command '{bin}' is not installed on your system, and package '{pkg}' was not "
@@ -242,11 +323,11 @@ msgstr ""
 "Проверьте значения 'cmd' и 'pkg' для «{key}» в файле:\n"
 "{path}"
 
-#: src/sys_actions.py:193 src/sys_actions.py:350 src/sys_actions.py:372
+#: src/sys_actions.py:308 src/sys_actions.py:465 src/sys_actions.py:487
 msgid "System Menu — Configuration Error"
 msgstr "Системное меню — ошибка конфигурации"
 
-#: src/sys_actions.py:230
+#: src/sys_actions.py:345
 #, python-brace-format
 msgid ""
 "Check file:\n"
@@ -261,7 +342,7 @@ msgstr ""
 "(или удалите файл, чтобы восстановить настройки по умолчанию)\n"
 "\n"
 
-#: src/sys_actions.py:248
+#: src/sys_actions.py:363
 #, python-brace-format
 msgid ""
 "Failed to read file:\n"
@@ -274,7 +355,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/sys_actions.py:263
+#: src/sys_actions.py:378
 #, python-brace-format
 msgid ""
 "JSON syntax error in configuration file (line {line}, column {col}):\n"
@@ -290,7 +371,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:267
+#: src/sys_actions.py:382
 #, python-brace-format
 msgid ""
 "Configuration error:\n"
@@ -303,7 +384,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:283
+#: src/sys_actions.py:398
 #, python-brace-format
 msgid ""
 "Empty command specified for menu item '{key}'.\n"
@@ -316,7 +397,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:297
+#: src/sys_actions.py:412
 #, python-brace-format
 msgid ""
 "Invalid command ('cmd') for menu item '{key}'.\n"
@@ -329,7 +410,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:307
+#: src/sys_actions.py:422
 #, python-brace-format
 msgid ""
 "Invalid package name ('pkg') for menu item '{key}'.\n"
@@ -342,7 +423,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:325
+#: src/sys_actions.py:440
 #, python-brace-format
 msgid ""
 "Invalid configuration format for menu item '{key}'.\n"
@@ -355,7 +436,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:356
+#: src/sys_actions.py:471
 msgid ""
 "No suitable application.\n"
 "Under developing..."
@@ -363,7 +444,7 @@ msgstr ""
 "Подходящее приложение не найдено.\n"
 "Функция в разработке..."
 
-#: src/sys_actions.py:367
+#: src/sys_actions.py:482
 #, python-brace-format
 msgid ""
 "Invalid command syntax for menu item '{key}'.\n"
@@ -381,7 +462,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:138 src/sys_cmd.py:147 src/sys_cmd.py:334
-#: src/sys_winx_menu.py:204
+#: src/sys_winx_menu.py:219
 msgid "Run"
 msgstr "Выполнить"
 
@@ -398,118 +479,100 @@ msgstr "Команда... (Tab для автодополнения)"
 msgid "Failed to run '{cmd}'"
 msgstr "Не удалось запустить «{cmd}»"
 
-#: src/sys_shortcuts.py:151
+#: src/sys_shortcuts.py:169
 msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "Обнаружено несоответствие сочетаний клавиш для Xfce Start Menu."
 
-#: src/sys_shortcuts.py:156
+#: src/sys_shortcuts.py:174
 msgid ""
 "Fix incompatible shortcuts now?\n"
+"\n"
 "If left as is, system menu hotkeys may work unstably.\n"
+"\n"
 "You can also review them manually in: Settings → Keyboard → Application "
 "Shortcuts.\n"
 "\n"
+"\n"
 msgstr ""
 "Исправить несовместимые сочетания клавиш сейчас?\n"
+"\n"
 "Если оставить как есть, горячие клавиши системного меню могут работать "
 "нестабильно.\n"
+"\n"
 "Вы также можете проверить их вручную в разделе: Настройки → Клавиатура → "
 "Комбинации клавиш.\n"
 "\n"
+"\n"
 
-#: src/sys_shortcuts.py:163
+#: src/sys_shortcuts.py:181
 msgid "Leave as is"
 msgstr "Оставить как есть"
 
-#: src/sys_shortcuts.py:164
+#: src/sys_shortcuts.py:182
 msgid "Open Keyboard..."
 msgstr "Открыть настройки клавиатуры..."
 
-#: src/sys_shortcuts.py:165
+#: src/sys_shortcuts.py:183
 msgid "Fix now"
 msgstr "Исправить сейчас"
 
-#: src/sys_winx_menu.py:188
+#: src/sys_winx_menu.py:203
 msgid "Installed apps"
 msgstr "Установленные приложения"
 
-#: src/sys_winx_menu.py:189
+#: src/sys_winx_menu.py:204
 msgid "Power Options"
 msgstr "Электропитание"
 
-#: src/sys_winx_menu.py:190
+#: src/sys_winx_menu.py:205
 msgid "Event Viewer"
 msgstr "Просмотр событий"
 
-#: src/sys_winx_menu.py:191
+#: src/sys_winx_menu.py:206
 msgid "System"
 msgstr "Система"
 
-#: src/sys_winx_menu.py:192
+#: src/sys_winx_menu.py:207
 msgid "Device Manager"
 msgstr "Диспетчер устройств"
 
-#: src/sys_winx_menu.py:193
+#: src/sys_winx_menu.py:208
 msgid "Network Connections"
 msgstr "Сетевые подключения"
 
-#: src/sys_winx_menu.py:194
+#: src/sys_winx_menu.py:209
 msgid "Disk Management"
-msgstr "Управление дисками"
+msgstr "Диски"
 
-#: src/sys_winx_menu.py:195
+#: src/sys_winx_menu.py:210
 msgid "Computer Management"
 msgstr "Управление компьютером"
 
-#: src/sys_winx_menu.py:197
+#: src/sys_winx_menu.py:212
 msgid "Terminal"
 msgstr "Терминал"
 
-#: src/sys_winx_menu.py:198
+#: src/sys_winx_menu.py:213
 msgid "Terminal (Admin)"
 msgstr "Терминал (администратор)"
 
-#: src/sys_winx_menu.py:200
+#: src/sys_winx_menu.py:215
 msgid "Task Manager"
 msgstr "Диспетчер задач"
 
-#: src/sys_winx_menu.py:201
+#: src/sys_winx_menu.py:216
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/sys_winx_menu.py:202
+#: src/sys_winx_menu.py:217
 msgid "File Explorer"
 msgstr "Файловый менеджер"
 
-#: src/sys_winx_menu.py:203
+#: src/sys_winx_menu.py:218
 msgid "Search"
 msgstr "Поиск"
 
-#: src/sys_winx_menu.py:206
-msgid "Shutdown or sign out"
-msgstr "Завершение работы или выход"
-
-#: src/sys_winx_menu.py:207
-msgid "Sign out"
-msgstr "Выход"
-
-#: src/sys_winx_menu.py:208
-msgid "Sleep"
-msgstr "Сон"
-
-#: src/sys_winx_menu.py:209
-msgid "Hibernate"
-msgstr "Гибернация"
-
-#: src/sys_winx_menu.py:210
-msgid "Shutdown"
-msgstr "Завершение работы"
-
-#: src/sys_winx_menu.py:211
-msgid "Restart"
-msgstr "Перезагрузка"
-
-#: src/sys_winx_menu.py:213
+#: src/sys_winx_menu.py:228
 msgid "Desktop"
 msgstr "Рабочий стол"
 
@@ -520,18 +583,3 @@ msgstr "Меню Пуск"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "Пользовательское меню «Пуск» и системное меню Win+X"
-
-#~ msgid "Lock Screen"
-#~ msgstr "Блокировка экрана"
-
-#~ msgid "Log Out"
-#~ msgstr "Завершить сеанс"
-
-#~ msgid "Suspend"
-#~ msgstr "Ждущий режим"
-
-#~ msgid "ShutDown"
-#~ msgstr "Выключение"
-
-#~ msgid "No ID"
-#~ msgstr "Нет ID"

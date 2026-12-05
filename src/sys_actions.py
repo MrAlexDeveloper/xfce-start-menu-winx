@@ -13,11 +13,7 @@ from gi.repository import Gtk
 from gi.repository import Gtk, Wnck
 
 from sys_cmd import show_run_dialog
-
-try:
-    _ = gettext.translation("xfce-start-menu", "/usr/share/locale").gettext
-except Exception:
-    _ = lambda s: s
+from sys_i18n import _
 
 
 def toggle_show_desktop():
@@ -91,7 +87,6 @@ def _ask_and_install(binary, pkg):
         run_command(f"xfce4-terminal --hold -e {shlex.quote(term_cmd)}")
 
 
-
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "xfce-start-menu")
 WINX_COMMANDS_FILE = os.path.join(CONFIG_DIR, "winx_commands.json")
 
@@ -126,6 +121,131 @@ DEFAULT_WINX_COMMANDS = {
     "reboot":           {"cmd": "xfce4-session-logout --reboot", "pkg": "xfce4-session"},
     "desktop":          {"cmd": "@builtin:desktop", "pkg": None},
 }
+
+GEOMETRY_FILE = os.path.join(CONFIG_DIR, "geometry.json")
+
+POWER_ACTION_DIALOGS = {
+    "logout": (
+        _("Log Out"),
+        _("Log out of the current session?"),
+        _("All open applications will be closed."),
+        _("Log Out"),
+        "system-log-out",
+        False,
+    ),
+    "suspend": (
+        _("Sleep"),
+        _("Put the computer to sleep?"),
+        _("The session will remain in memory with minimal power consumption."),
+        _("Sleep"),
+        "system-suspend",
+        False,
+    ),
+    "hibernate": (
+        _("Hibernate"),
+        _("Hibernate the computer?"),
+        _("The current session will be saved to disk and power turned off."),
+        _("Hibernate"),
+        "system-suspend-hibernate",
+        False,
+    ),
+    "reboot": (
+        _("Restart"),
+        _("Restart the computer?"),
+        _("All unsaved changes in open applications will be lost."),
+        _("Restart"),
+        "system-reboot",
+        True,
+    ),
+    "halt": (
+        _("Shut Down"),
+        _("Shut down the computer?"),
+        _("All unsaved changes in open applications will be lost."),
+        _("Shut Down"),
+        "system-shutdown",
+        True,
+    ),
+}
+
+
+def confirm_power_action(action_key):
+    """Показывает аккуратный диалог подтверждения в стиле XFCE, если включена опция confirm_power."""
+    if action_key not in POWER_ACTION_DIALOGS:
+        return True
+    if not is_power_confirm_enabled():
+        return True
+
+    win_title, primary_text, secondary_text, btn_text, icon_name, is_destructive = (
+        POWER_ACTION_DIALOGS[action_key]
+    )
+
+    dialog = Gtk.Dialog(title=win_title, transient_for=None, flags=0)
+    dialog.set_resizable(False)
+    dialog.set_keep_above(True)
+    dialog.set_position(Gtk.WindowPosition.CENTER)
+    dialog.set_icon_name(icon_name)
+
+    content = dialog.get_content_area()
+    content.set_border_width(18)
+    content.set_spacing(16)
+
+    hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+    hbox.set_valign(Gtk.Align.CENTER)
+
+    icon_img = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.DIALOG)
+    icon_img.set_pixel_size(48)
+    icon_img.set_valign(Gtk.Align.START)
+    hbox.pack_start(icon_img, False, False, 0)
+
+    text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    text_box.set_valign(Gtk.Align.CENTER)
+
+    primary_lbl = Gtk.Label(xalign=0)
+    primary_lbl.set_line_wrap(True)
+    primary_lbl.set_max_width_chars(42)
+    primary_lbl.set_markup(f"<b><big>{primary_text}</big></b>")
+
+    secondary_lbl = Gtk.Label(xalign=0)
+    secondary_lbl.set_line_wrap(True)
+    secondary_lbl.set_max_width_chars(42)
+    secondary_lbl.get_style_context().add_class("dim-label")
+    secondary_lbl.set_text(secondary_text)
+
+    text_box.pack_start(primary_lbl, False, False, 0)
+    text_box.pack_start(secondary_lbl, False, False, 0)
+    hbox.pack_start(text_box, True, True, 0)
+
+    content.pack_start(hbox, True, True, 0)
+
+    action_area = dialog.get_action_area()
+    action_area.set_border_width(6)
+    action_area.set_spacing(8)
+
+    dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
+    confirm_btn = dialog.add_button(btn_text, Gtk.ResponseType.OK)
+    if is_destructive:
+        confirm_btn.get_style_context().add_class("destructive-action")
+    else:
+        confirm_btn.get_style_context().add_class("suggested-action")
+    dialog.set_default_response(Gtk.ResponseType.OK)
+
+    dialog.show_all()
+    response = dialog.run()
+    dialog.destroy()
+    return response == Gtk.ResponseType.OK
+
+
+def is_power_confirm_enabled():
+    """Читает флаг confirm_power из ~/.config/xfce-start-menu/geometry.json."""
+    try:
+        if os.path.exists(GEOMETRY_FILE):
+            with open(GEOMETRY_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return bool(data.get("confirm_power", True))
+    except Exception:
+        pass
+    return True
 
 
 def _extract_binary(cmd):
@@ -389,3 +509,17 @@ def execute_winx_key(cmd_key, anchor=None):
         run_command(action)
     return True
 
+def execute_winx_key(cmd_key, anchor=None):
+    commands_map = load_winx_commands()
+    if cmd_key not in commands_map:
+        return False
+    if not confirm_power_action(cmd_key):
+        return True
+    _, action = resolve_action(cmd_key, commands_map=commands_map, anchor=anchor)
+    if action is show_run_dialog:
+        show_run_dialog(anchor)
+    elif callable(action):
+        action()
+    else:
+        run_command(action)
+    return True

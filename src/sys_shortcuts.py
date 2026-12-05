@@ -5,11 +5,14 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 from sys_i18n import _
 
+# Клавиши-модификаторы, которые НЕ должны быть привязаны в xfconf,
+# иначе xfsettingsd перехватывает их на KeyPress и ломает Win+Up/Down и др.
+RELEASED_KEYS = ("Super_L", "Super_R")
+
 # Единый эталонный реестр глобальных хоткеев плагина (Single Source of Truth):
 # event_name: (xfce_accel, conflicting_xfconf_paths)
 # fmt: off
 DEFAULT_SHORTCUTS = {
-    "start":         ("Super_L", []),
     "winx":          ("<Super>x", []),
     "settings":      ("<Super>i", ["/commands/default/<Super>i", "/commands/custom/<Super>I"]),
     "file_explorer": ("<Super>e", ["/commands/default/<Super>e"]),
@@ -85,6 +88,7 @@ def _humanize_accel(accel):
         .replace("<Alt>", "Alt+")
         .replace("<Shift>", "Shift+")
         .replace("Super_L", "Win")
+        .replace("Super_R", "Win (Right)")
         .replace("Escape", "Esc")
     )
     if "+" in formatted:
@@ -100,6 +104,15 @@ def check_shortcuts_drift(plugin_name="start-menu", shortcuts_map=None):
         shortcuts_map = DEFAULT_SHORTCUTS
 
     issues = []
+
+    # Проверяем, что Super_L и Super_R не захвачены xfsettingsd
+    for key in RELEASED_KEYS:
+        for base in ("/commands/custom", "/xfwm4/custom"):
+            path = f"{base}/{key}"
+            val = _xfconf_get("xfce4-keyboard-shortcuts", path)
+            if val is not None:
+                issues.append(f"• {_humanize_accel(key)}: '{val}' → must be unbound")
+
     for event_name, (accel, conflicts) in shortcuts_map.items():
         if not accel:
             continue
@@ -117,9 +130,14 @@ def check_shortcuts_drift(plugin_name="start-menu", shortcuts_map=None):
 
 
 def sync_plugin_shortcuts(plugin_name="start-menu", shortcuts_map=None):
-    """Принудительно записывает эталонные хоткеи плагина и удаляет конфликты в custom-ветках."""
+    """Принудительно записывает эталонные хоткеи плагина и освобождает Super_L/Super_R."""
     if shortcuts_map is None:
         shortcuts_map = DEFAULT_SHORTCUTS
+
+    # Освобождаем Super_L / Super_R для нативной работы Win+Up/Down и одиночного нажатия
+    for key in RELEASED_KEYS:
+        _xfconf_reset("xfce4-keyboard-shortcuts", f"/commands/custom/{key}")
+        _xfconf_reset("xfce4-keyboard-shortcuts", f"/xfwm4/custom/{key}")
 
     for event_name, (accel, conflicts) in shortcuts_map.items():
         if not accel:
@@ -153,9 +171,9 @@ def ensure_plugin_shortcuts(plugin_name="start-menu", interactive=True):
     dialog.set_title(_("System Menu"))
     secondary = (
         _(
-            "Fix incompatible shortcuts now?\n"
-            "If left as is, system menu hotkeys may work unstably.\n"
-            "You can also review them manually in: Settings → Keyboard → Application Shortcuts.\n\n"
+            "Fix incompatible shortcuts now?\n\n"
+            "If left as is, system menu hotkeys may work unstably.\n\n"
+            "You can also review them manually in: Settings → Keyboard → Application Shortcuts.\n\n\n"
         )
         + "\n".join(issues[:8])
     )

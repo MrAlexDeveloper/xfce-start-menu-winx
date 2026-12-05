@@ -1,20 +1,21 @@
-
 from gi.repository import Gtk, Gdk, GLib, Pango
-from start_menu_app_constants import APP_VERSION, CATEGORY_NAMES, APP_CSS, _
-from start_menu_app_config import MenuConfigManager
-from start_menu_app_data import AppRepository, make_icon_widget
-from start_menu_app_pinned import PinnedSection
-from start_menu_app_grid import LetterGridView
-
 from start_menu_app_constants import (
     APP_VERSION,
     CATEGORY_NAMES,
+    CATEGORY_ICONS,
+    POWER_MENU_ITEMS,
     APP_CSS,
     ICON_SIZE_PRESETS,
     TILE_PADDING_PRESETS,
     LABEL_SIZE_PRESETS,
     _,
 )
+from start_menu_app_config import MenuConfigManager
+from start_menu_app_data import AppRepository, make_icon_widget
+from start_menu_app_pinned import PinnedSection
+from start_menu_app_grid import LetterGridView
+from sys_actions import confirm_power_action, execute_winx_key
+
 
 class XfceStartMenu(Gtk.Window):
     def __init__(self):
@@ -28,6 +29,7 @@ class XfceStartMenu(Gtk.Window):
         self.set_type_hint(Gdk.WindowTypeHint.POPUP_MENU)
         self.set_keep_above(True)
         self.set_resizable(True)
+        self.set_size_request(180, 300)
 
         self.add_events(
             Gdk.EventMask.POINTER_MOTION_MASK
@@ -44,6 +46,12 @@ class XfceStartMenu(Gtk.Window):
 
         self.active_category_filter = None
         self._current_rendered_apps = []
+
+        # Состояние каскадных всплывающих подменю для классического вида Category
+        self._active_cascade_menu = None
+        self._active_cascade_row = None
+        self._cascade_hover_timer = None
+        self._cascade_close_timer = None
 
         self.set_default_size(self.config.width, self.config.height)
         self.resize(self.config.width, self.config.height)
@@ -78,6 +86,7 @@ class XfceStartMenu(Gtk.Window):
     def apply_dynamic_tile_css(self):
         pv, ph, _gap, _vbox_sp, _max_chars, _max_cols = self.config.get_tile_spacing()
         font_em = self.config.get_label_font_css()
+        row_pv = max(3, pv + 2)
         css = f"""
         button.pinned-item, button.grid-item {{
             padding: {pv}px {ph}px;
@@ -85,111 +94,145 @@ class XfceStartMenu(Gtk.Window):
         button.pinned-item label, button.grid-item label {{
             font-size: {font_em};
         }}
+        button.cat-list-row {{
+            padding: {row_pv}px 8px;
+            min-width: 0;
+        }}
+        button.cat-list-row label {{
+            font-size: {font_em};
+        }}
+        button.cat-list-row.cat-row-hover {{
+            background-color: alpha(@theme_fg_color, 0.08);
+            border: 1px solid alpha(@borders, 0.6);
+        }}
+        button.cat-list-row.cat-row-pressed,
+        button.cat-list-row.cat-row-active {{
+            background-color: alpha(@theme_fg_color, 0.16);
+            border: 1px solid alpha(@borders, 0.8);
+        }}
         """.encode("utf-8")
         self.dynamic_css_provider.load_from_data(css)
 
     def build_settings_popover(self):
-        popover = Gtk.Popover()
-        popover.set_constrain_to(Gtk.PopoverConstraint.NONE)
-
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        box.set_margin_top(8)
-        box.set_margin_bottom(8)
-        box.set_margin_start(10)
-        box.set_margin_end(10)
-        box.set_size_request(180, -1)
-
-        # Секция 1: Размер иконок
-        lbl_size = Gtk.Label(xalign=0)
-        lbl_size.set_markup(f"<b><small>{_('Icon size')}</small></b>")
-        box.pack_start(lbl_size, False, False, 2)
+        self.settings_menu = Gtk.Menu()
 
         self.icon_size_checks = {}
-        for preset_id, title, _px in ICON_SIZE_PRESETS:
-            btn = self._make_popover_check_item(
-                title,
-                preset_id == self.config.icon_size_preset,
+        self.settings_menu.append(
+            self._make_radio_submenu(
+                _("Icon size"),
+                ICON_SIZE_PRESETS,
+                self.config.icon_size_preset,
                 self._on_icon_size_selected,
-                preset_id,
                 self.icon_size_checks,
             )
-            box.pack_start(btn, False, False, 0)
-
-        box.pack_start(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4)
-
-        # Секция 2: Отступы внутри плиток
-        lbl_pad = Gtk.Label(xalign=0)
-        lbl_pad.set_markup(f"<b><small>{_('Item spacing')}</small></b>")
-        box.pack_start(lbl_pad, False, False, 2)
+        )
 
         self.tile_pad_checks = {}
-        for preset_id, title, _pad in TILE_PADDING_PRESETS:
-            btn = self._make_popover_check_item(
-                title,
-                preset_id == self.config.tile_padding_preset,
+        self.settings_menu.append(
+            self._make_radio_submenu(
+                _("Item spacing"),
+                TILE_PADDING_PRESETS,
+                self.config.tile_padding_preset,
                 self._on_tile_padding_selected,
-                preset_id,
                 self.tile_pad_checks,
             )
-            box.pack_start(btn, False, False, 0)
-
-        box.pack_start(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), False, False, 4)
-
-        # Секция 3: labels size
-        lbl_font = Gtk.Label(xalign=0)
-        lbl_font.set_markup(f"<b><small>{_('Label size')}</small></b>")
-        box.pack_start(lbl_font, False, False, 2)
+        )
 
         self.label_size_checks = {}
-        for preset_id, title, _em in LABEL_SIZE_PRESETS:
-            btn = self._make_popover_check_item(
-                title,
-                preset_id == self.config.label_size_preset,
+        self.settings_menu.append(
+            self._make_radio_submenu(
+                _("Label size"),
+                LABEL_SIZE_PRESETS,
+                self.config.label_size_preset,
                 self._on_label_size_selected,
-                preset_id,
                 self.label_size_checks,
             )
-            box.pack_start(btn, False, False, 0)
+        )
 
-        box.show_all()
-        popover.add(box)
-        self.settings_btn.set_popover(popover)
+        self.settings_menu.append(Gtk.SeparatorMenuItem())
 
-    def _make_popover_check_item(self, title, is_active, callback, preset_id, checks_dict):
-        btn = Gtk.Button()
-        btn.set_relief(Gtk.ReliefStyle.NONE)
-        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        img = Gtk.Image.new_from_icon_name("object-select-symbolic", Gtk.IconSize.MENU)
-        img.set_opacity(1.0 if is_active else 0.0)
-        lbl = Gtk.Label(label=title, xalign=0)
-        row.pack_start(img, False, False, 0)
-        row.pack_start(lbl, True, True, 0)
-        btn.add(row)
-        btn.connect("clicked", callback, preset_id)
-        checks_dict[preset_id] = img
-        return btn
+        self.footer_check_btn = Gtk.CheckMenuItem(label=_("Show power buttons"))
+        self.footer_check_btn.set_active(self.config.show_footer)
+        self.footer_check_btn.connect("toggled", self._on_footer_toggled)
+        self.settings_menu.append(self.footer_check_btn)
 
-    def _on_icon_size_selected(self, button, preset_id):
+        self.confirm_power_check_btn = Gtk.CheckMenuItem(label=_("Confirm power actions"))
+        self.confirm_power_check_btn.set_active(self.config.confirm_power)
+        self.confirm_power_check_btn.connect("toggled", self._on_confirm_power_toggled)
+        self.settings_menu.append(self.confirm_power_check_btn)
+
+        self.settings_menu.show_all()
+        self.settings_btn.set_popup(self.settings_menu)
+
+    def _make_radio_submenu(self, title, presets, current_id, callback, checks_dict):
+        parent_item = Gtk.MenuItem(label=title)
+        submenu = Gtk.Menu()
+        group = None
+
+        for preset_id, label, _val in presets:
+            item = Gtk.RadioMenuItem.new_with_label(group, label)
+            if group is None:
+                group = item.get_group()
+            item.set_active(preset_id == current_id)
+            item.connect(
+                "toggled",
+                lambda w, pid=preset_id: callback(w, pid) if w.get_active() else None,
+            )
+            submenu.append(item)
+            checks_dict[preset_id] = item
+
+        parent_item.set_submenu(submenu)
+        return parent_item
+
+    def _on_icon_size_selected(self, widget, preset_id):
+        if self.config.icon_size_preset == preset_id:
+            return
         self.config.icon_size_preset = preset_id
-        for pid, img in self.icon_size_checks.items():
-            img.set_opacity(1.0 if pid == preset_id else 0.0)
+        self._update_footer_icon_sizes()
         self.refresh_current_view()
         self.save_geometry()
 
-    def _on_tile_padding_selected(self, button, preset_id):
+    def _on_tile_padding_selected(self, widget, preset_id):
+        if self.config.tile_padding_preset == preset_id:
+            return
         self.config.tile_padding_preset = preset_id
-        for pid, img in self.tile_pad_checks.items():
-            img.set_opacity(1.0 if pid == preset_id else 0.0)
         self.apply_dynamic_tile_css()
         self.refresh_current_view()
         self.save_geometry()
 
-    def _on_label_size_selected(self, button, preset_id):
+    def _on_label_size_selected(self, widget, preset_id):
+        if self.config.label_size_preset == preset_id:
+            return
         self.config.label_size_preset = preset_id
-        for pid, img in self.label_size_checks.items():
-            img.set_opacity(1.0 if pid == preset_id else 0.0)
         self.apply_dynamic_tile_css()
+        self.refresh_current_view()
         self.save_geometry()
+
+    def _on_footer_toggled(self, check_btn):
+        self.config.show_footer = check_btn.get_active()
+        self.footer_box.set_visible(self.config.show_footer)
+        if self.config.view_mode == "category":
+            self.refresh_current_view()
+        self.save_geometry()
+
+    def _on_confirm_power_toggled(self, check_btn):
+        self.config.confirm_power = check_btn.get_active()
+        self.save_geometry()
+
+    def _get_view_title(self, mode_id):
+        titles = {
+            "category": _("View: Category"),
+            "category_grid": _("View: Category (Grid)"),
+            "list1": _("View: List 1"),
+            "list2": _("View: List 2"),
+            "grid": _("View: Grid"),
+        }
+        return titles.get(mode_id, _("View: List 1"))
+
+    def _update_footer_icon_sizes(self):
+        px = self.config.get_small_icon_pixel_size()
+        for icon_w in getattr(self, "footer_icons", []):
+            icon_w.set_pixel_size(px)
 
     def setup_ui(self):
         main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -203,6 +246,7 @@ class XfceStartMenu(Gtk.Window):
         search_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
 
         self.search_entry = Gtk.SearchEntry()
+        self.search_entry.set_width_chars(8)
         self.search_entry.set_placeholder_text(_("Search for apps..."))
         self.search_entry.connect("search-changed", self.on_search_changed)
         search_row.pack_start(self.search_entry, True, True, 0)
@@ -219,14 +263,6 @@ class XfceStartMenu(Gtk.Window):
 
         main_box.pack_start(search_row, False, False, 0)
 
-        # 2. Общая прокручиваемая область (Pinned + All)
-        self.scroll = Gtk.ScrolledWindow()
-        self.scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        main_box.pack_start(self.scroll, True, True, 0)
-
-        self.content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        self.scroll.add(self.content_box)
-
         # 2a. Секция Pinned
         self.pinned_section = PinnedSection(
             config=self.config,
@@ -235,9 +271,9 @@ class XfceStartMenu(Gtk.Window):
             on_changed_cb=self._on_pinned_changed,
             on_drag_end_cb=lambda: GLib.idle_add(lambda: (self.grab_seat(), False)[ -1 ]),
         )
-        self.content_box.pack_start(self.pinned_section, False, False, 0)
+        main_box.pack_start(self.pinned_section, False, False, 0)
 
-        # 2b. Заголовок секции All (кликабельный для сворачивания)
+        # 2b. Закреплённый заголовок секции All / Категории (не уезжает при скролле)
         header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         header_box.set_margin_top(2)
         header_box.set_margin_start(4)
@@ -261,7 +297,9 @@ class XfceStartMenu(Gtk.Window):
         self.section_arrow = Gtk.Image.new_from_icon_name(
             "pan-down-symbolic", Gtk.IconSize.MENU
         )
+
         self.section_label = Gtk.Label(label=_("All"), xalign=0)
+        self.section_label.set_ellipsize(Pango.EllipsizeMode.END)
         self.section_label.get_style_context().add_class("section-title")
 
         sec_inner.pack_start(self.section_arrow, False, False, 0)
@@ -274,6 +312,7 @@ class XfceStartMenu(Gtk.Window):
         self.view_btn.get_style_context().add_class("view-btn")
         btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
         self.view_btn_label = Gtk.Label()
+        self.view_btn_label.set_ellipsize(Pango.EllipsizeMode.END)
         arrow = Gtk.Image.new_from_icon_name("pan-down-symbolic", Gtk.IconSize.MENU)
         btn_box.pack_start(self.view_btn_label, False, False, 0)
         btn_box.pack_start(arrow, False, False, 0)
@@ -281,20 +320,22 @@ class XfceStartMenu(Gtk.Window):
 
         self.build_view_popover()
         header_box.pack_end(self.view_btn, False, False, 0)
-        self.content_box.pack_start(header_box, False, False, 0)
+        main_box.pack_start(header_box, False, False, 0)
 
-        titles = {
-            "category": _("View: Category"),
-            "list1": _("View: List 1"),
-            "list2": _("View: List 2"),
-            "grid": _("View: Grid"),
-        }
-        self.view_btn_label.set_text(
-            titles.get(self.config.view_mode, _("View: List 1"))
-        )
+        self.view_btn_label.set_text(self._get_view_title(self.config.view_mode))
 
-        # 2c. Контент секции All (Stack: List / Category)
+        # 2c. Прокручиваемая область списка / категорий
+        self.scroll = Gtk.ScrolledWindow()
+        self.scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        main_box.pack_start(self.scroll, True, True, 0)
+
+        self.content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.scroll.add(self.content_box)
+
+        # Stack представлений
         self.stack = Gtk.Stack()
+        self.stack.set_hhomogeneous(False)
+        self.stack.set_vhomogeneous(False)
         self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.stack.set_transition_duration(120)
         self.content_box.pack_start(self.stack, True, True, 0)
@@ -319,7 +360,7 @@ class XfceStartMenu(Gtk.Window):
         col_app = Gtk.TreeViewColumn(_("Application"))
         col_app.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
         col_app.set_resizable(True)
-        col_app.set_min_width(140)
+        col_app.set_min_width(60)
         col_app.set_fixed_width(self.config.col_widths.get(self.config.view_mode, 240))
         col_app.set_expand(False)
         self.col_app = col_app
@@ -354,18 +395,23 @@ class XfceStartMenu(Gtk.Window):
         self.tree_view.append_column(col_cats)
         self.stack.add_named(self.tree_view, "list")
 
-        # Tab 2: CATEGORY
+        # Tab 2: CATEGORY (Classic List with cascading submenus)
+        self.cat_list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self.cat_list_box.set_valign(Gtk.Align.START)
+        self.stack.add_named(self.cat_list_box, "category")
+
+        # Tab 3: CATEGORY (Grid)
         self.cat_flow = Gtk.FlowBox()
         self.cat_flow.set_valign(Gtk.Align.START)
         self.cat_flow.set_max_children_per_line(4)
-        self.cat_flow.set_min_children_per_line(2)
+        self.cat_flow.set_min_children_per_line(1)
         self.cat_flow.set_selection_mode(Gtk.SelectionMode.NONE)
         self.cat_flow.set_homogeneous(True)
         self.cat_flow.set_row_spacing(10)
         self.cat_flow.set_column_spacing(10)
-        self.stack.add_named(self.cat_flow, "category")
+        self.stack.add_named(self.cat_flow, "category_grid")
 
-        # Tab 3: GRID
+        # Tab 4: GRID
         self.grid_view = LetterGridView(
             on_launch_cb=self.launch_app,
             on_context_menu_cb=self.show_app_context_menu,
@@ -373,17 +419,54 @@ class XfceStartMenu(Gtk.Window):
         )
         self.stack.add_named(self.grid_view, "grid")
 
-        # 3. Footer
+        # 3. Footer (5 icons of power buttons aligned right)
         self.footer_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
         self.footer_box.set_margin_top(2)
+        self.footer_box.set_no_show_all(True)
         main_box.pack_end(self.footer_box, False, False, 0)
 
-        ver_label = Gtk.Label()
-        ver_label.set_markup(
-            f"<small><span alpha='55%'>Ver. {APP_VERSION}</span></small>"
-        )
-        ver_label.set_valign(Gtk.Align.CENTER)
-        self.footer_box.pack_end(ver_label, False, False, 0)
+        # pack_end add items in right to lefrt order
+        self.footer_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
+        self.footer_box.set_margin_top(2)
+        self.footer_box.set_no_show_all(True)
+        main_box.pack_end(self.footer_box, False, False, 0)
+
+        self.footer_icons = []
+        footer_icon_px = self.config.get_small_icon_pixel_size()
+        reverse_keys = ["halt", "reboot", "hibernate", "suspend", "logout"]
+        items_by_key = {k: (title, icon, cmd) for k, title, icon, cmd in POWER_MENU_ITEMS}
+
+        for key in reverse_keys:
+            if key not in items_by_key:
+                continue
+            title_en, icon_name, fallback_cmd = items_by_key[key]
+            btn = Gtk.Button()
+            btn.set_relief(Gtk.ReliefStyle.NONE)
+            btn.set_tooltip_text(_(title_en))
+            btn.get_style_context().add_class("section-header-btn")
+            icon_w = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.MENU)
+            icon_w.set_pixel_size(footer_icon_px)
+            self.footer_icons.append(icon_w)
+            btn.add(icon_w)
+            btn.connect(
+                "clicked",
+                self._on_power_item_activated,
+                key,
+                fallback_cmd,
+            )
+            btn.show_all()
+            self.footer_box.pack_end(btn, False, False, 0)
+
+        self.footer_box.set_visible(self.config.show_footer)
+
+    # --- Сброс скролла и выделения ---
+
+    def reset_scroll_and_selection(self):
+        vadj = self.scroll.get_vadjustment()
+        if vadj:
+            vadj.set_value(0)
+        if hasattr(self, "tree_view"):
+            self.tree_view.get_selection().unselect_all()
 
     # --- Сворачивание секции All и обновление Pinned ---
 
@@ -417,7 +500,7 @@ class XfceStartMenu(Gtk.Window):
                 in_category=(self.active_category_filter is not None),
             )
 
-    # --- Остальная логика представлений, поиска и данных ---
+    # --- Представления, поиск и данные ---
 
     def move_app_to_category(self, app_id, target_category):
         if target_category is None:
@@ -435,11 +518,12 @@ class XfceStartMenu(Gtk.Window):
         box.set_margin_bottom(6)
         box.set_margin_start(6)
         box.set_margin_end(6)
-        box.set_size_request(150, -1)
+        box.set_size_request(185, -1)
 
         self.view_checks = {}
         modes = [
             ("category", _("Category")),
+            ("category_grid", _("Category (Grid)")),
             ("grid", _("Grid")),
             ("list1", _("List 1")),
             ("list2", _("List 2")),
@@ -465,27 +549,23 @@ class XfceStartMenu(Gtk.Window):
         self.view_btn.set_popover(popover)
 
     def set_view_mode(self, mode_id):
+        self._close_cascade_menu()
         self._capture_current_col_width()
         self.config.view_mode = mode_id
         self.active_category_filter = None
         self.back_btn.hide()
         self.section_label.set_text(_("All"))
-
-        titles = {
-            "category": _("View: Category"),
-            "grid": _("View: Grid"),
-            "list1": _("View: List 1"),
-            "list2": _("View: List 2"),
-        }
-        self.view_btn_label.set_text(titles.get(mode_id, _("View: List 1")))
+        self.view_btn_label.set_text(self._get_view_title(mode_id))
 
         for mid, img in self.view_checks.items():
             img.set_opacity(1.0 if mid == mode_id else 0.0)
 
         self.refresh_current_view()
+        self.reset_scroll_and_selection()
         self.save_geometry()
 
     def refresh_current_view(self):
+        self._close_cascade_menu()
         query = self.search_entry.get_text().strip()
         is_search = bool(query)
         in_cat = self.active_category_filter is not None
@@ -503,9 +583,13 @@ class XfceStartMenu(Gtk.Window):
             self.stack.set_visible_child_name("list")
             self._apply_current_col_width()
         elif self.config.view_mode == "category":
+            self.populate_classic_categories(apps)
+            self.cat_list_box.show_all()
+            self.stack.set_visible_child_name("category")
+        elif self.config.view_mode == "category_grid":
             self.populate_categories(apps)
             self.cat_flow.show_all()
-            self.stack.set_visible_child_name("category")
+            self.stack.set_visible_child_name("category_grid")
 
         self.apply_all_expanded_state()
 
@@ -534,6 +618,355 @@ class XfceStartMenu(Gtk.Window):
                 or query in a["raw_hint"].casefold()
             ]
         return apps
+
+    # --- Классический вид Category (строки с каскадными подменю + Sign out) ---
+
+    def populate_classic_categories(self, apps):
+        self._close_cascade_menu()
+        for child in self.cat_list_box.get_children():
+            self.cat_list_box.remove(child)
+
+        groups = {name: [] for name in CATEGORY_NAMES}
+        for app in apps:
+            groups[app["category"]].append(app)
+
+        icon_px = self.config.get_small_icon_pixel_size()
+
+        for cat_name in CATEGORY_NAMES:
+            cat_apps = groups[cat_name]
+            if not cat_apps:
+                continue
+            icon_name = CATEGORY_ICONS.get(cat_name, "applications-other")
+            row_btn = self._create_classic_cat_row(
+                icon_name=icon_name,
+                title=_(cat_name),
+                icon_px=icon_px,
+                menu_builder=lambda a=cat_apps, px=icon_px: self._build_apps_cascade_menu(a, px),
+                on_click_cb=None,
+            )
+            self.cat_list_box.pack_start(row_btn, False, False, 0)
+
+        # Показываем разделитель и пункт «Выход» только если футер скрыт
+        if not self.config.show_footer:
+            sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+            sep.set_margin_top(6)
+            sep.set_margin_bottom(6)
+            sep.set_margin_start(6)
+            sep.set_margin_end(6)
+            self.cat_list_box.pack_start(sep, False, False, 0)
+
+            sign_out_btn = self._create_classic_cat_row(
+                icon_name="system-log-out",
+                title=_("Sign out"),
+                icon_px=icon_px,
+                menu_builder=lambda px=icon_px: self._build_power_cascade_menu(px),
+                on_click_cb=None,
+            )
+            self.cat_list_box.pack_start(sign_out_btn, False, False, 0)
+
+    def _create_classic_cat_row(
+        self, icon_name, title, icon_px, menu_builder, on_click_cb=None
+    ):
+        btn = Gtk.Button()
+        btn.set_relief(Gtk.ReliefStyle.NONE)
+        btn.get_style_context().add_class("cat-list-row")
+
+        btn._cascade_builder = menu_builder
+
+        row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        icon_w = make_icon_widget(icon_name, icon_px)
+        lbl = Gtk.Label(label=title, xalign=0)
+        lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        arrow_w = Gtk.Image.new_from_icon_name("pan-end-symbolic", Gtk.IconSize.MENU)
+
+        row_box.pack_start(icon_w, False, False, 0)
+        row_box.pack_start(lbl, True, True, 0)
+        row_box.pack_end(arrow_w, False, False, 0)
+        btn.add(row_box)
+
+        if on_click_cb is not None:
+            btn.connect("clicked", on_click_cb)
+        else:
+            btn.connect("clicked", self._on_classic_row_clicked, menu_builder)
+        return btn
+
+    def _on_classic_row_clicked(self, row_btn, menu_builder):
+        if self._active_cascade_row is row_btn and self._active_cascade_menu is not None:
+            self._close_cascade_menu()
+            return
+        self._open_cascade_menu_for_row(row_btn, menu_builder)
+
+    def _make_synthetic_trigger_event(self, widget):
+        event = Gdk.Event.new(Gdk.EventType.BUTTON_PRESS)
+        event.window = widget.get_window()
+        event.time = Gtk.get_current_event_time()
+        seat = self.get_display().get_default_seat()
+        if seat:
+            event.set_device(seat.get_pointer())
+        return event
+
+    def _close_cascade_menu(self):
+        self._set_cascade_hover_row(None)
+        if self._active_cascade_row is not None:
+            self._active_cascade_row.get_style_context().remove_class("cat-row-active")
+            self._active_cascade_row = None
+        if self._active_cascade_menu is not None:
+            menu = self._active_cascade_menu
+            self._active_cascade_menu = None
+            menu.popdown()
+            GLib.idle_add(menu.destroy)
+
+    def _find_classic_row_at_root(self, x_root, y_root):
+        if not hasattr(self, "cat_list_box") or not self.cat_list_box.get_visible():
+            return None
+        for child in self.cat_list_box.get_children():
+            if not getattr(child, "_cascade_builder", None):
+                continue
+            win = child.get_window()
+            if not win:
+                continue
+            _, wx, wy = win.get_origin()
+            alloc = child.get_allocation()
+            rx = wx + alloc.x
+            ry = wy + alloc.y
+            if rx <= x_root <= rx + alloc.width and ry <= y_root <= ry + alloc.height:
+                return child
+        return None
+
+    def _set_cascade_hover_row(self, row_btn):
+        prev = getattr(self, "_hover_cascade_row", None)
+        if prev is row_btn:
+            return
+        if prev is not None:
+            prev.get_style_context().remove_class("cat-row-hover")
+            prev.get_style_context().remove_class("cat-row-pressed")
+        self._hover_cascade_row = row_btn
+        if row_btn is not None:
+            row_btn.get_style_context().add_class("cat-row-hover")
+
+    def _on_cascade_menu_motion(self, menu, event):
+        menu_win = menu.get_window()
+        if menu_win:
+            _, mx, my = menu_win.get_origin()
+            mw = menu_win.get_width()
+            mh = menu_win.get_height()
+            if mx <= event.x_root <= mx + mw and my <= event.y_root <= my + mh:
+                self._set_cascade_hover_row(None)
+                return False
+
+        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
+        self._set_cascade_hover_row(target_row)
+        return False
+
+    def _on_cascade_menu_button_press(self, menu, event):
+        if event.button != 1:
+            return False
+
+        menu_win = menu.get_window()
+        if menu_win:
+            _, mx, my = menu_win.get_origin()
+            mw = menu_win.get_width()
+            mh = menu_win.get_height()
+            if mx <= event.x_root <= mx + mw and my <= event.y_root <= my + mh:
+                return False
+
+        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
+        if target_row is not None:
+            self._pending_switch_row = target_row
+            target_row.get_style_context().add_class("cat-row-pressed")
+            return True
+
+        return False
+
+    def _on_cascade_menu_button_release(self, menu, event):
+        if event.button != 1:
+            return False
+
+        pending_row = getattr(self, "_pending_switch_row", None)
+        self._pending_switch_row = None
+        if pending_row is not None:
+            pending_row.get_style_context().remove_class("cat-row-pressed")
+
+        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
+        if target_row is not None and target_row is pending_row:
+            prev_row = self._active_cascade_row
+            self._close_cascade_menu()
+            if target_row is not prev_row:
+                builder = getattr(target_row, "_cascade_builder", None)
+                if builder:
+                    self._open_cascade_menu_for_row(target_row, builder)
+            return True
+
+        return False
+
+    def _open_cascade_menu_for_row(self, row_btn, menu_builder):
+        if not self.get_visible() or not row_btn.get_mapped():
+            return
+
+        self._close_cascade_menu()
+
+        menu = menu_builder()
+        if not menu:
+            return
+
+        menu.connect("button-press-event", self._on_cascade_menu_button_press)
+        menu.connect("button-release-event", self._on_cascade_menu_button_release)
+        menu.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
+        menu.connect("motion-notify-event", self._on_cascade_menu_motion)
+
+        self._active_cascade_menu = menu
+        self._active_cascade_row = row_btn
+        row_btn.get_style_context().add_class("cat-row-active")
+
+        def _on_menu_deactivate(m):
+            if self._active_cascade_menu is m:
+                self._set_cascade_hover_row(None)
+                if self._active_cascade_row is not None:
+                    self._active_cascade_row.get_style_context().remove_class("cat-row-active")
+                    self._active_cascade_row = None
+                self._active_cascade_menu = None
+            GLib.idle_add(m.destroy)
+            if self.get_visible():
+                GLib.idle_add(lambda: (self.grab_seat(), False)[ -1 ])
+
+        menu.connect("deactivate", _on_menu_deactivate)
+
+        if self.expand_h == "west":
+            widget_anchor = Gdk.Gravity.NORTH_WEST
+            menu_anchor = Gdk.Gravity.NORTH_EAST
+        else:
+            widget_anchor = Gdk.Gravity.NORTH_EAST
+            menu_anchor = Gdk.Gravity.NORTH_WEST
+
+        seat = self.get_display().get_default_seat()
+        if seat:
+            seat.ungrab()
+
+        trigger_event = self._make_synthetic_trigger_event(row_btn)
+        menu.popup_at_widget(row_btn, widget_anchor, menu_anchor, trigger_event)
+
+    def _build_apps_cascade_menu(self, apps, icon_px):
+        menu = Gtk.Menu()
+        menu.set_reserve_toggle_size(False)
+
+        for app in apps:
+            item = Gtk.MenuItem()
+            box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            icon_w = make_icon_widget(app["icon_name"], icon_px)
+            lbl = Gtk.Label(label=app["name"], xalign=0)
+            box.pack_start(icon_w, False, False, 0)
+            box.pack_start(lbl, True, True, 0)
+            item.add(box)
+            item.connect("activate", lambda w, a=app: self.launch_app(a))
+            menu.append(item)
+
+        menu.show_all()
+        return menu
+
+    def _build_power_cascade_menu(self, icon_px):
+        menu = Gtk.Menu()
+        menu.get_style_context().add_class("cat-cascade-menu")
+
+        for action_key, title_en, icon_name, fallback_cmd in POWER_MENU_ITEMS:
+            item = Gtk.MenuItem()
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            icon_w = make_icon_widget(icon_name, icon_px)
+            lbl = Gtk.Label(label=_(title_en), xalign=0)
+            row.pack_start(icon_w, False, False, 0)
+            row.pack_start(lbl, True, True, 0)
+            item.add(row)
+            item.connect(
+                "activate",
+                self._on_power_item_activated,
+                action_key,
+                fallback_cmd,
+            )
+            menu.append(item)
+
+        menu.show_all()
+        return menu
+
+    def _on_power_item_activated(self, widget, action_key, fallback_cmd):
+        self._close_cascade_menu()
+        self.hide_menu()
+
+        try:
+            if execute_winx_key(action_key):
+                return
+        except Exception:
+            pass
+
+        if not confirm_power_action(action_key):
+            return
+
+        if fallback_cmd:
+            import shlex
+            import subprocess
+            subprocess.Popen(
+                shlex.split(fallback_cmd),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+
+        try:
+            if execute_winx_key(action_key):
+                return
+        except Exception:
+            pass
+
+        if fallback_cmd:
+            import shlex
+            import subprocess
+            subprocess.Popen(
+                shlex.split(fallback_cmd),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+
+    def _trigger_power_action(self, action_key):
+        self.hide_menu()
+        GLib.idle_add(lambda: (execute_winx_key(action_key), False)[ -1 ])
+
+    def _cancel_cascade_timers(self):
+        if self._cascade_hover_timer is not None:
+            GLib.source_remove(self._cascade_hover_timer)
+            self._cascade_hover_timer = None
+        if self._cascade_close_timer is not None:
+            GLib.source_remove(self._cascade_close_timer)
+            self._cascade_close_timer = None
+
+
+    def _on_classic_row_enter(self, row_btn, event, menu_builder):
+        if self._cascade_close_timer is not None:
+            GLib.source_remove(self._cascade_close_timer)
+            self._cascade_close_timer = None
+
+        if self._active_cascade_row is row_btn and self._active_cascade_menu is not None:
+            return False
+
+        if self._cascade_hover_timer is not None:
+            GLib.source_remove(self._cascade_hover_timer)
+            self._cascade_hover_timer = None
+
+        def _delayed_open():
+            self._cascade_hover_timer = None
+            self._open_cascade_menu_for_row(row_btn, menu_builder)
+            return False
+
+        self._cascade_hover_timer = GLib.timeout_add(500, _delayed_open)
+        return False
+
+    def _on_classic_row_leave(self, row_btn, event):
+        if event.detail == Gdk.NotifyType.INFERIOR:
+            return False
+        if self._cascade_hover_timer is not None:
+            GLib.source_remove(self._cascade_hover_timer)
+            self._cascade_hover_timer = None
+        return False
+
+    # --- Остальные представления (List, Category Grid, Grid) ---
 
     def populate_list(self, apps):
         self.list_store.clear()
@@ -610,7 +1043,7 @@ class XfceStartMenu(Gtk.Window):
                     icon_w.set_size_request(24, 24)
                 mini_grid.attach(icon_w, i % 2, i // 2, 1, 1)
 
-            title = Gtk.Label(label=f"{cat_name} ({len(cat_apps)})")
+            title = Gtk.Label(label=f"{_(cat_name)} ({len(cat_apps)})")
             title.set_max_width_chars(15)
             title.set_ellipsize(Pango.EllipsizeMode.END)
 
@@ -623,31 +1056,37 @@ class XfceStartMenu(Gtk.Window):
         self.cat_flow.show_all()
 
     def on_category_card_clicked(self, button, cat_name):
+        self._close_cascade_menu()
         self._capture_current_col_width()
         self.active_category_filter = cat_name
-        self.section_label.set_text(cat_name)
+        self.section_label.set_text(_(cat_name))
         self.back_btn.show()
         self.refresh_current_view()
+        self.reset_scroll_and_selection()
 
     def on_back_to_categories(self, button):
+        self._close_cascade_menu()
         self._capture_current_col_width()
         self.active_category_filter = None
         self.section_label.set_text(_("All"))
         self.back_btn.hide()
         self.refresh_current_view()
+        self.reset_scroll_and_selection()
 
     def on_search_changed(self, entry):
+        self._close_cascade_menu()
         if entry.get_text().strip():
             self.back_btn.hide()
             self.section_label.set_text(_("Search results"))
         else:
             if self.active_category_filter:
-                self.section_label.set_text(self.active_category_filter)
+                self.section_label.set_text(_(self.active_category_filter))
                 self.back_btn.show()
             else:
                 self.section_label.set_text(_("All"))
                 self.back_btn.hide()
         self.refresh_current_view()
+        self.reset_scroll_and_selection()
 
     def on_tree_row_activated(self, tree_view, path, column):
         tree_iter = self.list_store.get_iter(path)
@@ -718,6 +1157,7 @@ class XfceStartMenu(Gtk.Window):
         self._on_pinned_changed(save_geom=False)
 
     def launch_app(self, app_dict):
+        self._close_cascade_menu()
         try:
             app_dict["app_info"].launch([], None)
         except Exception as e:
@@ -732,14 +1172,14 @@ class XfceStartMenu(Gtk.Window):
         if self.stack.get_visible_child_name() != "list":
             return
         cur_w = col.get_width()
-        if cur_w >= 140:
+        if cur_w >= 60:
             ctx = self._get_active_col_context()
             self.config.col_widths[ctx] = cur_w
 
     def _capture_current_col_width(self):
         if hasattr(self, "col_app") and self.stack.get_visible_child_name() == "list":
             cur_w = self.col_app.get_width()
-            if cur_w >= 140:
+            if cur_w >= 60:
                 ctx = self._get_active_col_context()
                 self.config.col_widths[ctx] = cur_w
 
@@ -808,7 +1248,7 @@ class XfceStartMenu(Gtk.Window):
     def on_leave_notify(self, widget, event):
         if event.mode == Gdk.CrossingMode.NORMAL and event.detail != Gdk.NotifyType.INFERIOR:
             window = self.get_window()
-            if window:
+            if window and self._active_cascade_menu is None:
                 window.set_cursor(None)
                 default_cursor = Gdk.Cursor.new_for_display(
                     self.get_display(), Gdk.CursorType.LEFT_PTR
@@ -818,10 +1258,13 @@ class XfceStartMenu(Gtk.Window):
 
     def on_enter_notify(self, widget, event):
         if event.mode == Gdk.CrossingMode.NORMAL and event.detail != Gdk.NotifyType.INFERIOR:
-            self.grab_seat(event, cursor=None)
+            if self._active_cascade_menu is None:
+                self.grab_seat(event, cursor=None)
         return False
 
     def grab_seat(self, event=None, cursor=None):
+        if self._active_cascade_menu is not None:
+            return False
         display = self.get_display()
         seat = display.get_default_seat()
         window = self.get_window()
@@ -839,7 +1282,7 @@ class XfceStartMenu(Gtk.Window):
         return False
 
     def on_map_event(self, widget, event):
-        GLib.idle_add(lambda: (self.grab_seat(), False)[-1])
+        GLib.idle_add(lambda: (self.grab_seat(), False)[ -1 ])
         return False
 
     def on_configure_event(self, widget, event):
@@ -858,6 +1301,7 @@ class XfceStartMenu(Gtk.Window):
         return True
 
     def start_wm_drag(self, event, edge=None):
+        self._close_cascade_menu()
         self.is_resizing = True
         self.get_display().get_default_seat().ungrab()
         if edge is None:
@@ -899,6 +1343,7 @@ class XfceStartMenu(Gtk.Window):
         return False
 
     def hide_menu(self):
+        self._close_cascade_menu()
         self.save_geometry()
         display = self.get_display()
         seat = display.get_default_seat()
@@ -916,16 +1361,18 @@ class XfceStartMenu(Gtk.Window):
         monitor = display.get_monitor_at_point(btn_x, btn_y)
         wa = monitor.get_workarea() if monitor else None
 
+        margin = 10
+
         is_top = pos in ("n", "nw-h", "ne-h") or "top" in pos
         is_left = pos in ("w", "nw-v", "sw-v") or "left" in pos
         is_right = pos in ("e", "ne-v", "se-v") or "right" in pos
 
         if is_top:
             x = btn_x
-            y = btn_y + btn_h
+            y = btn_y + btn_h + margin
             self.expand_v = "south"
         elif is_left or is_right:
-            x = (btn_x + btn_w) if is_left else (btn_x - win_w)
+            x = (btn_x + btn_w + margin) if is_left else (btn_x - win_w - margin)
             if wa and ((btn_y + win_h > wa.y + wa.height) or (btn_y > wa.y + wa.height // 2)):
                 y = btn_y + btn_h - win_h
                 self.expand_v = "north"
@@ -934,7 +1381,7 @@ class XfceStartMenu(Gtk.Window):
                 self.expand_v = "south"
         else:
             x = btn_x
-            y = btn_y - win_h
+            y = btn_y - win_h - margin
             self.expand_v = "north"
 
         if is_right:
@@ -949,12 +1396,17 @@ class XfceStartMenu(Gtk.Window):
                 self.expand_h = "east"
 
         if wa:
-            x = max(wa.x, min(x, wa.x + wa.width - win_w))
-            y = max(wa.y, min(y, wa.y + wa.height - win_h))
+            if is_left or is_right:
+                x = max(wa.x + margin, min(x, wa.x + wa.width - win_w - margin))
+                y = max(wa.y, min(y, wa.y + wa.height - win_h))
+            else:
+                x = max(wa.x, min(x, wa.x + wa.width - win_w))
+                y = max(wa.y + margin, min(y, wa.y + wa.height - win_h - margin))
 
         self.move(int(x), int(y))
 
     def show_and_refresh(self, anchor=None):
+        self._close_cascade_menu()
         self._capture_current_col_width()
         self.search_entry.set_text("")
         self.active_category_filter = None
@@ -964,12 +1416,28 @@ class XfceStartMenu(Gtk.Window):
         self.config.load_geometry()
         self.set_default_size(self.config.width, self.config.height)
         self.resize(self.config.width, self.config.height)
+        self.apply_dynamic_tile_css()
+        self._update_footer_icon_sizes()
         self._apply_current_col_width()
 
         if anchor is not None:
             self.position_near_button(*anchor)
 
         self.show_all()
+        self.footer_box.set_visible(self.config.show_footer)
+        self.footer_check_btn.set_active(self.config.show_footer)
+        self.confirm_power_check_btn.set_active(self.config.confirm_power)
+
+        for pid, item in self.icon_size_checks.items():
+            item.set_active(pid == self.config.icon_size_preset)
+        for pid, item in self.tile_pad_checks.items():
+            item.set_active(pid == self.config.tile_padding_preset)
+        for pid, item in self.label_size_checks.items():
+            item.set_active(pid == self.config.label_size_preset)
+
+        if hasattr(self, "footer_check_btn"):
+            self.footer_check_btn.set_active(self.config.show_footer)
+
         if not self.active_category_filter:
             self.back_btn.hide()
         self.refresh_current_view()
@@ -977,11 +1445,17 @@ class XfceStartMenu(Gtk.Window):
         if anchor is not None:
             self.position_near_button(*anchor)
 
+        self.reset_scroll_and_selection()
+        GLib.idle_add(lambda: (self.reset_scroll_and_selection(), False)[ -1 ])
+
         self.present_with_time(Gdk.CURRENT_TIME)
         self.search_entry.grab_focus()
 
     def on_key_press(self, widget, event):
         if event.keyval == Gdk.KEY_Escape:
+            if self._active_cascade_menu is not None:
+                self._close_cascade_menu()
+                return True
             if self.active_category_filter:
                 self.on_back_to_categories(None)
             else:

@@ -17,8 +17,12 @@ TMPDIR="${WORKDIR}/${BACKUPNAME}"
 mkdir -p "${TMPDIR}" | exit 1
 cp -r . "${TMPDIR}" | exit 1
 
+#EXT=zip
 #cmd="zip -r -q -9 ${BACKUPDIR}/${BACKUPNAME}.zip ${BACKUPNAME}"
-cmd="7z a -mx9 ${BACKUPDIR}/${BACKUPNAME}.7z ${BACKUPNAME}"
+
+EXT=7z
+cmd="7z a -mx9 ${BACKUPDIR}/${BACKUPNAME}.${EXT} ${BACKUPNAME}"
+
 echo "$cmd"
 
 (cd $WORKDIR && $cmd)
@@ -27,6 +31,6 @@ echo "$cmd"
 rm -rf ${TMPDIR} #1>/dev/null
 
 echo ""
-(cd $BACKUPDIR && pwd && ls -la ${BACKUPNAME}.zip)
+(cd $BACKUPDIR && pwd && ls -la ${BACKUPNAME}.${EXT})
 echo ""
 

@@ -69,7 +69,7 @@ class LetterGridView(Gtk.Box):
         flow = Gtk.FlowBox()
         flow.set_valign(Gtk.Align.START)
         flow.set_max_children_per_line(max_cols)
-        flow.set_min_children_per_line(4)
+        flow.set_min_children_per_line(1)
         flow.set_selection_mode(Gtk.SelectionMode.NONE)
         flow.set_homogeneous(True)
         flow.set_row_spacing(gap)

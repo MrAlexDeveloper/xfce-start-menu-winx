@@ -202,6 +202,28 @@ FIXED_CATEGORIES = [
 
 CATEGORY_NAMES = [name for name, _ in FIXED_CATEGORIES]
 
+CATEGORY_ICONS = {
+    "Terminal": "utilities-terminal",
+    "Development": "applications-development",
+    "Games": "applications-games",
+    "Graphics & Design": "applications-graphics",
+    "Multimedia": "applications-multimedia",
+    "Internet & Network": "applications-internet",
+    "Office & Productivity": "applications-office",
+    "Education & Science": "applications-science",
+    "System": "applications-system",
+    "Utilities": "applications-utilities",
+    "Other": "applications-other",
+}
+
+POWER_MENU_ITEMS = [
+    ("logout", _("Sign out"), "system-log-out", "xfce4-session-logout --logout"),
+    ("suspend", _("Sleep"), "system-suspend", "xfce4-session-logout --suspend"),
+    ("hibernate", _("Hibernate"), "system-suspend-hibernate", "xfce4-session-logout --hibernate"),
+    ("reboot", _("Restart"), "system-reboot", "xfce4-session-logout --reboot"),
+    ("halt", _("Shutdown"), "system-shutdown", "xfce4-session-logout --halt"),
+]
+
 APP_CSS = b"""
 window {
     border: 1px solid @borders;
@@ -224,6 +246,12 @@ window {
     padding: 10px;
 }
 .cat-card:hover {
+    background-color: alpha(@theme_fg_color, 0.09);
+}
+.cat-list-row {
+    border-radius: 6px;
+}
+.cat-list-row:hover, .cat-list-row-active {
     background-color: alpha(@theme_fg_color, 0.09);
 }
 flowboxchild {
@@ -252,7 +280,6 @@ ICON_SIZE_PRESETS = [
     ("huge", _("Huge"), 48),
 ]
 
-# Значения: (padding_v, padding_h, flowbox_gap, vbox_spacing, max_chars, max_cols)
 # Значения: (padding_v, padding_h, flowbox_gap, vbox_spacing, max_chars, max_cols)
 TILE_PADDING_PRESETS = [
     ("tight", _("Tight"), (1, 1, 1, 1, 7, 12)),

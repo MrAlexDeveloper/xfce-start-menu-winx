@@ -52,17 +52,19 @@ class PinnedSection(Gtk.Box):
         self.empty_label.set_margin_start(12)
         self.empty_label.set_margin_top(2)
         self.empty_label.set_margin_bottom(4)
+        self.empty_label.set_line_wrap(True)
+        self.empty_label.set_max_width_chars(24)
         self.empty_label.set_markup(
             f"<small><span alpha='55%'>{_('No pinned apps yet (right-click an app to pin)')}</span></small>"
         )
         self.empty_label.set_no_show_all(True)
         self.pack_start(self.empty_label, False, False, 0)
 
-        # Сетка закрепленных приложений (до 8 в ряд)
+        # Сетка закрепленных приложений
         self.flow_box = Gtk.FlowBox()
         self.flow_box.set_valign(Gtk.Align.START)
         self.flow_box.set_max_children_per_line(8)
-        self.flow_box.set_min_children_per_line(4)
+        self.flow_box.set_min_children_per_line(1)
         self.flow_box.set_selection_mode(Gtk.SelectionMode.NONE)
         self.flow_box.set_homogeneous(True)
         self.flow_box.set_row_spacing(6)

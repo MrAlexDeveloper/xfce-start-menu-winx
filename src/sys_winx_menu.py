@@ -11,6 +11,8 @@ from sys_actions import resolve_action, run_command
 from sys_cmd import show_run_dialog
 from sys_i18n import _
 from sys_shortcuts import DEFAULT_SHORTCUTS, ensure_plugin_shortcuts
+from sys_actions import confirm_power_action, resolve_action, run_command
+
 
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "xfce-start-menu")
 WINX_KEYS_FILE = os.path.join(CONFIG_DIR, "winx_keys.json")
@@ -41,6 +43,19 @@ DEFAULT_WINX_KEYS = {
     "desktop":          "D",
 }
 
+GEOMETRY_FILE = os.path.join(CONFIG_DIR, "geometry.json")
+
+def _should_show_unassigned():
+    """Читает флаг show_unassigned из geometry.json (по умолчанию False — прячем [X])."""
+    try:
+        if os.path.exists(GEOMETRY_FILE):
+            with open(GEOMETRY_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    return bool(data.get("show_unassigned", False))
+    except Exception:
+        pass
+    return False
 
 def load_winx_keys():
     keys = DEFAULT_WINX_KEYS.copy()
@@ -203,25 +218,28 @@ def get_winx_schema():
         (_("Search"),               "search"),
         (_("Run"),                  "run"),
         None,
-        (_("Shutdown or sign out"), ("shutdown_menu", [
+        (_("Sign out"),             ("shutdown_menu", [
             (_("Sign out"),         "logout"),
             (_("Sleep"),            "suspend"),
             (_("Hibernate"),        "hibernate"),
-            (_("Shutdown"),         "halt"),
             (_("Restart"),          "reboot"),
+            (_("Shutdown"),         "halt"),
         ])),
         (_("Desktop"),              "desktop"),
     ]
     # fmt: on
 
+def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None, show_unassigned=None):
+    if show_unassigned is None:
+        show_unassigned = _should_show_unassigned()
 
-def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None):
     menu = Gtk.Menu()
     level_keymap = {}
+    built_entries = []
 
     for entry in schema_list:
         if entry is None:
-            menu.append(Gtk.SeparatorMenuItem())
+            built_entries.append(None)
             continue
 
         label_text, target = entry
@@ -230,7 +248,11 @@ def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None):
             cmd_key, sub_schema = target
             item = Gtk.MenuItem(label=label_text)
             submenu = build_menu_level(
-                sub_schema, winx_keys, anchor=anchor, parent_key=cmd_key
+                sub_schema,
+                winx_keys,
+                anchor=anchor,
+                parent_key=cmd_key,
+                show_unassigned=show_unassigned,
             )
             item.set_submenu(submenu)
         else:
@@ -240,11 +262,20 @@ def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None):
                 item.connect("activate", lambda w, a=anchor: show_run_dialog(a))
             else:
                 suffix, action = resolve_action(cmd_key)
+                if suffix == " [X]" and not show_unassigned:
+                    continue
+
                 item = Gtk.MenuItem(label=label_text + suffix)
-                if callable(action):
-                    item.connect("activate", lambda w, fn=action: fn())
-                else:
-                    item.connect("activate", lambda w, c=action: run_command(c))
+
+                def _on_item_activate(w, key=cmd_key, act=action):
+                    if not confirm_power_action(key):
+                        return
+                    if callable(act):
+                        act()
+                    else:
+                        run_command(act)
+
+                item.connect("activate", _on_item_activate)
 
         parsed = _parse_key_spec(winx_keys.get(cmd_key))
         if parsed:
@@ -255,11 +286,26 @@ def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None):
         if hint:
             _attach_delayed_tooltip(item, f"<tt><b>{hint}</b></tt>", delay_ms=2000)
 
-        menu.append(item)
+        built_entries.append(item)
+
+    # Убираем висячие разделители в начале, в конце и дублирующиеся подряд
+    cleaned_entries = []
+    for item in built_entries:
+        if item is None:
+            if not cleaned_entries or cleaned_entries[-1] is None:
+                continue
+        cleaned_entries.append(item)
+    if cleaned_entries and cleaned_entries[-1] is None:
+        cleaned_entries.pop()
+
+    for item in cleaned_entries:
+        if item is None:
+            menu.append(Gtk.SeparatorMenuItem())
+        else:
+            menu.append(item)
 
     _bind_menu_keypress(menu, level_keymap)
     return menu
-
 
 def show_winx_popup(plugin, button, trigger_event=None, anchor=None):
     ensure_plugin_shortcuts(interactive=True)
@@ -278,17 +324,32 @@ def show_winx_popup(plugin, button, trigger_event=None, anchor=None):
         if seat:
             trigger_event.set_device(seat.get_pointer())
 
+    margin = 10  # Отступ от панели в пикселях
+    alloc = button.get_allocation()
+    rect = Gdk.Rectangle()
+    rect.x = alloc.x
+    rect.y = alloc.y
+    rect.width = alloc.width
+    rect.height = alloc.height
+
     pos = plugin.get_screen_position().value_nick.lower()
     if pos in ("n", "nw-h", "ne-h"):
-        widget_anchor, menu_anchor = Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST
+        rect.y += margin
+        rect_anchor, menu_anchor = Gdk.Gravity.SOUTH_WEST, Gdk.Gravity.NORTH_WEST
     elif pos in ("w", "nw-v", "sw-v"):
-        widget_anchor, menu_anchor = Gdk.Gravity.NORTH_EAST, Gdk.Gravity.NORTH_WEST
+        rect.x += margin
+        rect_anchor, menu_anchor = Gdk.Gravity.NORTH_EAST, Gdk.Gravity.NORTH_WEST
     elif pos in ("e", "ne-v", "se-v"):
-        widget_anchor, menu_anchor = Gdk.Gravity.NORTH_WEST, Gdk.Gravity.NORTH_EAST
+        rect.x -= margin
+        rect_anchor, menu_anchor = Gdk.Gravity.NORTH_WEST, Gdk.Gravity.NORTH_EAST
     else:
-        widget_anchor, menu_anchor = Gdk.Gravity.NORTH_WEST, Gdk.Gravity.SOUTH_WEST
+        # Панель снизу (по умолчанию)
+        rect.y -= margin
+        rect_anchor, menu_anchor = Gdk.Gravity.NORTH_WEST, Gdk.Gravity.SOUTH_WEST
 
-    winx_popup.popup_at_widget(button, widget_anchor, menu_anchor, trigger_event)
+    winx_popup.popup_at_rect(
+        button.get_window(), rect, rect_anchor, menu_anchor, trigger_event
+    )
     return False
 
 

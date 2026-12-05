@@ -1,7 +1,10 @@
+import ctypes
+import ctypes.util
 import json
 import os
 import subprocess
 import sys
+import time
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 if BASE_DIR not in sys.path:
@@ -15,17 +18,150 @@ gi.require_version("Wnck", "3.0")
 gi.require_version("Libxfce4panel", "2.0")
 from gi.repository import Gdk, Gio, GLib, Gtk, Libxfce4panel, Wnck
 
-
 from sys_actions import execute_winx_key
 from sys_i18n import APP_VERSION, _
 from sys_shortcuts import ensure_plugin_shortcuts
 from sys_winx_menu import show_winx_popup
 
 
+class SuperKeyWatcher:
+    """
+    Отслеживает одиночное нажатие Super_L / Super_R через XQueryKeymap (libX11)
+    без захвата клавиатуры, не мешая комбинациям Win+Up/Down, Win+D, Win+X и др.
+    """
+
+    XK_SUPER_L = 0xFFEB
+    XK_SUPER_R = 0xFFEC
+    MAX_TAP_DURATION = 0.6
+
+    def __init__(self, on_trigger_cb):
+        self.on_trigger_cb = on_trigger_cb
+        self._x11 = None
+        self._display = None
+        self._timer_id = None
+        self._keymap_buf = (ctypes.c_char * 32)()
+
+        self._super_down = False
+        self._other_key_pressed = False
+        self._press_time = 0.0
+
+        self._init_x11()
+
+    def _init_x11(self):
+        lib_name = ctypes.util.find_library("X11") or "libX11.so.6"
+        try:
+            x11 = ctypes.cdll.LoadLibrary(lib_name)
+            x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+            x11.XOpenDisplay.restype = ctypes.c_void_p
+
+            x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+            x11.XCloseDisplay.restype = ctypes.c_int
+
+            x11.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+            x11.XKeysymToKeycode.restype = ctypes.c_ubyte
+
+            x11.XQueryKeymap.argtypes = [ctypes.c_void_p, ctypes.c_char * 32]
+            x11.XQueryKeymap.restype = ctypes.c_int
+
+            display = x11.XOpenDisplay(None)
+            if not display:
+                return
+
+            self._x11 = x11
+            self._display = display
+        except Exception as e:
+            print(f"[xfce-start-menu] SuperKeyWatcher X11 init failed: {e}")
+
+    def start(self, interval_ms=20):
+        if self._display and self._timer_id is None:
+            self._timer_id = GLib.timeout_add(interval_ms, self._poll)
+
+    def stop(self):
+        if self._timer_id is not None:
+            GLib.source_remove(self._timer_id)
+            self._timer_id = None
+        if self._x11 and self._display:
+            self._x11.XCloseDisplay(self._display)
+            self._display = None
+
+    def _is_pointer_button_pressed(self):
+        display = Gdk.Display.get_default()
+        if not display:
+            return False
+        seat = display.get_default_seat()
+        if not seat:
+            return False
+        pointer = seat.get_pointer()
+        if not pointer:
+            return False
+        root_win = display.get_default_screen().get_root_window()
+        _, _, _, state = root_win.get_device_position(pointer)
+        mouse_mask = (
+            Gdk.ModifierType.BUTTON1_MASK
+            | Gdk.ModifierType.BUTTON2_MASK
+            | Gdk.ModifierType.BUTTON3_MASK
+            | Gdk.ModifierType.BUTTON4_MASK
+            | Gdk.ModifierType.BUTTON5_MASK
+        )
+        return bool(state & mouse_mask)
+
+    def _poll(self):
+        if not self._display:
+            return False
+
+        self._x11.XQueryKeymap(self._display, self._keymap_buf)
+
+        kc_l = self._x11.XKeysymToKeycode(self._display, self.XK_SUPER_L)
+        kc_r = self._x11.XKeysymToKeycode(self._display, self.XK_SUPER_R)
+
+        super_codes = set()
+        if kc_l:
+            super_codes.add(kc_l)
+        if kc_r:
+            super_codes.add(kc_r)
+
+        if not super_codes:
+            return True
+
+        super_now = False
+        other_now = False
+
+        for byte_idx in range(32):
+            byte_val = self._keymap_buf[byte_idx][0]
+            if byte_val == 0:
+                continue
+            for bit_idx in range(8):
+                if byte_val & (1 << bit_idx):
+                    keycode = byte_idx * 8 + bit_idx
+                    if keycode in super_codes:
+                        super_now = True
+                    else:
+                        other_now = True
+
+        if super_now:
+            if not self._super_down:
+                self._super_down = True
+                self._press_time = time.monotonic()
+                self._other_key_pressed = other_now or self._is_pointer_button_pressed()
+            else:
+                if other_now or self._is_pointer_button_pressed():
+                    self._other_key_pressed = True
+        else:
+            if self._super_down:
+                elapsed = time.monotonic() - self._press_time
+                was_clean_tap = (not self._other_key_pressed) and (elapsed <= self.MAX_TAP_DURATION)
+                self._super_down = False
+                self._other_key_pressed = False
+
+                if was_clean_tap:
+                    GLib.idle_add(lambda: (self.on_trigger_cb(), False)[-1])
+
+        return True
+
+
 def setup_plugin(plugin):
     Wnck.Screen.get_default()
 
-    # Проверяем целостность хоткеев после отрисовки панели
     GLib.idle_add(lambda: ensure_plugin_shortcuts(interactive=True) and False)
     button = Libxfce4panel.panel_create_toggle_button()
 
@@ -119,6 +255,10 @@ def setup_plugin(plugin):
                 env["START_MENU_ANCHOR"] = json.dumps(anchor)
             app_script = os.path.join(BASE_DIR, "start-menu-app.py")
             subprocess.Popen(["python3", app_script], env=env)
+
+    super_watcher = SuperKeyWatcher(trigger_start_menu)
+    super_watcher.start(interval_ms=20)
+    plugin.connect("destroy", lambda plg: super_watcher.stop())
 
     def on_left_click(btn):
         if btn.get_active():

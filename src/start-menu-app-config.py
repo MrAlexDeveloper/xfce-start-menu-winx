@@ -17,12 +17,15 @@ class MenuConfigManager:
         self.width = 640
         self.height = 520
         self.view_mode = "list1"
-        self.col_widths = {"list1": 240, "list2": 240, "category": 240}
+        self.col_widths = {"list1": 240, "list2": 240, "category_grid": 240}
         self.all_expanded = True
         self.pinned_expanded = True
         self.icon_size_preset = "normal"
         self.tile_padding_preset = "normal"
         self.label_size_preset = "normal"
+        self.show_footer = True
+        self.confirm_power = True
+        self.show_unassigned = False
 
         self.category_overrides = self._load_category_overrides()
         self.pinned_ids = self._load_pinned()
@@ -39,7 +42,7 @@ class MenuConfigManager:
             saved_mode = data.get("view_mode", "list1")
             if saved_mode == "list":
                 saved_mode = "list1"
-            if saved_mode in ("list1", "list2", "grid", "category"):
+            if saved_mode in ("list1", "list2", "grid", "category", "category_grid"):
                 self.view_mode = saved_mode
 
             saved_widths = data.get("col_widths")
@@ -47,7 +50,10 @@ class MenuConfigManager:
                 if "list" in saved_widths and isinstance(saved_widths["list"], int):
                     self.col_widths["list1"] = saved_widths["list"]
                     self.col_widths["list2"] = saved_widths["list"]
-                for k in ("list1", "list2", "category"):
+                if "category" in saved_widths and isinstance(saved_widths["category"], int):
+                    if "category_grid" not in saved_widths:
+                        self.col_widths["category_grid"] = saved_widths["category"]
+                for k in ("list1", "list2", "category_grid"):
                     w_val = saved_widths.get(k)
                     if isinstance(w_val, int) and w_val >= 140:
                         self.col_widths[k] = w_val
@@ -55,7 +61,7 @@ class MenuConfigManager:
                 isinstance(data.get("app_col_width"), int)
                 and data["app_col_width"] >= 140
             ):
-                for k in ("list1", "list2", "category"):
+                for k in ("list1", "list2", "category_grid"):
                     self.col_widths[k] = data["app_col_width"]
 
             self.all_expanded = bool(data.get("all_expanded", True))
@@ -67,6 +73,11 @@ class MenuConfigManager:
                 self.tile_padding_preset = data["tile_padding_preset"]
             if data.get("label_size_preset") in ("small", "normal", "large", "huge"):
                 self.label_size_preset = data["label_size_preset"]
+
+            self.show_footer = bool(data.get("show_footer", True))
+            self.confirm_power = bool(data.get("confirm_power", True))
+            self.show_unassigned = bool(data.get("show_unassigned", False)) 
+
         except Exception as e:
             print(f"Can't read geometry.json: {e}")
 
@@ -83,15 +94,22 @@ class MenuConfigManager:
             "icon_size_preset": self.icon_size_preset,
             "tile_padding_preset": self.tile_padding_preset,
             "label_size_preset": self.label_size_preset,
+            "show_footer": self.show_footer,
+            "confirm_power": self.confirm_power,
+            "show_unassigned": self.show_unassigned,
         }
         try:
-            self.geometry_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            self.geometry_file.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         except Exception as e:
             print(f"Can't save geometry.json: {e}")
 
     def get_icon_pixel_size(self):
         mapping = {"small": 24, "normal": 32, "large": 40, "huge": 48}
         return mapping.get(self.icon_size_preset, 32)
+
+    def get_small_icon_pixel_size(self):
+        mapping = {"small": 16, "normal": 20, "large": 24, "huge": 28}
+        return mapping.get(self.icon_size_preset, 20)
 
     def get_tile_spacing(self):
         # (padding_v, padding_h, flowbox_gap, vbox_spacing, max_chars, max_cols)
@@ -125,7 +143,7 @@ class MenuConfigManager:
     def save_category_overrides(self):
         try:
             self.overrides_file.write_text(
-                json.dumps(self.category_overrides, indent=2, ensure_ascii=False),
+                json.dumps(self.category_overrides, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",
             )
         except Exception as e:
@@ -144,7 +162,7 @@ class MenuConfigManager:
     def save_pinned(self):
         try:
             self.pinned_file.write_text(
-                json.dumps(self.pinned_ids, indent=2, ensure_ascii=False),
+                json.dumps(self.pinned_ids, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",
             )
         except Exception as e:
