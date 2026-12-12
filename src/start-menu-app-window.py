@@ -65,6 +65,7 @@ class XfceStartMenu(Gtk.Window):
         self.connect("leave-notify-event", self.on_leave_notify)
         self.connect("enter-notify-event", self.on_enter_notify)
         self.connect("delete-event", lambda w, e: (self.hide_menu(), True))
+        self.connect("size-allocate", self.on_size_allocate)
 
         self.setup_ui()
         self.reload_menu_data()
@@ -219,7 +220,17 @@ class XfceStartMenu(Gtk.Window):
         self.config.confirm_power = check_btn.get_active()
         self.save_geometry()
 
-    def _get_view_title(self, mode_id):
+    def _get_view_title(self, mode_id, compact=False):
+        if compact:
+            titles = {
+                "category": _("Category"),
+                "category_grid": _("Category (Grid)"),
+                "list1": _("List 1"),
+                "list2": _("List 2"),
+                "grid": _("Grid"),
+            }
+            return titles.get(mode_id, _("List 1"))
+
         titles = {
             "category": _("View: Category"),
             "category_grid": _("View: Category (Grid)"),
@@ -228,6 +239,20 @@ class XfceStartMenu(Gtk.Window):
             "grid": _("View: Grid"),
         }
         return titles.get(mode_id, _("View: List 1"))
+
+    def _update_view_btn_label(self, width=None):
+        if not hasattr(self, "view_btn_label"):
+            return
+        if width is None:
+            width = self.get_allocation().width
+        if width <= 1:
+            width = self.config.width
+
+        # Увеличен порог: для окна со скриншота подойдёт ~360–380 px
+        compact = width < 370
+        new_text = self._get_view_title(self.config.view_mode, compact=compact)
+        if self.view_btn_label.get_text() != new_text:
+            self.view_btn_label.set_text(new_text)
 
     def _update_footer_icon_sizes(self):
         px = self.config.get_small_icon_pixel_size()
@@ -322,7 +347,7 @@ class XfceStartMenu(Gtk.Window):
         header_box.pack_end(self.view_btn, False, False, 0)
         main_box.pack_start(header_box, False, False, 0)
 
-        self.view_btn_label.set_text(self._get_view_title(self.config.view_mode))
+        self._update_view_btn_label()
 
         # 2c. Прокручиваемая область списка / категорий
         self.scroll = Gtk.ScrolledWindow()
@@ -555,7 +580,7 @@ class XfceStartMenu(Gtk.Window):
         self.active_category_filter = None
         self.back_btn.hide()
         self.section_label.set_text(_("All"))
-        self.view_btn_label.set_text(self._get_view_title(mode_id))
+        self._update_view_btn_label()
 
         for mid, img in self.view_checks.items():
             img.set_opacity(1.0 if mid == mode_id else 0.0)
@@ -1262,6 +1287,11 @@ class XfceStartMenu(Gtk.Window):
                 self.grab_seat(event, cursor=None)
         return False
 
+    def on_size_allocate(self, widget, allocation):
+        # Откладываем смену текста на следующий цикл отрисовки,
+        # чтобы не ломать текущий проход size-allocate в GTK 3
+        GLib.idle_add(self._update_view_btn_label, allocation.width)
+
     def grab_seat(self, event=None, cursor=None):
         if self._active_cascade_menu is not None:
             return False
@@ -1448,6 +1478,7 @@ class XfceStartMenu(Gtk.Window):
         self.reset_scroll_and_selection()
         GLib.idle_add(lambda: (self.reset_scroll_and_selection(), False)[ -1 ])
 
+        self._update_view_btn_label(self.config.width)
         self.present_with_time(Gdk.CURRENT_TIME)
         self.search_entry.grab_focus()
 
