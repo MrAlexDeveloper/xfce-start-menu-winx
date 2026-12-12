@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:31+0500\n"
+"POT-Creation-Date: 2026-12-12 16:09+0500\n"
 "PO-Revision-Date: 2026-12-05 11:20+0300\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Russian\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/start-menu-app-constants.py:220 src/start-menu-app-window.py:660
+#: src/start-menu-app-constants.py:220 src/start-menu-app-window.py:685
 #: src/sys_winx_menu.py:221 src/sys_winx_menu.py:222
 msgid "Sign out"
 msgstr "Выход"
@@ -74,11 +74,11 @@ msgstr "Широко"
 msgid "Path not found"
 msgstr "Путь не найден"
 
-#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:999
+#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:1024
 msgid "File:"
 msgstr "Файл:"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1000
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1025
 msgid "Categories:"
 msgstr "Категории:"
 
@@ -90,7 +90,7 @@ msgstr "Закреплено"
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr "Нет закреплённых приложений (ПКМ по приложению, чтобы закрепить)"
 
-#: src/start-menu-app-pinned.py:268 src/start-menu-app-window.py:1122
+#: src/start-menu-app-pinned.py:268 src/start-menu-app-window.py:1147
 msgid "Unpin from top"
 msgstr "Открепить"
 
@@ -102,105 +102,106 @@ msgstr "Переместить влево"
 msgid "Move right"
 msgstr "Переместить вправо"
 
-#: src/start-menu-app-window.py:122
+#: src/start-menu-app-window.py:123
 msgid "Icon size"
 msgstr "Размер значков"
 
-#: src/start-menu-app-window.py:133
+#: src/start-menu-app-window.py:134
 msgid "Item spacing"
 msgstr "Интервал элементов"
 
-#: src/start-menu-app-window.py:144
+#: src/start-menu-app-window.py:145
 msgid "Label size"
 msgstr "Размер подписей"
 
-#: src/start-menu-app-window.py:154
+#: src/start-menu-app-window.py:155
 msgid "Show power buttons"
 msgstr "Показывать кнопки питания"
 
-#: src/start-menu-app-window.py:159
+#: src/start-menu-app-window.py:160
 msgid "Confirm power actions"
 msgstr "Спрашивать при выходе"
 
-#: src/start-menu-app-window.py:224
-msgid "View: Category"
-msgstr "Вид: Категории"
-
-#: src/start-menu-app-window.py:225
-msgid "View: Category (Grid)"
-msgstr "Вид: Категории (сетка)"
-
-#: src/start-menu-app-window.py:226 src/start-menu-app-window.py:230
-msgid "View: List 1"
-msgstr "Вид: Список 1"
-
-#: src/start-menu-app-window.py:227
-msgid "View: List 2"
-msgstr "Вид: Список 2"
-
-#: src/start-menu-app-window.py:228
-msgid "View: Grid"
-msgstr "Вид: Сетка"
-
-#: src/start-menu-app-window.py:250
-msgid "Search for apps..."
-msgstr "Поиск приложений..."
-
-#: src/start-menu-app-window.py:256
-msgid "Appearance settings"
-msgstr "Настройки внешнего вида"
-
-#: src/start-menu-app-window.py:286
-msgid "Back to categories"
-msgstr "Назад к категориям"
-
-#: src/start-menu-app-window.py:301 src/start-menu-app-window.py:557
-#: src/start-menu-app-window.py:1071 src/start-menu-app-window.py:1086
-#: src/start-menu-app-window.py:1414
-msgid "All"
-msgstr "Все"
-
-#: src/start-menu-app-window.py:360
-msgid "Application"
-msgstr "Приложение"
-
-#: src/start-menu-app-window.py:385
-msgid "Categories"
-msgstr "Категории"
-
-#: src/start-menu-app-window.py:525
+#: src/start-menu-app-window.py:226 src/start-menu-app-window.py:550
 msgid "Category"
 msgstr "Категории"
 
-#: src/start-menu-app-window.py:526
+#: src/start-menu-app-window.py:227 src/start-menu-app-window.py:551
 msgid "Category (Grid)"
 msgstr "Категории (сетка)"
 
-#: src/start-menu-app-window.py:527
-msgid "Grid"
-msgstr "Сетка"
-
-#: src/start-menu-app-window.py:528
+#: src/start-menu-app-window.py:228 src/start-menu-app-window.py:232
+#: src/start-menu-app-window.py:553
 msgid "List 1"
 msgstr "Список 1"
 
-#: src/start-menu-app-window.py:529
+#: src/start-menu-app-window.py:229 src/start-menu-app-window.py:554
 msgid "List 2"
 msgstr "Список 2"
 
-#: src/start-menu-app-window.py:1080
+#: src/start-menu-app-window.py:230 src/start-menu-app-window.py:552
+msgid "Grid"
+msgstr "Сетка"
+
+#: src/start-menu-app-window.py:235
+msgid "View: Category"
+msgstr "Вид: Категории"
+
+#: src/start-menu-app-window.py:236
+msgid "View: Category (Grid)"
+msgstr "Вид: Категории (сетка)"
+
+#: src/start-menu-app-window.py:237 src/start-menu-app-window.py:241
+msgid "View: List 1"
+msgstr "Вид: Список 1"
+
+#: src/start-menu-app-window.py:238
+msgid "View: List 2"
+msgstr "Вид: Список 2"
+
+#: src/start-menu-app-window.py:239
+msgid "View: Grid"
+msgstr "Вид: Сетка"
+
+#: src/start-menu-app-window.py:275
+msgid "Search for apps..."
+msgstr "Поиск приложений..."
+
+#: src/start-menu-app-window.py:281
+msgid "Appearance settings"
+msgstr "Настройки внешнего вида"
+
+#: src/start-menu-app-window.py:311
+msgid "Back to categories"
+msgstr "Назад к категориям"
+
+#: src/start-menu-app-window.py:326 src/start-menu-app-window.py:582
+#: src/start-menu-app-window.py:1096 src/start-menu-app-window.py:1111
+#: src/start-menu-app-window.py:1444
+msgid "All"
+msgstr "Все"
+
+#: src/start-menu-app-window.py:385
+msgid "Application"
+msgstr "Приложение"
+
+#: src/start-menu-app-window.py:410
+msgid "Categories"
+msgstr "Категории"
+
+#: src/start-menu-app-window.py:1105
 msgid "Search results"
 msgstr "Результаты поиска"
 
-#: src/start-menu-app-window.py:1122
+#: src/start-menu-app-window.py:1147
 msgid "Pin to top"
 msgstr "Закрепить сверху"
 
-#: src/start-menu-app-window.py:1129
+#: src/start-menu-app-window.py:1154
 msgid "Move to category:"
 msgstr "Переместить в категорию:"
 
-#: src/start-menu-app-window.py:1145
+#: src/start-menu-app-window.py:1170
 msgid "Reset to automatic"
 msgstr "Сбросить на автоматическую"
 

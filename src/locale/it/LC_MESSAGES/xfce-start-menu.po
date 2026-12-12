@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 13:31+0500\n"
+"POT-Creation-Date: 2026-12-12 16:09+0500\n"
 "PO-Revision-Date: 2026-11-21 12:30+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Italian\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/start-menu-app-constants.py:220 src/start-menu-app-window.py:660
+#: src/start-menu-app-constants.py:220 src/start-menu-app-window.py:685
 #: src/sys_winx_menu.py:221 src/sys_winx_menu.py:222
 msgid "Sign out"
 msgstr "Disconnetti"
@@ -73,11 +73,11 @@ msgstr ""
 msgid "Path not found"
 msgstr "Percorso non trovato"
 
-#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:999
+#: src/start-menu-app-grid.py:88 src/start-menu-app-window.py:1024
 msgid "File:"
 msgstr "File:"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1000
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1025
 msgid "Categories:"
 msgstr ""
 
@@ -89,7 +89,7 @@ msgstr ""
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr ""
 
-#: src/start-menu-app-pinned.py:268 src/start-menu-app-window.py:1122
+#: src/start-menu-app-pinned.py:268 src/start-menu-app-window.py:1147
 msgid "Unpin from top"
 msgstr ""
 
@@ -101,107 +101,108 @@ msgstr ""
 msgid "Move right"
 msgstr ""
 
-#: src/start-menu-app-window.py:122
+#: src/start-menu-app-window.py:123
 msgid "Icon size"
 msgstr ""
 
-#: src/start-menu-app-window.py:133
+#: src/start-menu-app-window.py:134
 msgid "Item spacing"
 msgstr ""
 
-#: src/start-menu-app-window.py:144
+#: src/start-menu-app-window.py:145
 msgid "Label size"
 msgstr ""
 
-#: src/start-menu-app-window.py:154
+#: src/start-menu-app-window.py:155
 msgid "Show power buttons"
 msgstr ""
 
-#: src/start-menu-app-window.py:159
+#: src/start-menu-app-window.py:160
 msgid "Confirm power actions"
 msgstr ""
 
-#: src/start-menu-app-window.py:224
+#: src/start-menu-app-window.py:226 src/start-menu-app-window.py:550
+msgid "Category"
+msgstr ""
+
+#: src/start-menu-app-window.py:227 src/start-menu-app-window.py:551
+msgid "Category (Grid)"
+msgstr ""
+
+#: src/start-menu-app-window.py:228 src/start-menu-app-window.py:232
+#: src/start-menu-app-window.py:553
+msgid "List 1"
+msgstr ""
+
+#: src/start-menu-app-window.py:229 src/start-menu-app-window.py:554
+msgid "List 2"
+msgstr ""
+
+#: src/start-menu-app-window.py:230 src/start-menu-app-window.py:552
+msgid "Grid"
+msgstr ""
+
+#: src/start-menu-app-window.py:235
 msgid "View: Category"
 msgstr ""
 
-#: src/start-menu-app-window.py:225
+#: src/start-menu-app-window.py:236
 msgid "View: Category (Grid)"
 msgstr ""
 
-#: src/start-menu-app-window.py:226 src/start-menu-app-window.py:230
+#: src/start-menu-app-window.py:237 src/start-menu-app-window.py:241
 msgid "View: List 1"
 msgstr ""
 
-#: src/start-menu-app-window.py:227
+#: src/start-menu-app-window.py:238
 msgid "View: List 2"
 msgstr ""
 
-#: src/start-menu-app-window.py:228
+#: src/start-menu-app-window.py:239
 msgid "View: Grid"
 msgstr ""
 
-#: src/start-menu-app-window.py:250
+#: src/start-menu-app-window.py:275
 msgid "Search for apps..."
 msgstr ""
 
-#: src/start-menu-app-window.py:256
+#: src/start-menu-app-window.py:281
 msgid "Appearance settings"
 msgstr ""
 
-#: src/start-menu-app-window.py:286
+#: src/start-menu-app-window.py:311
 msgid "Back to categories"
 msgstr ""
 
-#: src/start-menu-app-window.py:301 src/start-menu-app-window.py:557
-#: src/start-menu-app-window.py:1071 src/start-menu-app-window.py:1086
-#: src/start-menu-app-window.py:1414
+#: src/start-menu-app-window.py:326 src/start-menu-app-window.py:582
+#: src/start-menu-app-window.py:1096 src/start-menu-app-window.py:1111
+#: src/start-menu-app-window.py:1444
 msgid "All"
 msgstr ""
 
-#: src/start-menu-app-window.py:360
+#: src/start-menu-app-window.py:385
 #, fuzzy
 msgid "Application"
 msgstr "Menu delle applicazioni"
 
-#: src/start-menu-app-window.py:385
+#: src/start-menu-app-window.py:410
 msgid "Categories"
 msgstr ""
 
-#: src/start-menu-app-window.py:525
-msgid "Category"
-msgstr ""
-
-#: src/start-menu-app-window.py:526
-msgid "Category (Grid)"
-msgstr ""
-
-#: src/start-menu-app-window.py:527
-msgid "Grid"
-msgstr ""
-
-#: src/start-menu-app-window.py:528
-msgid "List 1"
-msgstr ""
-
-#: src/start-menu-app-window.py:529
-msgid "List 2"
-msgstr ""
-
-#: src/start-menu-app-window.py:1080
+#: src/start-menu-app-window.py:1105
 #, fuzzy
 msgid "Search results"
 msgstr "Cerca"
 
-#: src/start-menu-app-window.py:1122
+#: src/start-menu-app-window.py:1147
 msgid "Pin to top"
 msgstr ""
 
-#: src/start-menu-app-window.py:1129
+#: src/start-menu-app-window.py:1154
 msgid "Move to category:"
 msgstr ""
 
-#: src/start-menu-app-window.py:1145
+#: src/start-menu-app-window.py:1170
 msgid "Reset to automatic"
 msgstr ""
 
