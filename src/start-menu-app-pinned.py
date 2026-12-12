@@ -1,16 +1,18 @@
+# start-menu-app-pinned.py
 from gi.repository import Gtk, Gdk, GLib, Pango
 from start_menu_app_constants import _
 from start_menu_app_data import make_icon_widget
 
 
 class PinnedSection(Gtk.Box):
-    def __init__(self, config, repo, on_launch_cb, on_changed_cb, on_drag_end_cb=None):
+    def __init__(self, config, repo, on_launch_cb, on_changed_cb, on_drag_end_cb=None, on_context_menu_cb=None):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.config = config
         self.repo = repo
         self.on_launch_cb = on_launch_cb
         self.on_changed_cb = on_changed_cb
-        self._has_items = False
+        self.on_context_menu_cb = on_context_menu_cb
+
 
         # Состояние внутреннего перетаскивания
         self._drag_src_id = None
@@ -263,6 +265,7 @@ class PinnedSection(Gtk.Box):
         self.on_changed_cb(save_geom=True)
 
     def _show_context_menu(self, event, app, idx, total):
+        from start_menu_app_constants import CATEGORY_NAMES
         menu = Gtk.Menu()
 
         unpin_item = Gtk.MenuItem(label=_("Unpin from top"))
@@ -279,6 +282,33 @@ class PinnedSection(Gtk.Box):
                 right_item = Gtk.MenuItem(label=_("Move right"))
                 right_item.connect("activate", lambda w: self._move(app["id"], 1))
                 menu.append(right_item)
+
+        # Добавляем смену категории и для закреплённых приложений
+        win = self.get_toplevel()
+        if hasattr(win, "move_app_to_category"):
+            menu.append(Gtk.SeparatorMenuItem())
+            header = Gtk.MenuItem(label=_("Move to category:"))
+            header.set_sensitive(False)
+            menu.append(header)
+            menu.append(Gtk.SeparatorMenuItem())
+
+            for cat_name in CATEGORY_NAMES:
+                prefix = "● " if app["category"] == cat_name else "    "
+                item = Gtk.MenuItem(label=f"{prefix}{_(cat_name)}")
+                item.connect(
+                    "activate",
+                    lambda w, aid=app["id"], c=cat_name: win.move_app_to_category(aid, c),
+                )
+                menu.append(item)
+
+            if app["is_manual"]:
+                menu.append(Gtk.SeparatorMenuItem())
+                reset_item = Gtk.MenuItem(label=_("Reset to automatic"))
+                reset_item.connect(
+                    "activate",
+                    lambda w, aid=app["id"]: win.move_app_to_category(aid, None),
+                )
+                menu.append(reset_item)
 
         menu.show_all()
         menu.popup_at_pointer(event)

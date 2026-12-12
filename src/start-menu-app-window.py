@@ -1,3 +1,4 @@
+# start-menu-app-window.py
 from gi.repository import Gtk, Gdk, GLib, Pango
 from start_menu_app_constants import (
     APP_VERSION,
@@ -295,7 +296,9 @@ class XfceStartMenu(Gtk.Window):
             on_launch_cb=self.launch_app,
             on_changed_cb=self._on_pinned_changed,
             on_drag_end_cb=lambda: GLib.idle_add(lambda: (self.grab_seat(), False)[ -1 ]),
+            on_context_menu_cb=self.show_app_context_menu,
         )
+
         main_box.pack_start(self.pinned_section, False, False, 0)
 
         # 2b. Закреплённый заголовок секции All / Категории (не уезжает при скролле)
@@ -730,17 +733,6 @@ class XfceStartMenu(Gtk.Window):
             event.set_device(seat.get_pointer())
         return event
 
-    def _close_cascade_menu(self):
-        self._set_cascade_hover_row(None)
-        if self._active_cascade_row is not None:
-            self._active_cascade_row.get_style_context().remove_class("cat-row-active")
-            self._active_cascade_row = None
-        if self._active_cascade_menu is not None:
-            menu = self._active_cascade_menu
-            self._active_cascade_menu = None
-            menu.popdown()
-            GLib.idle_add(menu.destroy)
-
     def _find_classic_row_at_root(self, x_root, y_root):
         if not hasattr(self, "cat_list_box") or not self.cat_list_box.get_visible():
             return None
@@ -750,7 +742,7 @@ class XfceStartMenu(Gtk.Window):
             win = child.get_window()
             if not win:
                 continue
-            _, wx, wy = win.get_origin()
+            _ok, wx, wy = win.get_origin()
             alloc = child.get_allocation()
             rx = wx + alloc.x
             ry = wy + alloc.y
@@ -769,51 +761,30 @@ class XfceStartMenu(Gtk.Window):
         if row_btn is not None:
             row_btn.get_style_context().add_class("cat-row-hover")
 
-    def _on_cascade_menu_motion(self, menu, event):
-        menu_win = menu.get_window()
-        if menu_win:
-            _, mx, my = menu_win.get_origin()
-            mw = menu_win.get_width()
-            mh = menu_win.get_height()
-            if mx <= event.x_root <= mx + mw and my <= event.y_root <= my + mh:
-                self._set_cascade_hover_row(None)
-                return False
+    def _close_cascade_menu(self):
+        self._set_cascade_hover_row(None)
+        if self._active_cascade_row is not None:
+            self._active_cascade_row.get_style_context().remove_class("cat-row-active")
+            self._active_cascade_row = None
+        if self._active_cascade_menu is not None:
+            win = self._active_cascade_menu
+            self._active_cascade_menu = None
+            win.hide()
+            win.destroy()
+            if self.get_visible():
+                GLib.idle_add(lambda: (self.grab_seat(), False)[-1])
 
-        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
-        self._set_cascade_hover_row(target_row)
-        return False
-
-    def _on_cascade_menu_button_press(self, menu, event):
-        if event.button != 1:
+    def _on_cascade_popup_button_press(self, popup_win, event):
+        if getattr(self, "_is_context_menu_open", False):
             return False
 
-        menu_win = menu.get_window()
-        if menu_win:
-            _, mx, my = menu_win.get_origin()
-            mw = menu_win.get_width()
-            mh = menu_win.get_height()
-            if mx <= event.x_root <= mx + mw and my <= event.y_root <= my + mh:
-                return False
+        alloc = popup_win.get_allocation()
+        if (0 <= event.x <= alloc.width) and (0 <= event.y <= alloc.height):
+            return False
 
+        # Клик по строке категории в главном окне — переключаем или закрываем каскад
         target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
         if target_row is not None:
-            self._pending_switch_row = target_row
-            target_row.get_style_context().add_class("cat-row-pressed")
-            return True
-
-        return False
-
-    def _on_cascade_menu_button_release(self, menu, event):
-        if event.button != 1:
-            return False
-
-        pending_row = getattr(self, "_pending_switch_row", None)
-        self._pending_switch_row = None
-        if pending_row is not None:
-            pending_row.get_style_context().remove_class("cat-row-pressed")
-
-        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
-        if target_row is not None and target_row is pending_row:
             prev_row = self._active_cascade_row
             self._close_cascade_menu()
             if target_row is not prev_row:
@@ -822,6 +793,27 @@ class XfceStartMenu(Gtk.Window):
                     self._open_cascade_menu_for_row(target_row, builder)
             return True
 
+        # Клик вне всплывающего списка: закрываем список и возвращаем захват главному окну
+        self._close_cascade_menu()
+
+        main_win = self.get_window()
+        if main_win:
+            _ok, mx, my = main_win.get_origin()
+            m_alloc = self.get_allocation()
+            inside_main = (mx <= event.x_root <= mx + m_alloc.width) and (
+                my <= event.y_root <= my + m_alloc.height
+            )
+            if not inside_main:
+                self.hide_menu()
+                return True
+
+        # Клик был внутри главного окна (в Pinned, поиск, пустое место):
+        # возвращаем False, чтобы событие дошло до виджетов главного окна
+        return False
+
+    def _on_cascade_popup_motion(self, popup_win, event):
+        target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
+        self._set_cascade_hover_row(target_row)
         return False
 
     def _open_cascade_menu_for_row(self, row_btn, menu_builder):
@@ -830,86 +822,126 @@ class XfceStartMenu(Gtk.Window):
 
         self._close_cascade_menu()
 
-        menu = menu_builder()
-        if not menu:
+        popup = menu_builder()
+        if not popup:
             return
 
-        menu.connect("button-press-event", self._on_cascade_menu_button_press)
-        menu.connect("button-release-event", self._on_cascade_menu_button_release)
-        menu.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
-        menu.connect("motion-notify-event", self._on_cascade_menu_motion)
-
-        self._active_cascade_menu = menu
+        self._active_cascade_menu = popup
         self._active_cascade_row = row_btn
         row_btn.get_style_context().add_class("cat-row-active")
 
-        def _on_menu_deactivate(m):
-            if self._active_cascade_menu is m:
-                self._set_cascade_hover_row(None)
-                if self._active_cascade_row is not None:
-                    self._active_cascade_row.get_style_context().remove_class("cat-row-active")
-                    self._active_cascade_row = None
-                self._active_cascade_menu = None
-            GLib.idle_add(m.destroy)
-            if self.get_visible():
-                GLib.idle_add(lambda: (self.grab_seat(), False)[ -1 ])
+        popup.show_all()
 
-        menu.connect("deactivate", _on_menu_deactivate)
+        # Позиционируем всплывающее окно строго сбоку от выбранной строки категории
+        row_win = row_btn.get_window()
+        if row_win:
+            _ok, rx, ry = row_win.get_origin()
+            r_alloc = row_btn.get_allocation()
+            _min_w, nat_w = popup.get_preferred_width()
+            _min_h, nat_h = popup.get_preferred_height()
 
-        if self.expand_h == "west":
-            widget_anchor = Gdk.Gravity.NORTH_WEST
-            menu_anchor = Gdk.Gravity.NORTH_EAST
-        else:
-            widget_anchor = Gdk.Gravity.NORTH_EAST
-            menu_anchor = Gdk.Gravity.NORTH_WEST
+            display = self.get_display()
+            monitor = display.get_monitor_at_point(rx, ry)
+            wa = monitor.get_workarea() if monitor else None
 
+            if self.expand_h == "west":
+                px = rx + r_alloc.x - nat_w - 2
+            else:
+                px = rx + r_alloc.x + r_alloc.width + 2
+            py = ry + r_alloc.y
+
+            if wa:
+                px = max(wa.x + 4, min(px, wa.x + wa.width - nat_w - 4))
+                py = max(wa.y + 4, min(py, wa.y + wa.height - nat_h - 4))
+
+            popup.move(int(px), int(py))
+
+        # Захватываем ввод на окно списка приложений, чтобы клики вне его закрывали список
+        popup_win = popup.get_window()
         seat = self.get_display().get_default_seat()
-        if seat:
-            seat.ungrab()
+        if popup_win and seat:
+            seat.grab(
+                popup_win,
+                Gdk.SeatCapabilities.POINTER | Gdk.SeatCapabilities.KEYBOARD,
+                True,
+                None,
+                None,
+                None,
+                None,
+            )
 
-        trigger_event = self._make_synthetic_trigger_event(row_btn)
-        menu.popup_at_widget(row_btn, widget_anchor, menu_anchor, trigger_event)
+    def _make_cascade_popup_window(self):
+        popup = Gtk.Window(type=Gtk.WindowType.POPUP)
+        popup.set_decorated(False)
+        popup.set_keep_above(True)
+        popup.set_type_hint(Gdk.WindowTypeHint.POPUP_MENU)
+        popup.add_events(
+            Gdk.EventMask.BUTTON_PRESS_MASK | Gdk.EventMask.POINTER_MOTION_MASK
+        )
+        popup.connect("button-press-event", self._on_cascade_popup_button_press)
+        popup.connect("motion-notify-event", self._on_cascade_popup_motion)
+        popup.connect("key-press-event", self.on_key_press)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        box.set_margin_top(4)
+        box.set_margin_bottom(4)
+        box.set_margin_start(4)
+        box.set_margin_end(4)
+        popup.add(box)
+        return popup, box
 
     def _build_apps_cascade_menu(self, apps, icon_px):
-        menu = Gtk.Menu()
-        menu.set_reserve_toggle_size(False)
+        popup, box = self._make_cascade_popup_window()
 
         for app in apps:
-            item = Gtk.MenuItem()
-            box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            btn = Gtk.Button()
+            btn.set_relief(Gtk.ReliefStyle.NONE)
+            btn.get_style_context().add_class("cat-list-row")
+
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
             icon_w = make_icon_widget(app["icon_name"], icon_px)
             lbl = Gtk.Label(label=app["name"], xalign=0)
-            box.pack_start(icon_w, False, False, 0)
-            box.pack_start(lbl, True, True, 0)
-            item.add(box)
-            item.connect("activate", lambda w, a=app: self.launch_app(a))
-            menu.append(item)
+            row.pack_start(icon_w, False, False, 0)
+            row.pack_start(lbl, True, True, 0)
+            btn.add(row)
 
-        menu.show_all()
-        return menu
+            # Точно так же, как в Pinned: ЛКМ запускает, ПКМ открывает show_app_context_menu
+            btn.connect("clicked", lambda w, a=app: self.launch_app(a))
+            btn.connect("button-press-event", self._on_cascade_btn_right_click, app)
+            box.pack_start(btn, False, False, 0)
+
+        return popup
+
+    def _on_cascade_btn_right_click(self, btn, event, app):
+        if event.button == 3:
+            self.show_app_context_menu(app, event)
+            return True
+        return False
 
     def _build_power_cascade_menu(self, icon_px):
-        menu = Gtk.Menu()
-        menu.get_style_context().add_class("cat-cascade-menu")
+        popup, box = self._make_cascade_popup_window()
 
         for action_key, title_en, icon_name, fallback_cmd in POWER_MENU_ITEMS:
-            item = Gtk.MenuItem()
+            btn = Gtk.Button()
+            btn.set_relief(Gtk.ReliefStyle.NONE)
+            btn.get_style_context().add_class("cat-list-row")
+
             row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
             icon_w = make_icon_widget(icon_name, icon_px)
             lbl = Gtk.Label(label=_(title_en), xalign=0)
             row.pack_start(icon_w, False, False, 0)
             row.pack_start(lbl, True, True, 0)
-            item.add(row)
-            item.connect(
-                "activate",
+            btn.add(row)
+            btn.connect(
+                "clicked",
                 self._on_power_item_activated,
                 action_key,
                 fallback_cmd,
             )
-            menu.append(item)
+            box.pack_start(btn, False, False, 0)
 
-        menu.show_all()
-        return menu
+        return popup
+
 
     def _on_power_item_activated(self, widget, action_key, fallback_cmd):
         self._close_cascade_menu()
@@ -1174,6 +1206,35 @@ class XfceStartMenu(Gtk.Window):
             )
             menu.append(reset_item)
 
+        self._is_context_menu_open = True
+
+        def _on_ctx_deactivate(m):
+            self._is_context_menu_open = False
+            GLib.idle_add(m.destroy)
+            # Возвращаем захват активному окну (открытому списку категории или главному окну)
+            target_win = (
+                self._active_cascade_menu.get_window()
+                if self._active_cascade_menu is not None
+                else self.get_window()
+            )
+            seat = self.get_display().get_default_seat()
+            if target_win and seat and self.get_visible():
+                GLib.idle_add(
+                    lambda: (
+                        seat.grab(
+                            target_win,
+                            Gdk.SeatCapabilities.POINTER | Gdk.SeatCapabilities.KEYBOARD,
+                            True,
+                            None,
+                            None,
+                            None,
+                            None,
+                        ),
+                        False,
+                    )[-1]
+                )
+
+        menu.connect("deactivate", _on_ctx_deactivate)
         menu.show_all()
         menu.popup_at_pointer(event)
 
@@ -1359,6 +1420,13 @@ class XfceStartMenu(Gtk.Window):
         if event.x < 0 or event.y < 0 or event.x > alloc.width or event.y > alloc.height:
             self.hide_menu()
             return True
+
+        # Если открыт список приложений категории — закрываем его при клике
+        # в пустую область главного окна (строки категорий обрабатывают клик сами)
+        if self._active_cascade_menu is not None:
+            target_row = self._find_classic_row_at_root(event.x_root, event.y_root)
+            if target_row is None:
+                self._close_cascade_menu()
 
         alt_pressed = bool(event.state & Gdk.ModifierType.MOD1_MASK)
         if alt_pressed and event.button == 3:

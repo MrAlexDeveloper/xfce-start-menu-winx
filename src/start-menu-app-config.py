@@ -1,3 +1,4 @@
+# start-menu-app-config.py
 import json
 from pathlib import Path
 from gi.repository import GLib

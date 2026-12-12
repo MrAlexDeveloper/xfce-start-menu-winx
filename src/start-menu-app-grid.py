@@ -1,3 +1,4 @@
+# start-menu-app-grid.py
 from gi.repository import Gtk, GLib, Pango
 from start_menu_app_constants import _
 from start_menu_app_data import make_icon_widget

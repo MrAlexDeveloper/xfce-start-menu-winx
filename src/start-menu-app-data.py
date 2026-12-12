@@ -1,3 +1,4 @@
+# start-menu-app-data.py
 import os
 from gi.repository import Gio, Gtk, GdkPixbuf
 from start_menu_app_constants import IGNORED_CATEGORIES, FIXED_CATEGORIES, _

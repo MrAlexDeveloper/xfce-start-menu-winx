@@ -1,3 +1,4 @@
+# start-menu-app-constants.py
 import os
 import gettext
 import locale
