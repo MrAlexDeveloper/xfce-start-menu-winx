@@ -8,10 +8,16 @@ import shutil
 import subprocess
 
 import gi
+gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
 gi.require_version("Wnck", "3.0")
-from gi.repository import Gtk
-from gi.repository import Gtk, Wnck
+from gi.repository import Gdk, GLib, Gtk, Wnck
+
+try:
+    gi.require_version("GdkX11", "3.0")
+    from gi.repository import GdkX11
+except (ValueError, ImportError):
+    GdkX11 = None
 
 from sys_cmd import show_run_dialog
 from sys_i18n import _
@@ -43,49 +49,6 @@ def run_command(cmd):
             _("System Menu"),
             _("Failed to execute command '{cmd}':\n{err}").format(cmd=cmd, err=e),
         )
-
-
-def _show_message(msg_type, title, text):
-    dialog = Gtk.MessageDialog(
-        transient_for=None,
-        flags=0,
-        message_type=msg_type,
-        buttons=Gtk.ButtonsType.OK,
-        text=title,
-    )
-    dialog.format_secondary_text(text)
-    dialog.set_keep_above(True)
-    dialog.run()
-    dialog.destroy()
-
-
-def _ask_and_install(binary, pkg):
-    """Спрашивает подтверждение через Gtk.MessageDialog и запускает установку в терминале."""
-    q_text = _(
-        "Application '{bin}' is not installed.\nInstall package '{pkg}' now?"
-    ).format(bin=binary, pkg=pkg)
-
-    dialog = Gtk.MessageDialog(
-        message_type=Gtk.MessageType.QUESTION,
-        buttons=Gtk.ButtonsType.YES_NO,
-        text=q_text,
-    )
-    dialog.set_title(_("System Menu"))
-    response = dialog.run()
-    dialog.destroy()
-
-    if response == Gtk.ResponseType.YES:
-        msg_ok = _("Installation complete. You can close this terminal.")
-        msg_err = _("Installation failed! You can close this terminal.")
-        apt_cmd = (
-            f"if sudo apt update && sudo apt install -y {shlex.quote(pkg)}; then "
-            f"printf '\\n----------------------------------------\\n%s\\n' {shlex.quote(msg_ok)}; "
-            f"else "
-            f"printf '\\n----------------------------------------\\n%s\\n' {shlex.quote(msg_err)}; "
-            f"fi"
-        )
-        term_cmd = f"sh -c {shlex.quote(apt_cmd)}"
-        run_command(f"xfce4-terminal --hold -e {shlex.quote(term_cmd)}")
 
 
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "xfce-start-menu")
@@ -121,6 +84,7 @@ DEFAULT_WINX_COMMANDS = {
     "halt":             {"cmd": "xfce4-session-logout --halt", "pkg": "xfce4-session"},
     "reboot":           {"cmd": "xfce4-session-logout --reboot", "pkg": "xfce4-session"},
     "desktop":          {"cmd": "@builtin:desktop", "pkg": None},
+    "calculator":       {"cmd": "galculator", "pkg": "galculator"},
 }
 
 GEOMETRY_FILE = os.path.join(CONFIG_DIR, "geometry.json")
@@ -168,18 +132,15 @@ POWER_ACTION_DIALOGS = {
     ),
 }
 
-
-def confirm_power_action(action_key):
-    """Показывает аккуратный диалог подтверждения в стиле XFCE, если включена опция confirm_power."""
-    if action_key not in POWER_ACTION_DIALOGS:
-        return True
-    if not is_power_confirm_enabled():
-        return True
-
-    win_title, primary_text, secondary_text, btn_text, icon_name, is_destructive = (
-        POWER_ACTION_DIALOGS[action_key]
-    )
-
+def _build_xfce_dialog(
+    win_title,
+    primary_text,
+    secondary_text=None,
+    icon_name="dialog-information",
+    buttons=None,
+    default_response=Gtk.ResponseType.OK,
+):
+    """Создаёт унифицированный диалог в нативном стиле XFCE."""
     dialog = Gtk.Dialog(title=win_title, transient_for=None, flags=0)
     dialog.set_resizable(False)
     dialog.set_keep_above(True)
@@ -203,38 +164,153 @@ def confirm_power_action(action_key):
 
     primary_lbl = Gtk.Label(xalign=0)
     primary_lbl.set_line_wrap(True)
-    primary_lbl.set_max_width_chars(42)
-    primary_lbl.set_markup(f"<b><big>{primary_text}</big></b>")
-
-    secondary_lbl = Gtk.Label(xalign=0)
-    secondary_lbl.set_line_wrap(True)
-    secondary_lbl.set_max_width_chars(42)
-    secondary_lbl.get_style_context().add_class("dim-label")
-    secondary_lbl.set_text(secondary_text)
-
+    primary_lbl.set_max_width_chars(46)
+    primary_lbl.set_markup(f"<b><big>{GLib.markup_escape_text(primary_text)}</big></b>")
     text_box.pack_start(primary_lbl, False, False, 0)
-    text_box.pack_start(secondary_lbl, False, False, 0)
-    hbox.pack_start(text_box, True, True, 0)
 
+    if secondary_text:
+        secondary_lbl = Gtk.Label(xalign=0)
+        secondary_lbl.set_line_wrap(True)
+        secondary_lbl.set_max_width_chars(48)
+        secondary_lbl.set_text(secondary_text)
+        text_box.pack_start(secondary_lbl, False, False, 0)
+
+    hbox.pack_start(text_box, True, True, 0)
     content.pack_start(hbox, True, True, 0)
 
     action_area = dialog.get_action_area()
     action_area.set_border_width(6)
     action_area.set_spacing(8)
 
-    dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
-    confirm_btn = dialog.add_button(btn_text, Gtk.ResponseType.OK)
-    if is_destructive:
-        confirm_btn.get_style_context().add_class("destructive-action")
-    else:
-        confirm_btn.get_style_context().add_class("suggested-action")
-    dialog.set_default_response(Gtk.ResponseType.OK)
+    if buttons is None:
+        buttons = [(_("OK"), Gtk.ResponseType.OK, "suggested-action")]
+
+    for btn_label, resp_id, style_class in buttons:
+        btn = dialog.add_button(btn_label, resp_id)
+        if style_class:
+            btn.get_style_context().add_class(style_class)
+
+    if default_response is not None:
+        dialog.set_default_response(default_response)
 
     dialog.show_all()
+
+    gdk_win = dialog.get_window()
+    if gdk_win and GdkX11 is not None and isinstance(gdk_win, GdkX11.X11Window):
+        dialog.present_with_time(GdkX11.x11_get_server_time(gdk_win))
+    else:
+        dialog.present()
+
+    return dialog
+
+
+def _show_message(msg_type, title, text):
+    icon_map = {
+        Gtk.MessageType.ERROR: "dialog-error",
+        Gtk.MessageType.WARNING: "dialog-warning",
+        Gtk.MessageType.QUESTION: "dialog-question",
+        Gtk.MessageType.INFO: "dialog-information",
+    }
+    icon_name = icon_map.get(msg_type, "dialog-information")
+
+    # Если передана многострочная строка, первую строку делаем заголовком, остальное — описанием
+    lines = text.split("\n", 1)
+    if len(lines) == 2 and lines[1].strip():
+        primary, secondary = lines[0].strip(), lines[1].strip()
+    else:
+        primary, secondary = title, text
+
+    dialog = _build_xfce_dialog(
+        win_title=title,
+        primary_text=primary,
+        secondary_text=secondary,
+        icon_name=icon_name,
+    )
+    dialog.run()
+    dialog.destroy()
+
+
+def _ask_and_install(binary, pkg):
+    """Спрашивает подтверждение в нативном стиле XFCE и запускает установку в терминале."""
+    dialog = _build_xfce_dialog(
+        win_title=_("System Menu"),
+        primary_text=_("Application '{bin}' is not installed").format(bin=binary),
+        secondary_text=_("Do you want to install package '{pkg}' now?").format(pkg=pkg),
+        icon_name="system-software-install",
+        buttons=[
+            (_("Cancel"), Gtk.ResponseType.CANCEL, None),
+            (_("Install"), Gtk.ResponseType.YES, "suggested-action"),
+        ],
+        default_response=Gtk.ResponseType.YES,
+    )
+    response = dialog.run()
+    dialog.destroy()
+
+    if response == Gtk.ResponseType.YES:
+        msg_ok = _("Installation complete. You can close this terminal.")
+        msg_err = _("Installation failed! You can close this terminal.")
+        apt_cmd = (
+            f"if sudo apt update && sudo apt install -y {shlex.quote(pkg)}; then "
+            f"printf '\\n----------------------------------------\\n%s\\n' {shlex.quote(msg_ok)}; "
+            f"else "
+            f"printf '\\n----------------------------------------\\n%s\\n' {shlex.quote(msg_err)}; "
+            f"fi"
+        )
+        term_cmd = f"sh -c {shlex.quote(apt_cmd)}"
+        run_command(f"xfce4-terminal --hold -e {shlex.quote(term_cmd)}")
+
+def confirm_power_action(action_key):
+    """Показывает аккуратный диалог подтверждения в стиле XFCE, если включена опция confirm_power."""
+    if action_key not in POWER_ACTION_DIALOGS:
+        return True
+    if not is_power_confirm_enabled():
+        return True
+
+    win_title, primary_text, secondary_text, btn_text, icon_name, is_destructive = (
+        POWER_ACTION_DIALOGS[action_key]
+    )
+    btn_style = "destructive-action" if is_destructive else "suggested-action"
+
+    dialog = _build_xfce_dialog(
+        win_title=win_title,
+        primary_text=primary_text,
+        secondary_text=secondary_text,
+        icon_name=icon_name,
+        buttons=[
+            (_("Cancel"), Gtk.ResponseType.CANCEL, None),
+            (btn_text, Gtk.ResponseType.OK, btn_style),
+        ],
+        default_response=Gtk.ResponseType.OK,
+    )
     response = dialog.run()
     dialog.destroy()
     return response == Gtk.ResponseType.OK
 
+def _show_fallback_dialog(title, message, default_cmd, anchor=None):
+    has_default = bool(default_cmd)
+    buttons = [(_("Cancel"), Gtk.ResponseType.CANCEL, None)]
+    if has_default:
+        buttons.append(
+            (_("Continue with '{cmd}'").format(cmd=default_cmd), Gtk.ResponseType.OK, "suggested-action")
+        )
+
+    dialog = _build_xfce_dialog(
+        win_title=_("System Menu"),
+        primary_text=title,
+        secondary_text=message,
+        icon_name="dialog-warning",
+        buttons=buttons,
+        default_response=Gtk.ResponseType.OK if has_default else Gtk.ResponseType.CANCEL,
+    )
+    response = dialog.run()
+    dialog.destroy()
+
+    if has_default and response == Gtk.ResponseType.OK:
+        if default_cmd in BUILTIN_HANDLERS:
+            handler = BUILTIN_HANDLERS[default_cmd]
+            show_run_dialog(anchor) if handler is show_run_dialog else handler()
+        else:
+            run_command(default_cmd)
 
 def is_power_confirm_enabled():
     """Читает флаг confirm_power из ~/.config/xfce-start-menu/geometry.json."""
@@ -270,33 +346,6 @@ def _is_apt_package_available(pkg_name):
         return res.returncode == 0
     except Exception:
         return False
-
-
-def _show_fallback_dialog(title, message, default_cmd, anchor=None):
-    dialog = Gtk.MessageDialog(
-        transient_for=None,
-        flags=0,
-        message_type=Gtk.MessageType.WARNING,
-        buttons=Gtk.ButtonsType.NONE,
-        text=title,
-    )
-    dialog.format_secondary_text(message)
-    dialog.set_keep_above(True)
-
-    has_default = bool(default_cmd)
-    if has_default:
-        dialog.add_button(_("Continue with\n{cmd}").format(cmd=default_cmd), Gtk.ResponseType.OK)
-    dialog.add_button(_("Cancel"), Gtk.ResponseType.CANCEL)
-
-    response = dialog.run()
-    dialog.destroy()
-
-    if has_default and response == Gtk.ResponseType.OK:
-        if default_cmd in BUILTIN_HANDLERS:
-            handler = BUILTIN_HANDLERS[default_cmd]
-            show_run_dialog(anchor) if handler is show_run_dialog else handler()
-        else:
-            run_command(default_cmd)
 
 
 def _ask_and_install_with_fallback(cmd_key, binary, pkg, default_cmd, anchor=None):

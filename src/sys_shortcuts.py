@@ -21,6 +21,7 @@ DEFAULT_SHORTCUTS = {
     "run":           ("<Super>r", ["/commands/default/<Super>r"]),
     "task_manager":  ("<Primary><Shift>Escape", ["/commands/default/<Primary><Shift>Escape"]),
     "desktop":       ("<Super>d", ["/commands/default/<Super>d"]),
+    "calculator":    ("<Super>c", ["/commands/default/<Super>c"]),
 }
 # fmt: on
 
@@ -164,27 +165,27 @@ def ensure_plugin_shortcuts(plugin_name="start-menu", interactive=True):
         sync_plugin_shortcuts(plugin_name)
         return True
 
-    dialog = Gtk.MessageDialog(
-        message_type=Gtk.MessageType.WARNING,
-        buttons=Gtk.ButtonsType.NONE,
-        text=_("Keyboard shortcuts mismatch detected for Xfce Start Menu."),
-    )
-    dialog.set_title(_("System Menu"))
-    secondary = (
-        _(
-            "Fix incompatible shortcuts now?\n\n"
-            "If left as is, system menu hotkeys may work unstably.\n\n"
-            "You can also review them manually in: Settings → Keyboard → Application Shortcuts.\n\n\n"
-        )
-        + "\n".join(issues[:8])
-    )
-    dialog.format_secondary_text(secondary)
-    dialog.add_button(_("Leave as is"), Gtk.ResponseType.CANCEL)
-    dialog.add_button(_("Open Keyboard..."), Gtk.ResponseType.HELP)
-    fix_btn = dialog.add_button(_("Fix now"), Gtk.ResponseType.OK)
-    fix_btn.get_style_context().add_class("suggested-action")
-    dialog.set_default_response(Gtk.ResponseType.OK)
+    from sys_actions import _build_xfce_dialog
 
+    dialog = _build_xfce_dialog(
+        win_title=_("System Menu"),
+        primary_text=_("Keyboard shortcuts mismatch detected for Xfce Start Menu."),
+        secondary_text=(
+            _(
+                "Fix incompatible shortcuts now?\n\n"
+                "If left as is, system menu hotkeys may work unstably.\n\n"
+                "You can also review them manually in: Settings → Keyboard → Application Shortcuts.\n\n"
+            )
+            + "\n".join(issues[:8])
+        ),
+        icon_name="dialog-warning",
+        buttons=[
+            (_("Leave as is"), Gtk.ResponseType.CANCEL, None),
+            (_("Open Keyboard..."), Gtk.ResponseType.HELP, None),
+            (_("Fix now"), Gtk.ResponseType.OK, "suggested-action"),
+        ],
+        default_response=Gtk.ResponseType.OK,
+    )
     response = dialog.run()
     dialog.destroy()
 

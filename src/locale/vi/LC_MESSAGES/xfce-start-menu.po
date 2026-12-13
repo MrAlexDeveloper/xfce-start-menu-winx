@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:00+0500\n"
+"POT-Creation-Date: 2026-12-13 12:23+0500\n"
 "PO-Revision-Date: 2026-11-21 12:55+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Vietnamese\n"
@@ -17,26 +17,26 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/start-menu-app-constants.py:221 src/start-menu-app-window.py:688
-#: src/sys_winx_menu.py:222 src/sys_winx_menu.py:223
+#: src/sys_winx_menu.py:225 src/sys_winx_menu.py:226
 msgid "Sign out"
 msgstr "Đăng xuất"
 
-#: src/start-menu-app-constants.py:222 src/sys_actions.py:138
-#: src/sys_actions.py:141 src/sys_winx_menu.py:224
+#: src/start-menu-app-constants.py:222 src/sys_actions.py:102
+#: src/sys_actions.py:105 src/sys_winx_menu.py:227
 msgid "Sleep"
 msgstr "Ngủ"
 
-#: src/start-menu-app-constants.py:223 src/sys_actions.py:146
-#: src/sys_actions.py:149 src/sys_winx_menu.py:225
+#: src/start-menu-app-constants.py:223 src/sys_actions.py:110
+#: src/sys_actions.py:113 src/sys_winx_menu.py:228
 msgid "Hibernate"
 msgstr "Ngủ đông"
 
-#: src/start-menu-app-constants.py:224 src/sys_actions.py:154
-#: src/sys_actions.py:157 src/sys_winx_menu.py:226
+#: src/start-menu-app-constants.py:224 src/sys_actions.py:118
+#: src/sys_actions.py:121 src/sys_winx_menu.py:229
 msgid "Restart"
 msgstr "Khởi động lại"
 
-#: src/start-menu-app-constants.py:225 src/sys_winx_menu.py:227
+#: src/start-menu-app-constants.py:225 src/sys_winx_menu.py:230
 msgid "Shutdown"
 msgstr "Tắt máy"
 
@@ -218,8 +218,8 @@ msgstr "Menu ứng dụng"
 msgid "Right-click"
 msgstr "Nhấp chuột phải"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:43 src/sys_actions.py:73
-#: src/sys_actions.py:472 src/sys_shortcuts.py:172
+#: src/start-menu-sys.py:173 src/sys_actions.py:49 src/sys_actions.py:236
+#: src/sys_actions.py:298 src/sys_actions.py:521 src/sys_shortcuts.py:171
 msgid "System Menu"
 msgstr "Menu hệ thống"
 
@@ -227,7 +227,7 @@ msgstr "Menu hệ thống"
 msgid "Panel Preferences"
 msgstr "Tùy chọn bảng điều khiển"
 
-#: src/sys_actions.py:44
+#: src/sys_actions.py:50
 #, python-brace-format
 msgid ""
 "Failed to execute command '{cmd}':\n"
@@ -236,83 +236,96 @@ msgstr ""
 "Không thể thực thi lệnh '{cmd}':\n"
 "{err}"
 
-#: src/sys_actions.py:65
-#, python-brace-format
-msgid ""
-"Application '{bin}' is not installed.\n"
-"Install package '{pkg}' now?"
-msgstr ""
-"Ứng dụng '{bin}' chưa được cài đặt.\n"
-"Cài đặt gói '{pkg}' ngay bây giờ?"
-
-#: src/sys_actions.py:78
-msgid "Installation complete. You can close this terminal."
-msgstr "Cài đặt hoàn tất. Bạn có thể đóng cửa sổ dòng lệnh này."
-
-#: src/sys_actions.py:79
-msgid "Installation failed! You can close this terminal."
-msgstr "Cài đặt thất bại! Bạn có thể đóng cửa sổ dòng lệnh này."
-
-#: src/sys_actions.py:130 src/sys_actions.py:133
+#: src/sys_actions.py:94 src/sys_actions.py:97
 msgid "Log Out"
 msgstr "Đăng xuất"
 
-#: src/sys_actions.py:131
+#: src/sys_actions.py:95
 msgid "Log out of the current session?"
 msgstr ""
 
-#: src/sys_actions.py:132
+#: src/sys_actions.py:96
 msgid "All open applications will be closed."
 msgstr ""
 
-#: src/sys_actions.py:139
+#: src/sys_actions.py:103
 msgid "Put the computer to sleep?"
 msgstr ""
 
-#: src/sys_actions.py:140
+#: src/sys_actions.py:104
 msgid "The session will remain in memory with minimal power consumption."
 msgstr ""
 
-#: src/sys_actions.py:147
+#: src/sys_actions.py:111
 msgid "Hibernate the computer?"
 msgstr ""
 
-#: src/sys_actions.py:148
+#: src/sys_actions.py:112
 msgid "The current session will be saved to disk and power turned off."
 msgstr ""
 
-#: src/sys_actions.py:155
+#: src/sys_actions.py:119
 msgid "Restart the computer?"
 msgstr ""
 
-#: src/sys_actions.py:156 src/sys_actions.py:164
+#: src/sys_actions.py:120 src/sys_actions.py:128
 msgid "All unsaved changes in open applications will be lost."
 msgstr ""
 
-#: src/sys_actions.py:162 src/sys_actions.py:165
+#: src/sys_actions.py:126 src/sys_actions.py:129
 #, fuzzy
 msgid "Shut Down"
 msgstr "Tắt máy"
 
-#: src/sys_actions.py:163
+#: src/sys_actions.py:127
 #, fuzzy
 msgid "Shut down the computer?"
 msgstr "Tắt máy hoặc đăng xuất"
 
-#: src/sys_actions.py:225 src/sys_actions.py:289 src/sys_cmd.py:147
+#: src/sys_actions.py:186
+msgid "OK"
+msgstr ""
+
+#: src/sys_actions.py:237
+#, fuzzy, python-brace-format
+msgid "Application '{bin}' is not installed"
+msgstr ""
+"Ứng dụng '{bin}' chưa được cài đặt.\n"
+"Cài đặt gói '{pkg}' ngay bây giờ?"
+
+#: src/sys_actions.py:238
+#, fuzzy, python-brace-format
+msgid "Do you want to install package '{pkg}' now?"
+msgstr ""
+"Ứng dụng '{bin}' chưa được cài đặt.\n"
+"Cài đặt gói '{pkg}' ngay bây giờ?"
+
+#: src/sys_actions.py:241 src/sys_actions.py:280 src/sys_actions.py:291
+#: src/sys_cmd.py:147
 msgid "Cancel"
 msgstr "Hủy"
 
-#: src/sys_actions.py:288
-#, python-brace-format
-msgid ""
-"Continue with\n"
-"{cmd}"
+#: src/sys_actions.py:242
+#, fuzzy
+msgid "Install"
+msgstr "Ứng dụng đã cài đặt"
+
+#: src/sys_actions.py:250
+msgid "Installation complete. You can close this terminal."
+msgstr "Cài đặt hoàn tất. Bạn có thể đóng cửa sổ dòng lệnh này."
+
+#: src/sys_actions.py:251
+msgid "Installation failed! You can close this terminal."
+msgstr "Cài đặt thất bại! Bạn có thể đóng cửa sổ dòng lệnh này."
+
+#: src/sys_actions.py:294
+#, fuzzy, python-brace-format
+msgid "Continue with '{cmd}'"
 msgstr ""
 "Tiếp tục với\n"
 "{cmd}"
 
-#: src/sys_actions.py:305
+#: src/sys_actions.py:354
 #, python-brace-format
 msgid ""
 "Command '{bin}' is not installed on your system, and package '{pkg}' was not "
@@ -327,11 +340,11 @@ msgstr ""
 "Kiểm tra các giá trị 'cmd' và 'pkg' cho '{key}' trong:\n"
 "{path}"
 
-#: src/sys_actions.py:309 src/sys_actions.py:466 src/sys_actions.py:488
+#: src/sys_actions.py:358 src/sys_actions.py:515 src/sys_actions.py:537
 msgid "System Menu — Configuration Error"
 msgstr "Menu hệ thống — Lỗi cấu hình"
 
-#: src/sys_actions.py:346
+#: src/sys_actions.py:395
 #, python-brace-format
 msgid ""
 "Check file:\n"
@@ -346,7 +359,7 @@ msgstr ""
 "(hoặc xóa tệp để khôi phục mặc định)\n"
 "\n"
 
-#: src/sys_actions.py:364
+#: src/sys_actions.py:413
 #, python-brace-format
 msgid ""
 "Failed to read file:\n"
@@ -359,7 +372,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/sys_actions.py:379
+#: src/sys_actions.py:428
 #, python-brace-format
 msgid ""
 "JSON syntax error in configuration file (line {line}, column {col}):\n"
@@ -374,7 +387,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:383
+#: src/sys_actions.py:432
 #, python-brace-format
 msgid ""
 "Configuration error:\n"
@@ -387,7 +400,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:399
+#: src/sys_actions.py:448
 #, python-brace-format
 msgid ""
 "Empty command specified for menu item '{key}'.\n"
@@ -400,7 +413,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:413
+#: src/sys_actions.py:462
 #, python-brace-format
 msgid ""
 "Invalid command ('cmd') for menu item '{key}'.\n"
@@ -413,7 +426,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:423
+#: src/sys_actions.py:472
 #, python-brace-format
 msgid ""
 "Invalid package name ('pkg') for menu item '{key}'.\n"
@@ -426,7 +439,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:441
+#: src/sys_actions.py:490
 #, python-brace-format
 msgid ""
 "Invalid configuration format for menu item '{key}'.\n"
@@ -439,7 +452,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:472
+#: src/sys_actions.py:521
 msgid ""
 "No suitable application.\n"
 "Under developing..."
@@ -447,7 +460,7 @@ msgstr ""
 "Không có ứng dụng phù hợp.\n"
 "Đang phát triển..."
 
-#: src/sys_actions.py:483
+#: src/sys_actions.py:532
 #, python-brace-format
 msgid ""
 "Invalid command syntax for menu item '{key}'.\n"
@@ -465,7 +478,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:139 src/sys_cmd.py:148 src/sys_cmd.py:335
-#: src/sys_winx_menu.py:220
+#: src/sys_winx_menu.py:223
 msgid "Run"
 msgstr "Chạy"
 
@@ -482,11 +495,12 @@ msgstr "Lệnh... (Nhấn Tab để hoàn tất)"
 msgid "Failed to run '{cmd}'"
 msgstr "Không thể chạy '{cmd}'"
 
-#: src/sys_shortcuts.py:170
+#: src/sys_shortcuts.py:172
 msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "Phát hiện xung đột phím tắt cho Xfce Start Menu."
 
 #: src/sys_shortcuts.py:175
+#, fuzzy
 msgid ""
 "Fix incompatible shortcuts now?\n"
 "\n"
@@ -494,7 +508,6 @@ msgid ""
 "\n"
 "You can also review them manually in: Settings → Keyboard → Application "
 "Shortcuts.\n"
-"\n"
 "\n"
 msgstr ""
 "Sửa các phím tắt không tương thích ngay bây giờ?\n"
@@ -506,77 +519,81 @@ msgstr ""
 "\n"
 "\n"
 
-#: src/sys_shortcuts.py:182
+#: src/sys_shortcuts.py:183
 msgid "Leave as is"
 msgstr "Giữ nguyên"
 
-#: src/sys_shortcuts.py:183
+#: src/sys_shortcuts.py:184
 msgid "Open Keyboard..."
 msgstr "Mở cài đặt bàn phím..."
 
-#: src/sys_shortcuts.py:184
+#: src/sys_shortcuts.py:185
 msgid "Fix now"
 msgstr "Sửa ngay"
 
-#: src/sys_winx_menu.py:204
+#: src/sys_winx_menu.py:205
 msgid "Installed apps"
 msgstr "Ứng dụng đã cài đặt"
 
-#: src/sys_winx_menu.py:205
+#: src/sys_winx_menu.py:206
 msgid "Power Options"
 msgstr "Tùy chọn nguồn"
 
-#: src/sys_winx_menu.py:206
+#: src/sys_winx_menu.py:207
 msgid "Event Viewer"
 msgstr "Trình xem sự kiện"
 
-#: src/sys_winx_menu.py:207
+#: src/sys_winx_menu.py:208
 msgid "System"
 msgstr "Hệ thống"
 
-#: src/sys_winx_menu.py:208
+#: src/sys_winx_menu.py:209
 msgid "Device Manager"
 msgstr "Trình quản lý thiết bị"
 
-#: src/sys_winx_menu.py:209
+#: src/sys_winx_menu.py:210
 msgid "Network Connections"
 msgstr "Kết nối mạng"
 
-#: src/sys_winx_menu.py:210
+#: src/sys_winx_menu.py:211
 msgid "Disk Management"
 msgstr "Quản lý ổ đĩa"
 
-#: src/sys_winx_menu.py:211
+#: src/sys_winx_menu.py:212
 msgid "Computer Management"
 msgstr "Quản lý máy tính"
 
-#: src/sys_winx_menu.py:213
+#: src/sys_winx_menu.py:214
 msgid "Terminal"
 msgstr "Thiết bị đầu cuối"
 
-#: src/sys_winx_menu.py:214
+#: src/sys_winx_menu.py:215
 msgid "Terminal (Admin)"
 msgstr "Thiết bị đầu cuối (Quản trị)"
 
-#: src/sys_winx_menu.py:216
+#: src/sys_winx_menu.py:217
 msgid "Task Manager"
 msgstr "Trình quản lý tác vụ"
 
-#: src/sys_winx_menu.py:217
+#: src/sys_winx_menu.py:218
 msgid "Settings"
 msgstr "Cài đặt"
 
-#: src/sys_winx_menu.py:218
+#: src/sys_winx_menu.py:219
 msgid "File Explorer"
 msgstr "Trình quản lý tệp"
 
-#: src/sys_winx_menu.py:219
-msgid "Search"
-msgstr "Tìm kiếm"
-
-#: src/sys_winx_menu.py:229
+#: src/sys_winx_menu.py:220
 msgid "Desktop"
 msgstr "Màn hình nền"
+
+#: src/sys_winx_menu.py:221
+msgid "Calculator"
+msgstr ""
+
+#: src/sys_winx_menu.py:222
+msgid "Search"
+msgstr "Tìm kiếm"
 
 #: src/start-menu.desktop.in:3
 msgid "Start Menu"
@@ -585,6 +602,14 @@ msgstr "Menu Bắt đầu"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "Menu Bắt đầu tùy chỉnh và menu hệ thống bật lên Win+X"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Application '{bin}' is not installed.\n"
+#~ "Install package '{pkg}' now?"
+#~ msgstr ""
+#~ "Ứng dụng '{bin}' chưa được cài đặt.\n"
+#~ "Cài đặt gói '{pkg}' ngay bây giờ?"
 
 #~ msgid "Lock Screen"
 #~ msgstr "Khóa màn hình"

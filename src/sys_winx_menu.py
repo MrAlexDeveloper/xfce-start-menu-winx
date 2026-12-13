@@ -42,6 +42,7 @@ DEFAULT_WINX_KEYS = {
     "halt":             "U",
     "reboot":           "R",
     "desktop":          "D",
+    "calculator":       "C",
 }
 
 GEOMETRY_FILE = os.path.join(CONFIG_DIR, "geometry.json")
@@ -216,6 +217,8 @@ def get_winx_schema():
         (_("Task Manager"),         "task_manager"),
         (_("Settings"),             "settings"),
         (_("File Explorer"),        "file_explorer"),
+        (_("Desktop"),              "desktop"),
+        (_("Calculator"),           "calculator"),
         (_("Search"),               "search"),
         (_("Run"),                  "run"),
         None,
@@ -226,7 +229,6 @@ def get_winx_schema():
             (_("Restart"),          "reboot"),
             (_("Shutdown"),         "halt"),
         ])),
-        (_("Desktop"),              "desktop"),
     ]
     # fmt: on
 
