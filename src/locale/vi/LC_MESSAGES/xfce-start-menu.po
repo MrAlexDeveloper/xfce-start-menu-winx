@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 12:23+0500\n"
-"PO-Revision-Date: 2026-11-21 12:55+0500\n"
+"PO-Revision-Date: 2026-12-13 13:05+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Vietnamese\n"
 "Language: vi\n"
@@ -42,32 +42,32 @@ msgstr "Tắt máy"
 
 #: src/start-menu-app-constants.py:278 src/start-menu-app-constants.py:293
 msgid "Small"
-msgstr ""
+msgstr "Nhỏ"
 
 #: src/start-menu-app-constants.py:279 src/start-menu-app-constants.py:287
 #: src/start-menu-app-constants.py:294
 msgid "Normal"
-msgstr ""
+msgstr "Bình thường"
 
 #: src/start-menu-app-constants.py:280 src/start-menu-app-constants.py:295
 msgid "Large"
-msgstr ""
+msgstr "Lớn"
 
 #: src/start-menu-app-constants.py:281 src/start-menu-app-constants.py:296
 msgid "Huge"
-msgstr ""
+msgstr "Rất lớn"
 
 #: src/start-menu-app-constants.py:286
 msgid "Tight"
-msgstr ""
+msgstr "Khít"
 
 #: src/start-menu-app-constants.py:288
 msgid "Relaxed"
-msgstr ""
+msgstr "Thoáng"
 
 #: src/start-menu-app-constants.py:289
 msgid "Wide"
-msgstr ""
+msgstr "Rộng"
 
 #: src/start-menu-app-data.py:61
 msgid "Path not found"
@@ -79,132 +79,130 @@ msgstr "Tệp:"
 
 #: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1057
 msgid "Categories:"
-msgstr ""
+msgstr "Danh mục:"
 
 #: src/start-menu-app-pinned.py:42
 msgid "Pinned"
-msgstr ""
+msgstr "Đã ghim"
 
 #: src/start-menu-app-pinned.py:60
 msgid "No pinned apps yet (right-click an app to pin)"
-msgstr ""
+msgstr "Chưa có ứng dụng nào được ghim (nhấp chuột phải vào ứng dụng để ghim)"
 
 #: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1179
 msgid "Unpin from top"
-msgstr ""
+msgstr "Bỏ ghim khỏi đầu"
 
 #: src/start-menu-app-pinned.py:278
 msgid "Move left"
-msgstr ""
+msgstr "Di chuyển sang trái"
 
 #: src/start-menu-app-pinned.py:282
 msgid "Move right"
-msgstr ""
+msgstr "Di chuyển sang phải"
 
 #: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1186
 msgid "Move to category:"
-msgstr ""
+msgstr "Chuyển sang danh mục:"
 
 #: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1202
 msgid "Reset to automatic"
-msgstr ""
+msgstr "Đặt lại về tự động"
 
 #: src/start-menu-app-window.py:124
 msgid "Icon size"
-msgstr ""
+msgstr "Kích thước biểu tượng"
 
 #: src/start-menu-app-window.py:135
 msgid "Item spacing"
-msgstr ""
+msgstr "Khoảng cách mục"
 
 #: src/start-menu-app-window.py:146
 msgid "Label size"
-msgstr ""
+msgstr "Kích thước nhãn"
 
 #: src/start-menu-app-window.py:156
 msgid "Show power buttons"
-msgstr ""
+msgstr "Hiển thị nút nguồn"
 
 #: src/start-menu-app-window.py:161
 msgid "Confirm power actions"
-msgstr ""
+msgstr "Xác nhận thao tác nguồn"
 
 #: src/start-menu-app-window.py:227 src/start-menu-app-window.py:553
 msgid "Category"
-msgstr ""
+msgstr "Danh mục"
 
 #: src/start-menu-app-window.py:228 src/start-menu-app-window.py:554
 msgid "Category (Grid)"
-msgstr ""
+msgstr "Danh mục (Lưới)"
 
 #: src/start-menu-app-window.py:229 src/start-menu-app-window.py:233
 #: src/start-menu-app-window.py:556
 msgid "List 1"
-msgstr ""
+msgstr "Danh sách 1"
 
 #: src/start-menu-app-window.py:230 src/start-menu-app-window.py:557
 msgid "List 2"
-msgstr ""
+msgstr "Danh sách 2"
 
 #: src/start-menu-app-window.py:231 src/start-menu-app-window.py:555
 msgid "Grid"
-msgstr ""
+msgstr "Lưới"
 
 #: src/start-menu-app-window.py:236
 msgid "View: Category"
-msgstr ""
+msgstr "Chế độ xem: Danh mục"
 
 #: src/start-menu-app-window.py:237
 msgid "View: Category (Grid)"
-msgstr ""
+msgstr "Chế độ xem: Danh mục (Lưới)"
 
 #: src/start-menu-app-window.py:238 src/start-menu-app-window.py:242
 msgid "View: List 1"
-msgstr ""
+msgstr "Chế độ xem: Danh sách 1"
 
 #: src/start-menu-app-window.py:239
 msgid "View: List 2"
-msgstr ""
+msgstr "Chế độ xem: Danh sách 2"
 
 #: src/start-menu-app-window.py:240
 msgid "View: Grid"
-msgstr ""
+msgstr "Chế độ xem: Lưới"
 
 #: src/start-menu-app-window.py:276
 msgid "Search for apps..."
-msgstr ""
+msgstr "Tìm kiếm ứng dụng..."
 
 #: src/start-menu-app-window.py:282
 msgid "Appearance settings"
-msgstr ""
+msgstr "Cài đặt giao diện"
 
 #: src/start-menu-app-window.py:314
 msgid "Back to categories"
-msgstr ""
+msgstr "Quay lại danh mục"
 
 #: src/start-menu-app-window.py:329 src/start-menu-app-window.py:585
 #: src/start-menu-app-window.py:1128 src/start-menu-app-window.py:1143
 #: src/start-menu-app-window.py:1512
 msgid "All"
-msgstr ""
+msgstr "Tất cả"
 
 #: src/start-menu-app-window.py:388
-#, fuzzy
 msgid "Application"
-msgstr "Menu ứng dụng"
+msgstr "Ứng dụng"
 
 #: src/start-menu-app-window.py:413
 msgid "Categories"
-msgstr ""
+msgstr "Danh mục"
 
 #: src/start-menu-app-window.py:1137
-#, fuzzy
 msgid "Search results"
-msgstr "Tìm kiếm"
+msgstr "Kết quả tìm kiếm"
 
 #: src/start-menu-app-window.py:1179
 msgid "Pin to top"
-msgstr ""
+msgstr "Ghim lên đầu"
 
 #: src/start-menu-sys.py:172
 msgid "Left-click"
@@ -242,63 +240,57 @@ msgstr "Đăng xuất"
 
 #: src/sys_actions.py:95
 msgid "Log out of the current session?"
-msgstr ""
+msgstr "Đăng xuất khỏi phiên làm việc hiện tại?"
 
 #: src/sys_actions.py:96
 msgid "All open applications will be closed."
-msgstr ""
+msgstr "Tất cả ứng dụng đang mở sẽ bị đóng."
 
 #: src/sys_actions.py:103
 msgid "Put the computer to sleep?"
-msgstr ""
+msgstr "Đưa máy tính vào chế độ ngủ?"
 
 #: src/sys_actions.py:104
 msgid "The session will remain in memory with minimal power consumption."
-msgstr ""
+msgstr "Phiên làm việc sẽ được giữ trong bộ nhớ với mức tiêu thụ điện tối thiểu."
 
 #: src/sys_actions.py:111
 msgid "Hibernate the computer?"
-msgstr ""
+msgstr "Đưa máy tính vào chế độ ngủ đông?"
 
 #: src/sys_actions.py:112
 msgid "The current session will be saved to disk and power turned off."
-msgstr ""
+msgstr "Phiên làm việc hiện tại sẽ được lưu vào ổ đĩa và tắt nguồn."
 
 #: src/sys_actions.py:119
 msgid "Restart the computer?"
-msgstr ""
+msgstr "Khởi động lại máy tính?"
 
 #: src/sys_actions.py:120 src/sys_actions.py:128
 msgid "All unsaved changes in open applications will be lost."
-msgstr ""
+msgstr "Tất cả các thay đổi chưa lưu trong các ứng dụng đang mở sẽ bị mất."
 
 #: src/sys_actions.py:126 src/sys_actions.py:129
-#, fuzzy
 msgid "Shut Down"
 msgstr "Tắt máy"
 
 #: src/sys_actions.py:127
-#, fuzzy
 msgid "Shut down the computer?"
-msgstr "Tắt máy hoặc đăng xuất"
+msgstr "Tắt máy tính?"
 
 #: src/sys_actions.py:186
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: src/sys_actions.py:237
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Application '{bin}' is not installed"
-msgstr ""
-"Ứng dụng '{bin}' chưa được cài đặt.\n"
-"Cài đặt gói '{pkg}' ngay bây giờ?"
+msgstr "Ứng dụng '{bin}' chưa được cài đặt"
 
 #: src/sys_actions.py:238
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
-msgstr ""
-"Ứng dụng '{bin}' chưa được cài đặt.\n"
-"Cài đặt gói '{pkg}' ngay bây giờ?"
+msgstr "Bạn có muốn cài đặt gói '{pkg}' ngay bây giờ không?"
 
 #: src/sys_actions.py:241 src/sys_actions.py:280 src/sys_actions.py:291
 #: src/sys_cmd.py:147
@@ -306,9 +298,8 @@ msgid "Cancel"
 msgstr "Hủy"
 
 #: src/sys_actions.py:242
-#, fuzzy
 msgid "Install"
-msgstr "Ứng dụng đã cài đặt"
+msgstr "Cài đặt"
 
 #: src/sys_actions.py:250
 msgid "Installation complete. You can close this terminal."
@@ -319,11 +310,9 @@ msgid "Installation failed! You can close this terminal."
 msgstr "Cài đặt thất bại! Bạn có thể đóng cửa sổ dòng lệnh này."
 
 #: src/sys_actions.py:294
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Continue with '{cmd}'"
-msgstr ""
-"Tiếp tục với\n"
-"{cmd}"
+msgstr "Tiếp tục với '{cmd}'"
 
 #: src/sys_actions.py:354
 #, python-brace-format
@@ -500,7 +489,6 @@ msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "Phát hiện xung đột phím tắt cho Xfce Start Menu."
 
 #: src/sys_shortcuts.py:175
-#, fuzzy
 msgid ""
 "Fix incompatible shortcuts now?\n"
 "\n"
@@ -514,9 +502,9 @@ msgstr ""
 "\n"
 "Nếu giữ nguyên, các phím nóng của menu hệ thống có thể hoạt động không ổn "
 "định.\n"
+"\n"
 "Bạn cũng có thể kiểm tra thủ công tại: Cài đặt → Bàn phím → Phím tắt ứng "
 "dụng.\n"
-"\n"
 "\n"
 
 #: src/sys_shortcuts.py:183
@@ -589,7 +577,7 @@ msgstr "Màn hình nền"
 
 #: src/sys_winx_menu.py:221
 msgid "Calculator"
-msgstr ""
+msgstr "Máy tính"
 
 #: src/sys_winx_menu.py:222
 msgid "Search"
@@ -602,20 +590,3 @@ msgstr "Menu Bắt đầu"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "Menu Bắt đầu tùy chỉnh và menu hệ thống bật lên Win+X"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Application '{bin}' is not installed.\n"
-#~ "Install package '{pkg}' now?"
-#~ msgstr ""
-#~ "Ứng dụng '{bin}' chưa được cài đặt.\n"
-#~ "Cài đặt gói '{pkg}' ngay bây giờ?"
-
-#~ msgid "Lock Screen"
-#~ msgstr "Khóa màn hình"
-
-#~ msgid "Suspend"
-#~ msgstr "Tạm ngưng"
-
-#~ msgid "No ID"
-#~ msgstr "Không có ID"

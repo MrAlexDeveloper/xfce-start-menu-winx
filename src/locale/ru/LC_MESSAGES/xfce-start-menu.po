@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 12:23+0500\n"
-"PO-Revision-Date: 2026-12-05 11:20+0300\n"
+"PO-Revision-Date: 2026-12-13 12:55+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -281,13 +281,15 @@ msgstr "Выключить компьютер?"
 
 #: src/sys_actions.py:186
 msgid "OK"
-msgstr ""
+msgstr "ОК"
 
 #: src/sys_actions.py:237
+#, python-brace-format
 msgid "Application '{bin}' is not installed"
 msgstr "Приложение «{bin}» не установлено"
 
 #: src/sys_actions.py:238
+#, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
 msgstr "Установить пакет «{pkg}» сейчас?"
 
@@ -298,7 +300,7 @@ msgstr "Отмена"
 
 #: src/sys_actions.py:242
 msgid "Install"
-msgstr "Установка"
+msgstr "Установить"
 
 #: src/sys_actions.py:250
 msgid "Installation complete. You can close this terminal."
@@ -309,11 +311,9 @@ msgid "Installation failed! You can close this terminal."
 msgstr "Ошибка установки! Вы можете закрыть этот терминал."
 
 #: src/sys_actions.py:294
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Continue with '{cmd}'"
-msgstr ""
-"Продолжить с\n"
-"{cmd}"
+msgstr "Продолжить с «{cmd}»"
 
 #: src/sys_actions.py:354
 #, python-brace-format
@@ -491,7 +491,6 @@ msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "Обнаружено несоответствие сочетаний клавиш для Xfce Start Menu."
 
 #: src/sys_shortcuts.py:175
-#, fuzzy
 msgid ""
 "Fix incompatible shortcuts now?\n"
 "\n"
@@ -508,7 +507,6 @@ msgstr ""
 "\n"
 "Вы также можете проверить их вручную в разделе: Настройки → Клавиатура → "
 "Комбинации клавиш.\n"
-"\n"
 "\n"
 
 #: src/sys_shortcuts.py:183
@@ -581,7 +579,7 @@ msgstr "Рабочий стол"
 
 #: src/sys_winx_menu.py:221
 msgid "Calculator"
-msgstr ""
+msgstr "Калькулятор"
 
 #: src/sys_winx_menu.py:222
 msgid "Search"
@@ -594,11 +592,3 @@ msgstr "Меню Пуск"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "Пользовательское меню «Пуск» и системное меню Win+X"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Application '{bin}' is not installed.\n"
-#~ "Install package '{pkg}' now?"
-#~ msgstr ""
-#~ "Приложение «{bin}» не установлено.\n"
-#~ "Установить пакет «{pkg}» сейчас?"

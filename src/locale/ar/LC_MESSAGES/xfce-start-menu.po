@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 12:23+0500\n"
-"PO-Revision-Date: 2026-11-21 12:25+0500\n"
+"PO-Revision-Date: 2026-12-13 13:15+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Arabic\n"
 "Language: ar\n"
@@ -43,32 +43,32 @@ msgstr "إيقاف التشغيل"
 
 #: src/start-menu-app-constants.py:278 src/start-menu-app-constants.py:293
 msgid "Small"
-msgstr ""
+msgstr "صغير"
 
 #: src/start-menu-app-constants.py:279 src/start-menu-app-constants.py:287
 #: src/start-menu-app-constants.py:294
 msgid "Normal"
-msgstr ""
+msgstr "عادي"
 
 #: src/start-menu-app-constants.py:280 src/start-menu-app-constants.py:295
 msgid "Large"
-msgstr ""
+msgstr "كبير"
 
 #: src/start-menu-app-constants.py:281 src/start-menu-app-constants.py:296
 msgid "Huge"
-msgstr ""
+msgstr "ضخم"
 
 #: src/start-menu-app-constants.py:286
 msgid "Tight"
-msgstr ""
+msgstr "ضيق"
 
 #: src/start-menu-app-constants.py:288
 msgid "Relaxed"
-msgstr ""
+msgstr "مريح"
 
 #: src/start-menu-app-constants.py:289
 msgid "Wide"
-msgstr ""
+msgstr "واسع"
 
 #: src/start-menu-app-data.py:61
 msgid "Path not found"
@@ -80,132 +80,130 @@ msgstr "الملف:"
 
 #: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1057
 msgid "Categories:"
-msgstr ""
+msgstr "الفئات:"
 
 #: src/start-menu-app-pinned.py:42
 msgid "Pinned"
-msgstr ""
+msgstr "المثبتة"
 
 #: src/start-menu-app-pinned.py:60
 msgid "No pinned apps yet (right-click an app to pin)"
-msgstr ""
+msgstr "لا توجد تطبيقات مثبتة بعد (انقر بزر الفأرة الأيمن على التطبيق لتثبيته)"
 
 #: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1179
 msgid "Unpin from top"
-msgstr ""
+msgstr "إزالة التثبيت من الأعلى"
 
 #: src/start-menu-app-pinned.py:278
 msgid "Move left"
-msgstr ""
+msgstr "نقل لليسار"
 
 #: src/start-menu-app-pinned.py:282
 msgid "Move right"
-msgstr ""
+msgstr "نقل لليمين"
 
 #: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1186
 msgid "Move to category:"
-msgstr ""
+msgstr "نقل إلى الفئة:"
 
 #: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1202
 msgid "Reset to automatic"
-msgstr ""
+msgstr "إعادة الضبط إلى تلقائي"
 
 #: src/start-menu-app-window.py:124
 msgid "Icon size"
-msgstr ""
+msgstr "حجم الأيقونات"
 
 #: src/start-menu-app-window.py:135
 msgid "Item spacing"
-msgstr ""
+msgstr "تباعد العناصر"
 
 #: src/start-menu-app-window.py:146
 msgid "Label size"
-msgstr ""
+msgstr "حجم التسميات"
 
 #: src/start-menu-app-window.py:156
 msgid "Show power buttons"
-msgstr ""
+msgstr "إظهار أزرار الطاقة"
 
 #: src/start-menu-app-window.py:161
 msgid "Confirm power actions"
-msgstr ""
+msgstr "تأكيد إجراءات الطاقة"
 
 #: src/start-menu-app-window.py:227 src/start-menu-app-window.py:553
 msgid "Category"
-msgstr ""
+msgstr "الفئة"
 
 #: src/start-menu-app-window.py:228 src/start-menu-app-window.py:554
 msgid "Category (Grid)"
-msgstr ""
+msgstr "الفئة (شبكة)"
 
 #: src/start-menu-app-window.py:229 src/start-menu-app-window.py:233
 #: src/start-menu-app-window.py:556
 msgid "List 1"
-msgstr ""
+msgstr "قائمة 1"
 
 #: src/start-menu-app-window.py:230 src/start-menu-app-window.py:557
 msgid "List 2"
-msgstr ""
+msgstr "قائمة 2"
 
 #: src/start-menu-app-window.py:231 src/start-menu-app-window.py:555
 msgid "Grid"
-msgstr ""
+msgstr "شبكة"
 
 #: src/start-menu-app-window.py:236
 msgid "View: Category"
-msgstr ""
+msgstr "العرض: الفئة"
 
 #: src/start-menu-app-window.py:237
 msgid "View: Category (Grid)"
-msgstr ""
+msgstr "العرض: الفئة (شبكة)"
 
 #: src/start-menu-app-window.py:238 src/start-menu-app-window.py:242
 msgid "View: List 1"
-msgstr ""
+msgstr "العرض: قائمة 1"
 
 #: src/start-menu-app-window.py:239
 msgid "View: List 2"
-msgstr ""
+msgstr "العرض: قائمة 2"
 
 #: src/start-menu-app-window.py:240
 msgid "View: Grid"
-msgstr ""
+msgstr "العرض: شبكة"
 
 #: src/start-menu-app-window.py:276
 msgid "Search for apps..."
-msgstr ""
+msgstr "البحث عن التطبيقات..."
 
 #: src/start-menu-app-window.py:282
 msgid "Appearance settings"
-msgstr ""
+msgstr "إعدادات المظهر"
 
 #: src/start-menu-app-window.py:314
 msgid "Back to categories"
-msgstr ""
+msgstr "العودة إلى الفئات"
 
 #: src/start-menu-app-window.py:329 src/start-menu-app-window.py:585
 #: src/start-menu-app-window.py:1128 src/start-menu-app-window.py:1143
 #: src/start-menu-app-window.py:1512
 msgid "All"
-msgstr ""
+msgstr "الكل"
 
 #: src/start-menu-app-window.py:388
-#, fuzzy
 msgid "Application"
-msgstr "قائمة التطبيقات"
+msgstr "التطبيق"
 
 #: src/start-menu-app-window.py:413
 msgid "Categories"
-msgstr ""
+msgstr "الفئات"
 
 #: src/start-menu-app-window.py:1137
-#, fuzzy
 msgid "Search results"
-msgstr "بحث"
+msgstr "نتائج البحث"
 
 #: src/start-menu-app-window.py:1179
 msgid "Pin to top"
-msgstr ""
+msgstr "تثبيت في الأعلى"
 
 #: src/start-menu-sys.py:172
 msgid "Left-click"
@@ -243,63 +241,57 @@ msgstr "تسجيل الخروج"
 
 #: src/sys_actions.py:95
 msgid "Log out of the current session?"
-msgstr ""
+msgstr "هل تريد تسجيل الخروج من الجلسة الحالية؟"
 
 #: src/sys_actions.py:96
 msgid "All open applications will be closed."
-msgstr ""
+msgstr "سيتم إغلاق جميع التطبيقات المفتوحة."
 
 #: src/sys_actions.py:103
 msgid "Put the computer to sleep?"
-msgstr ""
+msgstr "هل تريد وضع الكمبيوتر في وضع السكون؟"
 
 #: src/sys_actions.py:104
 msgid "The session will remain in memory with minimal power consumption."
-msgstr ""
+msgstr "ستبقى الجلسة في الذاكرة مع استهلاك ضئيل للطاقة."
 
 #: src/sys_actions.py:111
 msgid "Hibernate the computer?"
-msgstr ""
+msgstr "هل تريد وضع الكمبيوتر في وضع السبات؟"
 
 #: src/sys_actions.py:112
 msgid "The current session will be saved to disk and power turned off."
-msgstr ""
+msgstr "سيتم حفظ الجلسة الحالية على القرص وإيقاف تشغيل الطاقة."
 
 #: src/sys_actions.py:119
 msgid "Restart the computer?"
-msgstr ""
+msgstr "هل تريد إعادة تشغيل الكمبيوتر؟"
 
 #: src/sys_actions.py:120 src/sys_actions.py:128
 msgid "All unsaved changes in open applications will be lost."
-msgstr ""
+msgstr "ستفقد جميع التغييرات غير المحفوظة في التطبيقات المفتوحة."
 
 #: src/sys_actions.py:126 src/sys_actions.py:129
-#, fuzzy
 msgid "Shut Down"
 msgstr "إيقاف التشغيل"
 
 #: src/sys_actions.py:127
-#, fuzzy
 msgid "Shut down the computer?"
-msgstr "إيقاف التشغيل أو تسجيل الخروج"
+msgstr "هل تريد إيقاف تشغيل الكمبيوتر؟"
 
 #: src/sys_actions.py:186
 msgid "OK"
-msgstr ""
+msgstr "موافق"
 
 #: src/sys_actions.py:237
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Application '{bin}' is not installed"
-msgstr ""
-"التطبيق '{bin}' غير مثبت.\n"
-"هل تريد تثبيت الحزمة '{pkg}' الآن؟"
+msgstr "التطبيق '{bin}' غير مثبت"
 
 #: src/sys_actions.py:238
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
-msgstr ""
-"التطبيق '{bin}' غير مثبت.\n"
-"هل تريد تثبيت الحزمة '{pkg}' الآن؟"
+msgstr "هل تريد تثبيت الحزمة '{pkg}' الآن؟"
 
 #: src/sys_actions.py:241 src/sys_actions.py:280 src/sys_actions.py:291
 #: src/sys_cmd.py:147
@@ -307,9 +299,8 @@ msgid "Cancel"
 msgstr "إلغاء"
 
 #: src/sys_actions.py:242
-#, fuzzy
 msgid "Install"
-msgstr "التطبيقات المثبتة"
+msgstr "تثبيت"
 
 #: src/sys_actions.py:250
 msgid "Installation complete. You can close this terminal."
@@ -320,11 +311,9 @@ msgid "Installation failed! You can close this terminal."
 msgstr "فشل التثبيت! يمكنك إغلاق هذه الطرفية."
 
 #: src/sys_actions.py:294
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Continue with '{cmd}'"
-msgstr ""
-"المتابعة باستخدام\n"
-"{cmd}"
+msgstr "المتابعة باستخدام '{cmd}'"
 
 #: src/sys_actions.py:354
 #, python-brace-format
@@ -501,7 +490,6 @@ msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "تم اكتشاف عدم تطابق في اختصارات لوحة المفاتيح لقائمة ابدأ Xfce."
 
 #: src/sys_shortcuts.py:175
-#, fuzzy
 msgid ""
 "Fix incompatible shortcuts now?\n"
 "\n"
@@ -515,9 +503,8 @@ msgstr ""
 "\n"
 "إذا تُركت كما هي، فقد تعمل مفاتيح الاختصار لقائمة النظام بشكل غير مستقر.\n"
 "\n"
-"يمكنك أيضًا مراجعتها يدويًا في: الإعدادات ← لوحة المفاتيح ← اختصارات "
+"يمكنك أيضًا مراجعتها يدويًا في: الإعدادات → لوحة المفاتيح → اختصارات "
 "التطبيقات.\n"
-"\n"
 "\n"
 
 #: src/sys_shortcuts.py:183
@@ -590,7 +577,7 @@ msgstr "سطح المكتب"
 
 #: src/sys_winx_menu.py:221
 msgid "Calculator"
-msgstr ""
+msgstr "الحاسبة"
 
 #: src/sys_winx_menu.py:222
 msgid "Search"
@@ -603,20 +590,3 @@ msgstr "قائمة ابدأ"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "قائمة ابدأ مخصصة وقائمة النظام المنبثقة Win+X"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Application '{bin}' is not installed.\n"
-#~ "Install package '{pkg}' now?"
-#~ msgstr ""
-#~ "التطبيق '{bin}' غير مثبت.\n"
-#~ "هل تريد تثبيت الحزمة '{pkg}' الآن؟"
-
-#~ msgid "Lock Screen"
-#~ msgstr "قفل الشاشة"
-
-#~ msgid "Suspend"
-#~ msgstr "تعليق"
-
-#~ msgid "No ID"
-#~ msgstr "لا يوجد معرف"
