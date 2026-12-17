@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:43+0500\n"
+"POT-Creation-Date: 2026-12-17 19:48+0500\n"
 "PO-Revision-Date: 2026-12-13 13:00+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Spanish\n"
@@ -16,60 +16,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/start-menu-app-constants.py:222 src/sys_winx_menu.py:231
+#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:231
 msgid "Lock"
 msgstr ""
 
-#: src/start-menu-app-constants.py:223 src/sys_winx_menu.py:230
+#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:230
 #: src/sys_winx_menu.py:232
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
-#: src/start-menu-app-constants.py:224 src/sys_actions.py:103
+#: src/start-menu-app-constants.py:238 src/sys_actions.py:103
 #: src/sys_actions.py:106 src/sys_winx_menu.py:233
 msgid "Sleep"
 msgstr "Suspender"
 
-#: src/start-menu-app-constants.py:225 src/sys_actions.py:111
+#: src/start-menu-app-constants.py:239 src/sys_actions.py:111
 #: src/sys_actions.py:114 src/sys_winx_menu.py:234
 msgid "Hibernate"
 msgstr "Hibernar"
 
-#: src/start-menu-app-constants.py:226 src/sys_actions.py:119
+#: src/start-menu-app-constants.py:240 src/sys_actions.py:119
 #: src/sys_actions.py:122 src/sys_winx_menu.py:235
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: src/start-menu-app-constants.py:227 src/sys_winx_menu.py:236
+#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:236
 msgid "Shutdown"
 msgstr "Apagar"
 
-#: src/start-menu-app-constants.py:314 src/start-menu-app-constants.py:329
+#: src/start-menu-app-constants.py:328 src/start-menu-app-constants.py:343
 msgid "Small"
 msgstr "Pequeño"
 
-#: src/start-menu-app-constants.py:315 src/start-menu-app-constants.py:323
-#: src/start-menu-app-constants.py:330
+#: src/start-menu-app-constants.py:329 src/start-menu-app-constants.py:337
+#: src/start-menu-app-constants.py:344
 msgid "Normal"
 msgstr "Normal"
 
-#: src/start-menu-app-constants.py:316 src/start-menu-app-constants.py:331
+#: src/start-menu-app-constants.py:330 src/start-menu-app-constants.py:345
 msgid "Large"
 msgstr "Grande"
 
-#: src/start-menu-app-constants.py:317 src/start-menu-app-constants.py:332
+#: src/start-menu-app-constants.py:331 src/start-menu-app-constants.py:346
 msgid "Huge"
 msgstr "Enorme"
 
-#: src/start-menu-app-constants.py:322
+#: src/start-menu-app-constants.py:336
 msgid "Tight"
 msgstr "Compacto"
 
-#: src/start-menu-app-constants.py:324
+#: src/start-menu-app-constants.py:338
 msgid "Relaxed"
 msgstr "Holgado"
 
-#: src/start-menu-app-constants.py:325
+#: src/start-menu-app-constants.py:339
 msgid "Wide"
 msgstr "Amplio"
 

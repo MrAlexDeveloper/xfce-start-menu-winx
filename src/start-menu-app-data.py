@@ -88,6 +88,7 @@ class AppRepository:
                 result.append(self.apps_by_id[app_id])
         return result
 
+
 ICON_FALLBACKS = {
     "system-suspend-hibernate-symbolic": (
         "drive-harddisk-symbolic",
@@ -97,8 +98,23 @@ ICON_FALLBACKS = {
         "system-suspend-symbolic",
         "system-suspend",
     ),
+    "system-suspend-hibernate-symbolic": (
+        "drive-harddisk-symbolic",
+        "system-suspend-hibernate",
+    ),
+    "weather-clear-night-symbolic": (
+        "system-suspend-symbolic",
+        "system-suspend",
+    ),
+    "applications-science-symbolic": (
+        "accessories-calculator-symbolic",
+        "applications-science",
+    ),
+    "applications-other-symbolic": (
+        "view-grid-symbolic",
+        "applications-other",
+    ),
 }
-
 
 def make_icon_widget(icon_name, pixel_size):
     if os.path.isabs(icon_name) and os.path.exists(icon_name):

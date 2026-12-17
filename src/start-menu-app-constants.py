@@ -204,18 +204,32 @@ FIXED_CATEGORIES = [
 CATEGORY_NAMES = [name for name, _ in FIXED_CATEGORIES]
 
 # fmt: off
+#CATEGORY_ICONS = {
+#    "Terminal":                 "utilities-terminal",
+#    "Development":              "applications-development",
+#    "Games":                    "applications-games",
+#    "Graphics & Design":        "applications-graphics",
+#    "Multimedia":               "applications-multimedia",
+#    "Internet & Network":       "applications-internet",
+#    "Office & Productivity":    "applications-office",
+#    "Education & Science":      "applications-science",
+#    "System":                   "applications-system",
+#    "Utilities":                "applications-utilities",
+#    "Other":                    "applications-other",
+#}
+
 CATEGORY_ICONS = {
-    "Terminal":                 "utilities-terminal",
-    "Development":              "applications-development",
-    "Games":                    "applications-games",
-    "Graphics & Design":        "applications-graphics",
-    "Multimedia":               "applications-multimedia",
-    "Internet & Network":       "applications-internet",
-    "Office & Productivity":    "applications-office",
-    "Education & Science":      "applications-science",
-    "System":                   "applications-system",
-    "Utilities":                "applications-utilities",
-    "Other":                    "applications-other",
+    "Terminal":              "utilities-terminal-symbolic",
+    "Development":           "applications-development-symbolic",
+    "Games":                 "applications-games-symbolic",
+    "Graphics & Design":     "applications-graphics-symbolic",
+    "Multimedia":            "applications-multimedia-symbolic",
+    "Internet & Network":    "applications-internet-symbolic",
+    "Office & Productivity": "applications-office-symbolic",
+    "Education & Science":   "applications-science-symbolic",
+    "System":                "applications-system-symbolic",
+    "Utilities":             "applications-utilities-symbolic",
+    "Other":                 "applications-other-symbolic",
 }
 
 POWER_MENU_ITEMS = [
