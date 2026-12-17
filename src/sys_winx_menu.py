@@ -1,6 +1,7 @@
 # sys_winx_menu.py
 import os
 import json
+import time
 
 import gi
 
@@ -321,7 +322,17 @@ def show_winx_popup(plugin, button, trigger_event=None, anchor=None):
     winx_keys = load_winx_keys()
     winx_popup = build_menu_level(get_winx_schema(), winx_keys, anchor=anchor)
 
-    winx_popup.connect("deactivate", lambda menu: GLib.idle_add(menu.destroy))
+    opened_at = time.monotonic()
+
+    def _on_popup_deactivate(menu):
+        if time.monotonic() - opened_at < 0.12:
+            # Меню закрылось мгновенно из-за занятого X11 Grab — пробуем ещё раз через 60 мс
+            GLib.idle_add(menu.destroy)
+            GLib.timeout_add(60, lambda: (show_winx_popup(plugin, button, None, anchor), False)[-1])
+            return
+        GLib.idle_add(menu.destroy)
+
+    winx_popup.connect("deactivate", _on_popup_deactivate)
     winx_popup.show_all()
     plugin.register_menu(winx_popup)
 

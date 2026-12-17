@@ -33,10 +33,12 @@ class SuperKeyWatcher:
 
     XK_SUPER_L = 0xFFEB
     XK_SUPER_R = 0xFFEC
+    XK_X = 0x0078
     MAX_TAP_DURATION = 0.6
 
-    def __init__(self, on_trigger_cb):
+    def __init__(self, on_trigger_cb, on_winx_cb=None):
         self.on_trigger_cb = on_trigger_cb
+        self.on_winx_cb = on_winx_cb
         self._x11 = None
         self._display = None
         self._timer_id = None
@@ -44,6 +46,7 @@ class SuperKeyWatcher:
 
         self._super_down = False
         self._other_key_pressed = False
+        self._winx_triggered = False
         self._press_time = 0.0
 
         self._init_x11()
@@ -114,18 +117,15 @@ class SuperKeyWatcher:
 
         kc_l = self._x11.XKeysymToKeycode(self._display, self.XK_SUPER_L)
         kc_r = self._x11.XKeysymToKeycode(self._display, self.XK_SUPER_R)
+        kc_x = self._x11.XKeysymToKeycode(self._display, self.XK_X)
 
-        super_codes = set()
-        if kc_l:
-            super_codes.add(kc_l)
-        if kc_r:
-            super_codes.add(kc_r)
-
+        super_codes = {c for c in (kc_l, kc_r) if c}
         if not super_codes:
             return True
 
         super_now = False
         other_now = False
+        x_now = False
 
         for byte_idx in range(32):
             byte_val = self._keymap_buf[byte_idx][0]
@@ -138,27 +138,39 @@ class SuperKeyWatcher:
                         super_now = True
                     else:
                         other_now = True
+                        if kc_x and keycode == kc_x:
+                            x_now = True
 
         if super_now:
             if not self._super_down:
                 self._super_down = True
                 self._press_time = time.monotonic()
                 self._other_key_pressed = other_now or self._is_pointer_button_pressed()
+                self._winx_triggered = False
             else:
                 if other_now or self._is_pointer_button_pressed():
                     self._other_key_pressed = True
+
+            if x_now and not self._winx_triggered and self.on_winx_cb:
+                self._winx_triggered = True
+                self._other_key_pressed = True
+                GLib.idle_add(lambda: (self.on_winx_cb(), False)[-1])
         else:
             if self._super_down:
                 elapsed = time.monotonic() - self._press_time
-                was_clean_tap = (not self._other_key_pressed) and (elapsed <= self.MAX_TAP_DURATION)
+                was_clean_tap = (
+                    (not self._other_key_pressed)
+                    and (not self._winx_triggered)
+                    and (elapsed <= self.MAX_TAP_DURATION)
+                )
                 self._super_down = False
                 self._other_key_pressed = False
+                self._winx_triggered = False
 
                 if was_clean_tap:
                     GLib.idle_add(lambda: (self.on_trigger_cb(), False)[-1])
 
         return True
-
 
 def setup_plugin(plugin):
     Wnck.Screen.get_default()
@@ -218,7 +230,8 @@ def setup_plugin(plugin):
         if state & Gdk.ModifierType.MOD4_MASK:
             return True
 
-        show_winx_popup(plugin, button, anchor=get_button_anchor())
+        # Даём xfsettingsd 80 мс на освобождение пассивного X11 Grab от <Super>x
+        GLib.timeout_add(80, lambda: (show_winx_popup(plugin, button, anchor=get_button_anchor()), False)[-1])
         return False
 
     def trigger_start_menu():
@@ -257,8 +270,18 @@ def setup_plugin(plugin):
             app_script = os.path.join(BASE_DIR, "start-menu-app.py")
             subprocess.Popen(["python3", app_script], env=env)
 
-    super_watcher = SuperKeyWatcher(trigger_start_menu)
-    super_watcher.start(interval_ms=20)
+    _last_winx_ts = [0.0]
+
+    def trigger_winx():
+        now = time.monotonic()
+        if now - _last_winx_ts[0] < 0.35:
+            return
+        _last_winx_ts[0] = now
+        GLib.timeout_add(10, _wait_super_release_and_popup)
+
+    super_watcher = SuperKeyWatcher(trigger_start_menu, on_winx_cb=trigger_winx)
+
+    super_watcher.start(interval_ms=10)
     plugin.connect("destroy", lambda plg: super_watcher.stop())
 
     def on_left_click(btn):
@@ -268,7 +291,7 @@ def setup_plugin(plugin):
 
     def on_remote_event(plg, name, value):
         if name == "winx":
-            GLib.timeout_add(20, _wait_super_release_and_popup)
+            trigger_winx()
             return True
         elif name == "start":
             trigger_start_menu()

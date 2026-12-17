@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:34+0500\n"
+"POT-Creation-Date: 2026-12-17 20:48+0500\n"
 "PO-Revision-Date: 2026-12-13 13:15+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Arabic\n"
@@ -17,31 +17,31 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
-#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:231
+#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:232
 msgid "Lock"
 msgstr ""
 
-#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:230
-#: src/sys_winx_menu.py:232
+#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:231
+#: src/sys_winx_menu.py:233
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
 #: src/start-menu-app-constants.py:238 src/sys_actions.py:104
-#: src/sys_actions.py:107 src/sys_winx_menu.py:233
+#: src/sys_actions.py:107 src/sys_winx_menu.py:234
 msgid "Sleep"
 msgstr "سكون"
 
 #: src/start-menu-app-constants.py:239 src/sys_actions.py:112
-#: src/sys_actions.py:115 src/sys_winx_menu.py:234
+#: src/sys_actions.py:115 src/sys_winx_menu.py:235
 msgid "Hibernate"
 msgstr "سبات"
 
 #: src/start-menu-app-constants.py:240 src/sys_actions.py:120
-#: src/sys_actions.py:123 src/sys_winx_menu.py:235
+#: src/sys_actions.py:123 src/sys_winx_menu.py:236
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
-#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:236
+#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:237
 msgid "Shutdown"
 msgstr "إيقاف التشغيل"
 
@@ -209,11 +209,11 @@ msgstr ""
 msgid "Web Browser"
 msgstr ""
 
-#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:224
+#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:225
 msgid "File Explorer"
 msgstr "مستكشف الملفات"
 
-#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:223
+#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:224
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -233,24 +233,24 @@ msgstr "نتائج البحث"
 msgid "Pin to top"
 msgstr "تثبيت في الأعلى"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Left-click"
 msgstr "نقرة يسار"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Applications Menu"
 msgstr "قائمة التطبيقات"
 
-#: src/start-menu-sys.py:173 src/start-menu-sys.py:174
+#: src/start-menu-sys.py:185 src/start-menu-sys.py:186
 msgid "Right-click"
 msgstr "نقرة يمين"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:50 src/sys_actions.py:238
+#: src/start-menu-sys.py:185 src/sys_actions.py:50 src/sys_actions.py:238
 #: src/sys_actions.py:300 src/sys_actions.py:523 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "قائمة النظام"
 
-#: src/start-menu-sys.py:174
+#: src/start-menu-sys.py:186
 msgid "Panel Preferences"
 msgstr "تفضيلات الشريط"
 
@@ -496,7 +496,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:139 src/sys_cmd.py:148 src/sys_cmd.py:335
-#: src/sys_winx_menu.py:228
+#: src/sys_winx_menu.py:229
 msgid "Run"
 msgstr "تشغيل"
 
@@ -548,59 +548,59 @@ msgstr "فتح إعدادات لوحة المفاتيح..."
 msgid "Fix now"
 msgstr "إصلاح الآن"
 
-#: src/sys_winx_menu.py:210
+#: src/sys_winx_menu.py:211
 msgid "Installed apps"
 msgstr "التطبيقات المثبتة"
 
-#: src/sys_winx_menu.py:211
+#: src/sys_winx_menu.py:212
 msgid "Power Options"
 msgstr "خيارات الطاقة"
 
-#: src/sys_winx_menu.py:212
+#: src/sys_winx_menu.py:213
 msgid "Event Viewer"
 msgstr "عارض الأحداث"
 
-#: src/sys_winx_menu.py:213
+#: src/sys_winx_menu.py:214
 msgid "System"
 msgstr "النظام"
 
-#: src/sys_winx_menu.py:214
+#: src/sys_winx_menu.py:215
 msgid "Device Manager"
 msgstr "إدارة الأجهزة"
 
-#: src/sys_winx_menu.py:215
+#: src/sys_winx_menu.py:216
 msgid "Network Connections"
 msgstr "اتصالات الشبكة"
 
-#: src/sys_winx_menu.py:216
+#: src/sys_winx_menu.py:217
 msgid "Disk Management"
 msgstr "إدارة الأقراص"
 
-#: src/sys_winx_menu.py:217
+#: src/sys_winx_menu.py:218
 msgid "Computer Management"
 msgstr "إدارة الكمبيوتر"
 
-#: src/sys_winx_menu.py:219
+#: src/sys_winx_menu.py:220
 msgid "Terminal"
 msgstr "الطرفية"
 
-#: src/sys_winx_menu.py:220
+#: src/sys_winx_menu.py:221
 msgid "Terminal (Admin)"
 msgstr "الطرفية (مسؤول)"
 
-#: src/sys_winx_menu.py:222
+#: src/sys_winx_menu.py:223
 msgid "Task Manager"
 msgstr "مدير المهام"
 
-#: src/sys_winx_menu.py:225
+#: src/sys_winx_menu.py:226
 msgid "Desktop"
 msgstr "سطح المكتب"
 
-#: src/sys_winx_menu.py:226
+#: src/sys_winx_menu.py:227
 msgid "Calculator"
 msgstr "الحاسبة"
 
-#: src/sys_winx_menu.py:227
+#: src/sys_winx_menu.py:228
 msgid "Search"
 msgstr "بحث"
 

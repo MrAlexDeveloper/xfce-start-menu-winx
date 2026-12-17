@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:34+0500\n"
+"POT-Creation-Date: 2026-12-17 20:48+0500\n"
 "PO-Revision-Date: 2026-12-13 12:45+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -16,31 +16,31 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:231
+#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:232
 msgid "Lock"
 msgstr ""
 
-#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:230
-#: src/sys_winx_menu.py:232
+#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:231
+#: src/sys_winx_menu.py:233
 msgid "Sign out"
 msgstr "注销"
 
 #: src/start-menu-app-constants.py:238 src/sys_actions.py:104
-#: src/sys_actions.py:107 src/sys_winx_menu.py:233
+#: src/sys_actions.py:107 src/sys_winx_menu.py:234
 msgid "Sleep"
 msgstr "睡眠"
 
 #: src/start-menu-app-constants.py:239 src/sys_actions.py:112
-#: src/sys_actions.py:115 src/sys_winx_menu.py:234
+#: src/sys_actions.py:115 src/sys_winx_menu.py:235
 msgid "Hibernate"
 msgstr "休眠"
 
 #: src/start-menu-app-constants.py:240 src/sys_actions.py:120
-#: src/sys_actions.py:123 src/sys_winx_menu.py:235
+#: src/sys_actions.py:123 src/sys_winx_menu.py:236
 msgid "Restart"
 msgstr "重启"
 
-#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:236
+#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:237
 msgid "Shutdown"
 msgstr "关机"
 
@@ -208,11 +208,11 @@ msgstr ""
 msgid "Web Browser"
 msgstr ""
 
-#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:224
+#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:225
 msgid "File Explorer"
 msgstr "文件管理器"
 
-#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:223
+#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:224
 msgid "Settings"
 msgstr "设置"
 
@@ -232,24 +232,24 @@ msgstr "搜索结果"
 msgid "Pin to top"
 msgstr "固定到顶部"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Left-click"
 msgstr "左键单击"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Applications Menu"
 msgstr "应用程序菜单"
 
-#: src/start-menu-sys.py:173 src/start-menu-sys.py:174
+#: src/start-menu-sys.py:185 src/start-menu-sys.py:186
 msgid "Right-click"
 msgstr "右键单击"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:50 src/sys_actions.py:238
+#: src/start-menu-sys.py:185 src/sys_actions.py:50 src/sys_actions.py:238
 #: src/sys_actions.py:300 src/sys_actions.py:523 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "系统菜单"
 
-#: src/start-menu-sys.py:174
+#: src/start-menu-sys.py:186
 msgid "Panel Preferences"
 msgstr "面板首选项"
 
@@ -494,7 +494,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:139 src/sys_cmd.py:148 src/sys_cmd.py:335
-#: src/sys_winx_menu.py:228
+#: src/sys_winx_menu.py:229
 msgid "Run"
 msgstr "运行"
 
@@ -545,59 +545,59 @@ msgstr "打开键盘设置..."
 msgid "Fix now"
 msgstr "立即修复"
 
-#: src/sys_winx_menu.py:210
+#: src/sys_winx_menu.py:211
 msgid "Installed apps"
 msgstr "已安装的应用"
 
-#: src/sys_winx_menu.py:211
+#: src/sys_winx_menu.py:212
 msgid "Power Options"
 msgstr "电源选项"
 
-#: src/sys_winx_menu.py:212
+#: src/sys_winx_menu.py:213
 msgid "Event Viewer"
 msgstr "事件查看器"
 
-#: src/sys_winx_menu.py:213
+#: src/sys_winx_menu.py:214
 msgid "System"
 msgstr "系统"
 
-#: src/sys_winx_menu.py:214
+#: src/sys_winx_menu.py:215
 msgid "Device Manager"
 msgstr "设备管理器"
 
-#: src/sys_winx_menu.py:215
+#: src/sys_winx_menu.py:216
 msgid "Network Connections"
 msgstr "网络连接"
 
-#: src/sys_winx_menu.py:216
+#: src/sys_winx_menu.py:217
 msgid "Disk Management"
 msgstr "磁盘管理"
 
-#: src/sys_winx_menu.py:217
+#: src/sys_winx_menu.py:218
 msgid "Computer Management"
 msgstr "计算机管理"
 
-#: src/sys_winx_menu.py:219
+#: src/sys_winx_menu.py:220
 msgid "Terminal"
 msgstr "终端"
 
-#: src/sys_winx_menu.py:220
+#: src/sys_winx_menu.py:221
 msgid "Terminal (Admin)"
 msgstr "终端（管理员）"
 
-#: src/sys_winx_menu.py:222
+#: src/sys_winx_menu.py:223
 msgid "Task Manager"
 msgstr "任务管理器"
 
-#: src/sys_winx_menu.py:225
+#: src/sys_winx_menu.py:226
 msgid "Desktop"
 msgstr "桌面"
 
-#: src/sys_winx_menu.py:226
+#: src/sys_winx_menu.py:227
 msgid "Calculator"
 msgstr "计算器"
 
-#: src/sys_winx_menu.py:227
+#: src/sys_winx_menu.py:228
 msgid "Search"
 msgstr "搜索"
 

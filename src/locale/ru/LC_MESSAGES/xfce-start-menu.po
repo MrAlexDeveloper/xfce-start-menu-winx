@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:34+0500\n"
+"POT-Creation-Date: 2026-12-17 20:48+0500\n"
 "PO-Revision-Date: 2026-12-13 12:55+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Russian\n"
@@ -17,31 +17,31 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:231
+#: src/start-menu-app-constants.py:236 src/sys_winx_menu.py:232
 msgid "Lock"
 msgstr ""
 
-#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:230
-#: src/sys_winx_menu.py:232
+#: src/start-menu-app-constants.py:237 src/sys_winx_menu.py:231
+#: src/sys_winx_menu.py:233
 msgid "Sign out"
 msgstr "Выход"
 
 #: src/start-menu-app-constants.py:238 src/sys_actions.py:104
-#: src/sys_actions.py:107 src/sys_winx_menu.py:233
+#: src/sys_actions.py:107 src/sys_winx_menu.py:234
 msgid "Sleep"
 msgstr "Сон"
 
 #: src/start-menu-app-constants.py:239 src/sys_actions.py:112
-#: src/sys_actions.py:115 src/sys_winx_menu.py:234
+#: src/sys_actions.py:115 src/sys_winx_menu.py:235
 msgid "Hibernate"
 msgstr "Гибернация"
 
 #: src/start-menu-app-constants.py:240 src/sys_actions.py:120
-#: src/sys_actions.py:123 src/sys_winx_menu.py:235
+#: src/sys_actions.py:123 src/sys_winx_menu.py:236
 msgid "Restart"
 msgstr "Перезагрузка"
 
-#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:236
+#: src/start-menu-app-constants.py:241 src/sys_winx_menu.py:237
 msgid "Shutdown"
 msgstr "Выключить"
 
@@ -209,11 +209,11 @@ msgstr ""
 msgid "Web Browser"
 msgstr ""
 
-#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:224
+#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:225
 msgid "File Explorer"
 msgstr "Файловый менеджер"
 
-#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:223
+#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:224
 msgid "Settings"
 msgstr "Настройки"
 
@@ -233,24 +233,24 @@ msgstr "Результаты поиска"
 msgid "Pin to top"
 msgstr "Закрепить сверху"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Left-click"
 msgstr "ЛКМ"
 
-#: src/start-menu-sys.py:172
+#: src/start-menu-sys.py:184
 msgid "Applications Menu"
 msgstr "Меню приложений"
 
-#: src/start-menu-sys.py:173 src/start-menu-sys.py:174
+#: src/start-menu-sys.py:185 src/start-menu-sys.py:186
 msgid "Right-click"
 msgstr "ПКМ"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:50 src/sys_actions.py:238
+#: src/start-menu-sys.py:185 src/sys_actions.py:50 src/sys_actions.py:238
 #: src/sys_actions.py:300 src/sys_actions.py:523 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "Системное меню"
 
-#: src/start-menu-sys.py:174
+#: src/start-menu-sys.py:186
 msgid "Panel Preferences"
 msgstr "Параметры панели"
 
@@ -497,7 +497,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:139 src/sys_cmd.py:148 src/sys_cmd.py:335
-#: src/sys_winx_menu.py:228
+#: src/sys_winx_menu.py:229
 msgid "Run"
 msgstr "Выполнить"
 
@@ -550,59 +550,59 @@ msgstr "Открыть настройки клавиатуры..."
 msgid "Fix now"
 msgstr "Исправить сейчас"
 
-#: src/sys_winx_menu.py:210
+#: src/sys_winx_menu.py:211
 msgid "Installed apps"
 msgstr "Установленные приложения"
 
-#: src/sys_winx_menu.py:211
+#: src/sys_winx_menu.py:212
 msgid "Power Options"
 msgstr "Электропитание"
 
-#: src/sys_winx_menu.py:212
+#: src/sys_winx_menu.py:213
 msgid "Event Viewer"
 msgstr "Просмотр событий"
 
-#: src/sys_winx_menu.py:213
+#: src/sys_winx_menu.py:214
 msgid "System"
 msgstr "Система"
 
-#: src/sys_winx_menu.py:214
+#: src/sys_winx_menu.py:215
 msgid "Device Manager"
 msgstr "Диспетчер устройств"
 
-#: src/sys_winx_menu.py:215
+#: src/sys_winx_menu.py:216
 msgid "Network Connections"
 msgstr "Сетевые подключения"
 
-#: src/sys_winx_menu.py:216
+#: src/sys_winx_menu.py:217
 msgid "Disk Management"
 msgstr "Диски"
 
-#: src/sys_winx_menu.py:217
+#: src/sys_winx_menu.py:218
 msgid "Computer Management"
 msgstr "Управление компьютером"
 
-#: src/sys_winx_menu.py:219
+#: src/sys_winx_menu.py:220
 msgid "Terminal"
 msgstr "Терминал"
 
-#: src/sys_winx_menu.py:220
+#: src/sys_winx_menu.py:221
 msgid "Terminal (Admin)"
 msgstr "Терминал (администратор)"
 
-#: src/sys_winx_menu.py:222
+#: src/sys_winx_menu.py:223
 msgid "Task Manager"
 msgstr "Диспетчер задач"
 
-#: src/sys_winx_menu.py:225
+#: src/sys_winx_menu.py:226
 msgid "Desktop"
 msgstr "Рабочий стол"
 
-#: src/sys_winx_menu.py:226
+#: src/sys_winx_menu.py:227
 msgid "Calculator"
 msgstr "Калькулятор"
 
-#: src/sys_winx_menu.py:227
+#: src/sys_winx_menu.py:228
 msgid "Search"
 msgstr "Поиск"
 
