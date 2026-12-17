@@ -2,7 +2,7 @@
 
 Modern Start button and Windows 11–style Quick Link (`Win+X`) system menu for the **Xfce4 Panel**, built with **Python 3**, **GTK 3 / GLib**, and a lightweight **C (`libxfce4panel`)** wrapper.
 
-> **Status:** Active MVP (Minimum Viable Product)
+> **Status:** Stable and useful application
 
 ---
 
