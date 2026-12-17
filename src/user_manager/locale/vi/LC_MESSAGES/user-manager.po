@@ -1,0 +1,189 @@
+# Vietnamese translations for user-manager package.
+# Copyright (C) 2026 THE user-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the user-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: user-manager 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 20:29+0500\n"
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/user_manager/user_manager.py:151
+msgid "User Accounts"
+msgstr "Tài khoản người dùng"
+
+#: src/user_manager/user_manager.py:234
+msgid "Add new user..."
+msgstr "Thêm người dùng mới..."
+
+#: src/user_manager/user_manager.py:238
+msgid "Delete selected user..."
+msgstr "Xóa người dùng đã chọn..."
+
+#: src/user_manager/user_manager.py:265
+msgid "Change Avatar..."
+msgstr "Đổi ảnh đại diện..."
+
+#: src/user_manager/user_manager.py:275
+msgid "Full Name:"
+msgstr "Họ và tên:"
+
+#: src/user_manager/user_manager.py:281
+msgid "Username:"
+msgstr "Tên đăng nhập:"
+
+#: src/user_manager/user_manager.py:285
+msgid "Login Shell:"
+msgstr "Shell đăng nhập:"
+
+#: src/user_manager/user_manager.py:298
+msgid "Save Profile"
+msgstr "Lưu hồ sơ"
+
+#: src/user_manager/user_manager.py:303
+msgid "Change Password..."
+msgstr "Đổi mật khẩu..."
+
+#: src/user_manager/user_manager.py:307 src/user_manager/user_manager.py:439
+msgid "Lock Account"
+msgstr "Khóa tài khoản"
+
+#: src/user_manager/user_manager.py:318
+msgid "System Groups & Privileges"
+msgstr "Nhóm hệ thống & Đặc quyền"
+
+#: src/user_manager/user_manager.py:322
+msgid "Apply Groups"
+msgstr "Áp dụng nhóm"
+
+#: src/user_manager/user_manager.py:391
+msgid "you"
+msgstr "bạn"
+
+#: src/user_manager/user_manager.py:439
+msgid "Unlock Account"
+msgstr "Mở khóa tài khoản"
+
+#: src/user_manager/user_manager.py:454
+msgid "Operation Failed"
+msgstr "Thao tác thất bại"
+
+#: src/user_manager/user_manager.py:466
+msgid "Select Avatar Image"
+msgstr "Chọn ảnh đại diện"
+
+#: src/user_manager/user_manager.py:471 src/user_manager/user_manager.py:535
+#: src/user_manager/user_manager.py:624 src/user_manager/user_manager.py:701
+msgid "Cancel"
+msgstr "Hủy"
+
+#: src/user_manager/user_manager.py:472
+msgid "Select"
+msgstr "Chọn"
+
+#: src/user_manager/user_manager.py:475
+msgid "Images (PNG, JPEG)"
+msgstr "Hình ảnh (PNG, JPEG)"
+
+#: src/user_manager/user_manager.py:532
+msgid "Change Password"
+msgstr "Đổi mật khẩu"
+
+#: src/user_manager/user_manager.py:536
+msgid "Change"
+msgstr "Đổi"
+
+#: src/user_manager/user_manager.py:545
+#, python-brace-format
+msgid "Enter new password for '{user}':"
+msgstr "Nhập mật khẩu mới cho '{user}':"
+
+#: src/user_manager/user_manager.py:550
+msgid "New password"
+msgstr "Mật khẩu mới"
+
+#: src/user_manager/user_manager.py:553
+msgid "Confirm password"
+msgstr "Xác nhận mật khẩu"
+
+#: src/user_manager/user_manager.py:565
+msgid "Passwords do not match or are empty."
+msgstr "Mật khẩu không khớp hoặc đang để trống."
+
+#: src/user_manager/user_manager.py:621
+msgid "Add New User"
+msgstr "Thêm người dùng mới"
+
+#: src/user_manager/user_manager.py:625
+msgid "Create"
+msgstr "Tạo"
+
+#: src/user_manager/user_manager.py:634
+msgid "Username (e.g. alex)"
+msgstr "Tên đăng nhập (vd: alex)"
+
+#: src/user_manager/user_manager.py:636
+msgid "Full Name (optional)"
+msgstr "Họ và tên (tùy chọn)"
+
+#: src/user_manager/user_manager.py:639
+msgid "Initial password"
+msgstr "Mật khẩu ban đầu"
+
+#: src/user_manager/user_manager.py:641
+msgid "Grant administrator privileges (sudo)"
+msgstr "Cấp quyền quản trị viên (sudo)"
+
+#: src/user_manager/user_manager.py:654
+msgid "Invalid username."
+msgstr "Tên đăng nhập không hợp lệ."
+
+#: src/user_manager/user_manager.py:694
+#, python-brace-format
+msgid "Delete user '{user}'?"
+msgstr "Xóa người dùng '{user}'?"
+
+#: src/user_manager/user_manager.py:698
+#, python-brace-format
+msgid ""
+"This will permanently remove the account and its home directory ({home})."
+msgstr "Thao tác này sẽ xóa vĩnh viễn tài khoản và thư mục cá nhân ({home})."
+
+#: src/user_manager/user_manager.py:702
+msgid "Delete"
+msgstr "Xóa"
+
+#~ msgid "Administrator privileges (Debian/Ubuntu)"
+#~ msgstr "Quyền quản trị viên (Debian/Ubuntu)"
+
+#~ msgid "Administrator privileges (Arch/Fedora)"
+#~ msgstr "Quyền quản trị viên (Arch/Fedora)"
+
+#~ msgid "Read system logs"
+#~ msgstr "Đọc nhật ký hệ thống"
+
+#~ msgid "Manage Docker containers"
+#~ msgstr "Quản lý bộ chứa Docker"
+
+#~ msgid "Manage virtual machines"
+#~ msgstr "Quản lý máy ảo"
+
+#~ msgid "Video devices & GPU acceleration"
+#~ msgstr "Thiết bị video & tăng tốc GPU"
+
+#~ msgid "Audio devices"
+#~ msgstr "Thiết bị âm thanh"
+
+#~ msgid "Removable storage & USB devices"
+#~ msgstr "Thiết bị lưu trữ di động & USB"
+
+#~ msgid "Network configuration"
+#~ msgstr "Cấu hình mạng"
+
+#~ msgid "Printer administration"
+#~ msgstr "Quản trị máy in"

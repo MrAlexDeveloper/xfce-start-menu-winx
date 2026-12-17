@@ -1,0 +1,190 @@
+# Chinese translations for user-manager package
+# user-manager 软件包的简体中文翻译.
+# Copyright (C) 2026 THE user-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the user-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: user-manager 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 20:29+0500\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/user_manager/user_manager.py:151
+msgid "User Accounts"
+msgstr "用户账户"
+
+#: src/user_manager/user_manager.py:234
+msgid "Add new user..."
+msgstr "添加新用户..."
+
+#: src/user_manager/user_manager.py:238
+msgid "Delete selected user..."
+msgstr "删除所选用户..."
+
+#: src/user_manager/user_manager.py:265
+msgid "Change Avatar..."
+msgstr "更改头像..."
+
+#: src/user_manager/user_manager.py:275
+msgid "Full Name:"
+msgstr "全名："
+
+#: src/user_manager/user_manager.py:281
+msgid "Username:"
+msgstr "用户名："
+
+#: src/user_manager/user_manager.py:285
+msgid "Login Shell:"
+msgstr "登录 Shell："
+
+#: src/user_manager/user_manager.py:298
+msgid "Save Profile"
+msgstr "保存资料"
+
+#: src/user_manager/user_manager.py:303
+msgid "Change Password..."
+msgstr "更改密码..."
+
+#: src/user_manager/user_manager.py:307 src/user_manager/user_manager.py:439
+msgid "Lock Account"
+msgstr "锁定账户"
+
+#: src/user_manager/user_manager.py:318
+msgid "System Groups & Privileges"
+msgstr "系统组与权限"
+
+#: src/user_manager/user_manager.py:322
+msgid "Apply Groups"
+msgstr "应用组更改"
+
+#: src/user_manager/user_manager.py:391
+msgid "you"
+msgstr "您"
+
+#: src/user_manager/user_manager.py:439
+msgid "Unlock Account"
+msgstr "解锁账户"
+
+#: src/user_manager/user_manager.py:454
+msgid "Operation Failed"
+msgstr "操作失败"
+
+#: src/user_manager/user_manager.py:466
+msgid "Select Avatar Image"
+msgstr "选择头像图片"
+
+#: src/user_manager/user_manager.py:471 src/user_manager/user_manager.py:535
+#: src/user_manager/user_manager.py:624 src/user_manager/user_manager.py:701
+msgid "Cancel"
+msgstr "取消"
+
+#: src/user_manager/user_manager.py:472
+msgid "Select"
+msgstr "选择"
+
+#: src/user_manager/user_manager.py:475
+msgid "Images (PNG, JPEG)"
+msgstr "图像 (PNG, JPEG)"
+
+#: src/user_manager/user_manager.py:532
+msgid "Change Password"
+msgstr "更改密码"
+
+#: src/user_manager/user_manager.py:536
+msgid "Change"
+msgstr "更改"
+
+#: src/user_manager/user_manager.py:545
+#, python-brace-format
+msgid "Enter new password for '{user}':"
+msgstr "输入“{user}”的新密码："
+
+#: src/user_manager/user_manager.py:550
+msgid "New password"
+msgstr "新密码"
+
+#: src/user_manager/user_manager.py:553
+msgid "Confirm password"
+msgstr "确认密码"
+
+#: src/user_manager/user_manager.py:565
+msgid "Passwords do not match or are empty."
+msgstr "密码不匹配或为空。"
+
+#: src/user_manager/user_manager.py:621
+msgid "Add New User"
+msgstr "添加新用户"
+
+#: src/user_manager/user_manager.py:625
+msgid "Create"
+msgstr "创建"
+
+#: src/user_manager/user_manager.py:634
+msgid "Username (e.g. alex)"
+msgstr "用户名（例如 alex）"
+
+#: src/user_manager/user_manager.py:636
+msgid "Full Name (optional)"
+msgstr "全名（可选）"
+
+#: src/user_manager/user_manager.py:639
+msgid "Initial password"
+msgstr "初始密码"
+
+#: src/user_manager/user_manager.py:641
+msgid "Grant administrator privileges (sudo)"
+msgstr "授予管理员权限 (sudo)"
+
+#: src/user_manager/user_manager.py:654
+msgid "Invalid username."
+msgstr "无效的用户名。"
+
+#: src/user_manager/user_manager.py:694
+#, python-brace-format
+msgid "Delete user '{user}'?"
+msgstr "删除用户“{user}”？"
+
+#: src/user_manager/user_manager.py:698
+#, python-brace-format
+msgid ""
+"This will permanently remove the account and its home directory ({home})."
+msgstr "这将永久删除该账户及其主目录 ({home})。"
+
+#: src/user_manager/user_manager.py:702
+msgid "Delete"
+msgstr "删除"
+
+#~ msgid "Administrator privileges (Debian/Ubuntu)"
+#~ msgstr "管理员权限 (Debian/Ubuntu)"
+
+#~ msgid "Administrator privileges (Arch/Fedora)"
+#~ msgstr "管理员权限 (Arch/Fedora)"
+
+#~ msgid "Read system logs"
+#~ msgstr "读取系统日志"
+
+#~ msgid "Manage Docker containers"
+#~ msgstr "管理 Docker 容器"
+
+#~ msgid "Manage virtual machines"
+#~ msgstr "管理虚拟机"
+
+#~ msgid "Video devices & GPU acceleration"
+#~ msgstr "视频设备与 GPU 加速"
+
+#~ msgid "Audio devices"
+#~ msgstr "音频设备"
+
+#~ msgid "Removable storage & USB devices"
+#~ msgstr "可移动存储与 USB 设备"
+
+#~ msgid "Network configuration"
+#~ msgstr "网络配置"
+
+#~ msgid "Printer administration"
+#~ msgstr "打印机管理"

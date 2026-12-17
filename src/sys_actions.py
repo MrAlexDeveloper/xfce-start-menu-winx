@@ -21,6 +21,7 @@ except (ValueError, ImportError):
 
 from sys_cmd import show_run_dialog
 from sys_i18n import _
+from functools import lru_cache
 
 
 def toggle_show_desktop():
@@ -333,7 +334,7 @@ def _extract_binary(cmd):
     except ValueError:
         return None
 
-
+@lru_cache(maxsize=64)
 def _is_apt_package_available(pkg_name):
     if not pkg_name or not isinstance(pkg_name, str) or not shutil.which("apt-cache"):
         return False

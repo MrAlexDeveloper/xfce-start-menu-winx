@@ -317,7 +317,7 @@ def build_menu_level(schema_list, winx_keys, anchor=None, parent_key=None, show_
     return menu
 
 def show_winx_popup(plugin, button, trigger_event=None, anchor=None):
-    ensure_plugin_shortcuts(interactive=True)
+    ### ensure_plugin_shortcuts(interactive=True)
     winx_keys = load_winx_keys()
     winx_popup = build_menu_level(get_winx_schema(), winx_keys, anchor=anchor)
 

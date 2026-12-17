@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:15+0500\n"
+"POT-Creation-Date: 2026-12-17 20:34+0500\n"
 "PO-Revision-Date: 2026-12-13 12:45+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -25,18 +25,18 @@ msgstr ""
 msgid "Sign out"
 msgstr "注销"
 
-#: src/start-menu-app-constants.py:238 src/sys_actions.py:103
-#: src/sys_actions.py:106 src/sys_winx_menu.py:233
+#: src/start-menu-app-constants.py:238 src/sys_actions.py:104
+#: src/sys_actions.py:107 src/sys_winx_menu.py:233
 msgid "Sleep"
 msgstr "睡眠"
 
-#: src/start-menu-app-constants.py:239 src/sys_actions.py:111
-#: src/sys_actions.py:114 src/sys_winx_menu.py:234
+#: src/start-menu-app-constants.py:239 src/sys_actions.py:112
+#: src/sys_actions.py:115 src/sys_winx_menu.py:234
 msgid "Hibernate"
 msgstr "休眠"
 
-#: src/start-menu-app-constants.py:240 src/sys_actions.py:119
-#: src/sys_actions.py:122 src/sys_winx_menu.py:235
+#: src/start-menu-app-constants.py:240 src/sys_actions.py:120
+#: src/sys_actions.py:123 src/sys_winx_menu.py:235
 msgid "Restart"
 msgstr "重启"
 
@@ -244,8 +244,8 @@ msgstr "应用程序菜单"
 msgid "Right-click"
 msgstr "右键单击"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:49 src/sys_actions.py:237
-#: src/sys_actions.py:299 src/sys_actions.py:522 src/sys_shortcuts.py:220
+#: src/start-menu-sys.py:173 src/sys_actions.py:50 src/sys_actions.py:238
+#: src/sys_actions.py:300 src/sys_actions.py:523 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "系统菜单"
 
@@ -253,7 +253,7 @@ msgstr "系统菜单"
 msgid "Panel Preferences"
 msgstr "面板首选项"
 
-#: src/sys_actions.py:50
+#: src/sys_actions.py:51
 #, python-brace-format
 msgid ""
 "Failed to execute command '{cmd}':\n"
@@ -262,87 +262,87 @@ msgstr ""
 "执行命令“{cmd}”失败：\n"
 "{err}"
 
-#: src/sys_actions.py:95 src/sys_actions.py:98
+#: src/sys_actions.py:96 src/sys_actions.py:99
 msgid "Log Out"
 msgstr "注销"
 
-#: src/sys_actions.py:96
+#: src/sys_actions.py:97
 msgid "Log out of the current session?"
 msgstr "确定要注销当前会话吗？"
 
-#: src/sys_actions.py:97
+#: src/sys_actions.py:98
 msgid "All open applications will be closed."
 msgstr "所有打开的应用程序都将被关闭。"
 
-#: src/sys_actions.py:104
+#: src/sys_actions.py:105
 msgid "Put the computer to sleep?"
 msgstr "确定要使计算机进入睡眠状态吗？"
 
-#: src/sys_actions.py:105
+#: src/sys_actions.py:106
 msgid "The session will remain in memory with minimal power consumption."
 msgstr "会话将保留在内存中，仅消耗极少电量。"
 
-#: src/sys_actions.py:112
+#: src/sys_actions.py:113
 msgid "Hibernate the computer?"
 msgstr "确定要使计算机休眠吗？"
 
-#: src/sys_actions.py:113
+#: src/sys_actions.py:114
 msgid "The current session will be saved to disk and power turned off."
 msgstr "当前会话将保存到磁盘并关闭电源。"
 
-#: src/sys_actions.py:120
+#: src/sys_actions.py:121
 msgid "Restart the computer?"
 msgstr "确定要重启计算机吗？"
 
-#: src/sys_actions.py:121 src/sys_actions.py:129
+#: src/sys_actions.py:122 src/sys_actions.py:130
 msgid "All unsaved changes in open applications will be lost."
 msgstr "打开的应用程序中所有未保存的更改都将丢失。"
 
-#: src/sys_actions.py:127 src/sys_actions.py:130
+#: src/sys_actions.py:128 src/sys_actions.py:131
 msgid "Shut Down"
 msgstr "关机"
 
-#: src/sys_actions.py:128
+#: src/sys_actions.py:129
 msgid "Shut down the computer?"
 msgstr "确定要关闭计算机吗？"
 
-#: src/sys_actions.py:187
+#: src/sys_actions.py:188
 msgid "OK"
 msgstr "确定"
 
-#: src/sys_actions.py:238
+#: src/sys_actions.py:239
 #, python-brace-format
 msgid "Application '{bin}' is not installed"
 msgstr "应用程序“{bin}”未安装"
 
-#: src/sys_actions.py:239
+#: src/sys_actions.py:240
 #, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
 msgstr "现在安装软件包“{pkg}”吗？"
 
-#: src/sys_actions.py:242 src/sys_actions.py:281 src/sys_actions.py:292
+#: src/sys_actions.py:243 src/sys_actions.py:282 src/sys_actions.py:293
 #: src/sys_cmd.py:147
 msgid "Cancel"
 msgstr "取消"
 
-#: src/sys_actions.py:243
+#: src/sys_actions.py:244
 msgid "Install"
 msgstr "安装"
 
-#: src/sys_actions.py:251
+#: src/sys_actions.py:252
 msgid "Installation complete. You can close this terminal."
 msgstr "安装完成。您可以关闭此终端。"
 
-#: src/sys_actions.py:252
+#: src/sys_actions.py:253
 msgid "Installation failed! You can close this terminal."
 msgstr "安装失败！您可以关闭此终端。"
 
-#: src/sys_actions.py:295
+#: src/sys_actions.py:296
 #, python-brace-format
 msgid "Continue with '{cmd}'"
 msgstr "继续使用“{cmd}”"
 
-#: src/sys_actions.py:355
+#: src/sys_actions.py:356
 #, python-brace-format
 msgid ""
 "Command '{bin}' is not installed on your system, and package '{pkg}' was not "
@@ -356,11 +356,11 @@ msgstr ""
 "请检查以下文件中“{key}”的 'cmd' 和 'pkg' 值：\n"
 "{path}"
 
-#: src/sys_actions.py:359 src/sys_actions.py:516 src/sys_actions.py:538
+#: src/sys_actions.py:360 src/sys_actions.py:517 src/sys_actions.py:539
 msgid "System Menu — Configuration Error"
 msgstr "系统菜单 — 配置错误"
 
-#: src/sys_actions.py:396
+#: src/sys_actions.py:397
 #, python-brace-format
 msgid ""
 "Check file:\n"
@@ -375,7 +375,7 @@ msgstr ""
 "（或删除该文件以恢复默认设置）\n"
 "\n"
 
-#: src/sys_actions.py:414
+#: src/sys_actions.py:415
 #, python-brace-format
 msgid ""
 "Failed to read file:\n"
@@ -388,7 +388,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/sys_actions.py:429
+#: src/sys_actions.py:430
 #, python-brace-format
 msgid ""
 "JSON syntax error in configuration file (line {line}, column {col}):\n"
@@ -403,7 +403,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:433
+#: src/sys_actions.py:434
 #, python-brace-format
 msgid ""
 "Configuration error:\n"
@@ -416,7 +416,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:449
+#: src/sys_actions.py:450
 #, python-brace-format
 msgid ""
 "Empty command specified for menu item '{key}'.\n"
@@ -429,7 +429,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:463
+#: src/sys_actions.py:464
 #, python-brace-format
 msgid ""
 "Invalid command ('cmd') for menu item '{key}'.\n"
@@ -442,7 +442,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:473
+#: src/sys_actions.py:474
 #, python-brace-format
 msgid ""
 "Invalid package name ('pkg') for menu item '{key}'.\n"
@@ -455,7 +455,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:491
+#: src/sys_actions.py:492
 #, python-brace-format
 msgid ""
 "Invalid configuration format for menu item '{key}'.\n"
@@ -468,7 +468,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:522
+#: src/sys_actions.py:523
 msgid ""
 "No suitable application.\n"
 "Under developing..."
@@ -476,7 +476,7 @@ msgstr ""
 "没有合适的应用程序。\n"
 "正在开发中..."
 
-#: src/sys_actions.py:533
+#: src/sys_actions.py:534
 #, python-brace-format
 msgid ""
 "Invalid command syntax for menu item '{key}'.\n"

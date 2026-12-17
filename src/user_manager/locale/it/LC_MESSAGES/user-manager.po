@@ -1,0 +1,150 @@
+# Italian translations for user-manager package.
+# Copyright (C) 2026 THE user-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the user-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: user-manager 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Administrator privileges (Debian/Ubuntu)"
+msgstr "Privilegi di amministratore (Debian/Ubuntu)"
+
+msgid "Administrator privileges (Arch/Fedora)"
+msgstr "Privilegi di amministratore (Arch/Fedora)"
+
+msgid "Read system logs"
+msgstr "Leggi i registri di sistema"
+
+msgid "Manage Docker containers"
+msgstr "Gestisci container Docker"
+
+msgid "Manage virtual machines"
+msgstr "Gestisci macchine virtuali"
+
+msgid "Video devices & GPU acceleration"
+msgstr "Dispositivi video e accelerazione GPU"
+
+msgid "Audio devices"
+msgstr "Dispositivi audio"
+
+msgid "Removable storage & USB devices"
+msgstr "Archiviazione rimovibile e dispositivi USB"
+
+msgid "Network configuration"
+msgstr "Configurazione di rete"
+
+msgid "Printer administration"
+msgstr "Amministrazione stampanti"
+
+msgid "User Accounts"
+msgstr "Account utente"
+
+msgid "Add new user..."
+msgstr "Aggiungi nuovo utente..."
+
+msgid "Delete selected user..."
+msgstr "Elimina utente selezionato..."
+
+msgid "Change Avatar..."
+msgstr "Cambia avatar..."
+
+msgid "Full Name:"
+msgstr "Nome completo:"
+
+msgid "Username:"
+msgstr "Nome utente:"
+
+msgid "Login Shell:"
+msgstr "Shell di accesso:"
+
+msgid "Save Profile"
+msgstr "Salva profilo"
+
+msgid "Change Password..."
+msgstr "Cambia password..."
+
+msgid "Lock Account"
+msgstr "Blocca account"
+
+msgid "System Groups & Privileges"
+msgstr "Gruppi di sistema e privilegi"
+
+msgid "Apply Groups"
+msgstr "Applica gruppi"
+
+msgid "you"
+msgstr "tu"
+
+msgid "Unlock Account"
+msgstr "Sblocca account"
+
+msgid "Operation Failed":
+msgstr ""
+
+msgid "Operation Failed"
+msgstr "Operazione non riuscita"
+
+msgid "Select Avatar Image"
+msgstr "Seleziona immagine avatar"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Select"
+msgstr "Seleziona"
+
+msgid "Images (PNG, JPEG)"
+msgstr "Immagini (PNG, JPEG)"
+
+msgid "Change Password"
+msgstr "Cambia password"
+
+msgid "Change"
+msgstr "Cambia"
+
+msgid "Enter new password for '{user}':"
+msgstr "Inserisci la nuova password per '{user}':"
+
+msgid "New password"
+msgstr "Nuova password"
+
+msgid "Confirm password"
+msgstr "Conferma password"
+
+msgid "Passwords do not match or are empty."
+msgstr "Le password non corrispondono o sono vuote."
+
+msgid "Add New User"
+msgstr "Aggiungi nuovo utente"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Username (e.g. alex)"
+msgstr "Nome utente (es. alex)"
+
+msgid "Full Name (optional)"
+msgstr "Nome completo (opzionale)"
+
+msgid "Initial password"
+msgstr "Password iniziale"
+
+msgid "Grant administrator privileges (sudo)"
+msgstr "Concedi privilegi di amministratore (sudo)"
+
+msgid "Invalid username."
+msgstr "Nome utente non valido."
+
+msgid "Delete user '{user}'?"
+msgstr "Eliminare l'utente '{user}'?"
+
+msgid "This will permanently remove the account and its home directory ({home})."
+msgstr "Questo rimuoverà definitivamente l'account e la sua directory home ({home})."
+
+msgid "Delete"
+msgstr "Elimina"

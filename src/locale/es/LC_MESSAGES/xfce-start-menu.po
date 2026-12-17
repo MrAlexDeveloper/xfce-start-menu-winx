@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:15+0500\n"
+"POT-Creation-Date: 2026-12-17 20:34+0500\n"
 "PO-Revision-Date: 2026-12-13 13:00+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Spanish\n"
@@ -25,18 +25,18 @@ msgstr ""
 msgid "Sign out"
 msgstr "Cerrar sesión"
 
-#: src/start-menu-app-constants.py:238 src/sys_actions.py:103
-#: src/sys_actions.py:106 src/sys_winx_menu.py:233
+#: src/start-menu-app-constants.py:238 src/sys_actions.py:104
+#: src/sys_actions.py:107 src/sys_winx_menu.py:233
 msgid "Sleep"
 msgstr "Suspender"
 
-#: src/start-menu-app-constants.py:239 src/sys_actions.py:111
-#: src/sys_actions.py:114 src/sys_winx_menu.py:234
+#: src/start-menu-app-constants.py:239 src/sys_actions.py:112
+#: src/sys_actions.py:115 src/sys_winx_menu.py:234
 msgid "Hibernate"
 msgstr "Hibernar"
 
-#: src/start-menu-app-constants.py:240 src/sys_actions.py:119
-#: src/sys_actions.py:122 src/sys_winx_menu.py:235
+#: src/start-menu-app-constants.py:240 src/sys_actions.py:120
+#: src/sys_actions.py:123 src/sys_winx_menu.py:235
 msgid "Restart"
 msgstr "Reiniciar"
 
@@ -245,8 +245,8 @@ msgstr "Menú de aplicaciones"
 msgid "Right-click"
 msgstr "Clic derecho"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:49 src/sys_actions.py:237
-#: src/sys_actions.py:299 src/sys_actions.py:522 src/sys_shortcuts.py:220
+#: src/start-menu-sys.py:173 src/sys_actions.py:50 src/sys_actions.py:238
+#: src/sys_actions.py:300 src/sys_actions.py:523 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "Menú del sistema"
 
@@ -254,7 +254,7 @@ msgstr "Menú del sistema"
 msgid "Panel Preferences"
 msgstr "Preferencias del panel"
 
-#: src/sys_actions.py:50
+#: src/sys_actions.py:51
 #, python-brace-format
 msgid ""
 "Failed to execute command '{cmd}':\n"
@@ -263,88 +263,88 @@ msgstr ""
 "No se pudo ejecutar el comando '{cmd}':\n"
 "{err}"
 
-#: src/sys_actions.py:95 src/sys_actions.py:98
+#: src/sys_actions.py:96 src/sys_actions.py:99
 msgid "Log Out"
 msgstr "Cerrar sesión"
 
-#: src/sys_actions.py:96
+#: src/sys_actions.py:97
 msgid "Log out of the current session?"
 msgstr "¿Cerrar la sesión actual?"
 
-#: src/sys_actions.py:97
+#: src/sys_actions.py:98
 msgid "All open applications will be closed."
 msgstr "Se cerrarán todas las aplicaciones abiertas."
 
-#: src/sys_actions.py:104
+#: src/sys_actions.py:105
 msgid "Put the computer to sleep?"
 msgstr "¿Suspender el equipo?"
 
-#: src/sys_actions.py:105
+#: src/sys_actions.py:106
 msgid "The session will remain in memory with minimal power consumption."
 msgstr "La sesión permanecerá en la memoria con un consumo mínimo de energía."
 
-#: src/sys_actions.py:112
+#: src/sys_actions.py:113
 msgid "Hibernate the computer?"
 msgstr "¿Hibernar el equipo?"
 
-#: src/sys_actions.py:113
+#: src/sys_actions.py:114
 msgid "The current session will be saved to disk and power turned off."
 msgstr "La sesión actual se guardará en el disco y se apagará el equipo."
 
-#: src/sys_actions.py:120
+#: src/sys_actions.py:121
 msgid "Restart the computer?"
 msgstr "¿Reiniciar el equipo?"
 
-#: src/sys_actions.py:121 src/sys_actions.py:129
+#: src/sys_actions.py:122 src/sys_actions.py:130
 msgid "All unsaved changes in open applications will be lost."
 msgstr ""
 "Se perderán todos los cambios no guardados en las aplicaciones abiertas."
 
-#: src/sys_actions.py:127 src/sys_actions.py:130
+#: src/sys_actions.py:128 src/sys_actions.py:131
 msgid "Shut Down"
 msgstr "Apagar"
 
-#: src/sys_actions.py:128
+#: src/sys_actions.py:129
 msgid "Shut down the computer?"
 msgstr "¿Apagar el equipo?"
 
-#: src/sys_actions.py:187
+#: src/sys_actions.py:188
 msgid "OK"
 msgstr "Aceptar"
 
-#: src/sys_actions.py:238
+#: src/sys_actions.py:239
 #, python-brace-format
 msgid "Application '{bin}' is not installed"
 msgstr "La aplicación '{bin}' no está instalada"
 
-#: src/sys_actions.py:239
+#: src/sys_actions.py:240
 #, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
 msgstr "¿Desea instalar el paquete '{pkg}' ahora?"
 
-#: src/sys_actions.py:242 src/sys_actions.py:281 src/sys_actions.py:292
+#: src/sys_actions.py:243 src/sys_actions.py:282 src/sys_actions.py:293
 #: src/sys_cmd.py:147
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/sys_actions.py:243
+#: src/sys_actions.py:244
 msgid "Install"
 msgstr "Instalar"
 
-#: src/sys_actions.py:251
+#: src/sys_actions.py:252
 msgid "Installation complete. You can close this terminal."
 msgstr "Instalación completada. Puede cerrar esta terminal."
 
-#: src/sys_actions.py:252
+#: src/sys_actions.py:253
 msgid "Installation failed! You can close this terminal."
 msgstr "¡Error en la instalación! Puede cerrar esta terminal."
 
-#: src/sys_actions.py:295
+#: src/sys_actions.py:296
 #, python-brace-format
 msgid "Continue with '{cmd}'"
 msgstr "Continuar con '{cmd}'"
 
-#: src/sys_actions.py:355
+#: src/sys_actions.py:356
 #, python-brace-format
 msgid ""
 "Command '{bin}' is not installed on your system, and package '{pkg}' was not "
@@ -359,11 +359,11 @@ msgstr ""
 "Revise los valores de 'cmd' y 'pkg' para '{key}' en:\n"
 "{path}"
 
-#: src/sys_actions.py:359 src/sys_actions.py:516 src/sys_actions.py:538
+#: src/sys_actions.py:360 src/sys_actions.py:517 src/sys_actions.py:539
 msgid "System Menu — Configuration Error"
 msgstr "Menú del sistema — Error de configuración"
 
-#: src/sys_actions.py:396
+#: src/sys_actions.py:397
 #, python-brace-format
 msgid ""
 "Check file:\n"
@@ -378,7 +378,7 @@ msgstr ""
 "(o elimine el archivo para restaurar los valores predeterminados)\n"
 "\n"
 
-#: src/sys_actions.py:414
+#: src/sys_actions.py:415
 #, python-brace-format
 msgid ""
 "Failed to read file:\n"
@@ -391,7 +391,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/sys_actions.py:429
+#: src/sys_actions.py:430
 #, python-brace-format
 msgid ""
 "JSON syntax error in configuration file (line {line}, column {col}):\n"
@@ -407,7 +407,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:433
+#: src/sys_actions.py:434
 #, python-brace-format
 msgid ""
 "Configuration error:\n"
@@ -420,7 +420,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:449
+#: src/sys_actions.py:450
 #, python-brace-format
 msgid ""
 "Empty command specified for menu item '{key}'.\n"
@@ -433,7 +433,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:463
+#: src/sys_actions.py:464
 #, python-brace-format
 msgid ""
 "Invalid command ('cmd') for menu item '{key}'.\n"
@@ -446,7 +446,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:473
+#: src/sys_actions.py:474
 #, python-brace-format
 msgid ""
 "Invalid package name ('pkg') for menu item '{key}'.\n"
@@ -459,7 +459,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:491
+#: src/sys_actions.py:492
 #, python-brace-format
 msgid ""
 "Invalid configuration format for menu item '{key}'.\n"
@@ -473,7 +473,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:522
+#: src/sys_actions.py:523
 msgid ""
 "No suitable application.\n"
 "Under developing..."
@@ -481,7 +481,7 @@ msgstr ""
 "No hay una aplicación adecuada.\n"
 "En desarrollo..."
 
-#: src/sys_actions.py:533
+#: src/sys_actions.py:534
 #, python-brace-format
 msgid ""
 "Invalid command syntax for menu item '{key}'.\n"

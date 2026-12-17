@@ -1,0 +1,190 @@
+# Spanish translations for user-manager package.
+# Copyright (C) 2026 THE user-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the user-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: user-manager 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 20:29+0500\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/user_manager/user_manager.py:151
+msgid "User Accounts"
+msgstr "Cuentas de usuario"
+
+#: src/user_manager/user_manager.py:234
+msgid "Add new user..."
+msgstr "Añadir nuevo usuario..."
+
+#: src/user_manager/user_manager.py:238
+msgid "Delete selected user..."
+msgstr "Eliminar usuario seleccionado..."
+
+#: src/user_manager/user_manager.py:265
+msgid "Change Avatar..."
+msgstr "Cambiar avatar..."
+
+#: src/user_manager/user_manager.py:275
+msgid "Full Name:"
+msgstr "Nombre completo:"
+
+#: src/user_manager/user_manager.py:281
+msgid "Username:"
+msgstr "Nombre de usuario:"
+
+#: src/user_manager/user_manager.py:285
+msgid "Login Shell:"
+msgstr "Shell de inicio de sesión:"
+
+#: src/user_manager/user_manager.py:298
+msgid "Save Profile"
+msgstr "Guardar perfil"
+
+#: src/user_manager/user_manager.py:303
+msgid "Change Password..."
+msgstr "Cambiar contraseña..."
+
+#: src/user_manager/user_manager.py:307 src/user_manager/user_manager.py:439
+msgid "Lock Account"
+msgstr "Bloquear cuenta"
+
+#: src/user_manager/user_manager.py:318
+msgid "System Groups & Privileges"
+msgstr "Grupos del sistema y privilegios"
+
+#: src/user_manager/user_manager.py:322
+msgid "Apply Groups"
+msgstr "Aplicar grupos"
+
+#: src/user_manager/user_manager.py:391
+msgid "you"
+msgstr "tú"
+
+#: src/user_manager/user_manager.py:439
+msgid "Unlock Account"
+msgstr "Desbloquear cuenta"
+
+#: src/user_manager/user_manager.py:454
+msgid "Operation Failed"
+msgstr "Operación fallida"
+
+#: src/user_manager/user_manager.py:466
+msgid "Select Avatar Image"
+msgstr "Seleccionar imagen de avatar"
+
+#: src/user_manager/user_manager.py:471 src/user_manager/user_manager.py:535
+#: src/user_manager/user_manager.py:624 src/user_manager/user_manager.py:701
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/user_manager/user_manager.py:472
+msgid "Select"
+msgstr "Seleccionar"
+
+#: src/user_manager/user_manager.py:475
+msgid "Images (PNG, JPEG)"
+msgstr "Imágenes (PNG, JPEG)"
+
+#: src/user_manager/user_manager.py:532
+msgid "Change Password"
+msgstr "Cambiar contraseña"
+
+#: src/user_manager/user_manager.py:536
+msgid "Change"
+msgstr "Cambiar"
+
+#: src/user_manager/user_manager.py:545
+#, python-brace-format
+msgid "Enter new password for '{user}':"
+msgstr "Introduzca la nueva contraseña para '{user}':"
+
+#: src/user_manager/user_manager.py:550
+msgid "New password"
+msgstr "Nueva contraseña"
+
+#: src/user_manager/user_manager.py:553
+msgid "Confirm password"
+msgstr "Confirmar contraseña"
+
+#: src/user_manager/user_manager.py:565
+msgid "Passwords do not match or are empty."
+msgstr "Las contraseñas no coinciden o están vacías."
+
+#: src/user_manager/user_manager.py:621
+msgid "Add New User"
+msgstr "Añadir nuevo usuario"
+
+#: src/user_manager/user_manager.py:625
+msgid "Create"
+msgstr "Crear"
+
+#: src/user_manager/user_manager.py:634
+msgid "Username (e.g. alex)"
+msgstr "Nombre de usuario (ej. alex)"
+
+#: src/user_manager/user_manager.py:636
+msgid "Full Name (optional)"
+msgstr "Nombre completo (opcional)"
+
+#: src/user_manager/user_manager.py:639
+msgid "Initial password"
+msgstr "Contraseña inicial"
+
+#: src/user_manager/user_manager.py:641
+msgid "Grant administrator privileges (sudo)"
+msgstr "Conceder privilegios de administrador (sudo)"
+
+#: src/user_manager/user_manager.py:654
+msgid "Invalid username."
+msgstr "Nombre de usuario no válido."
+
+#: src/user_manager/user_manager.py:694
+#, python-brace-format
+msgid "Delete user '{user}'?"
+msgstr "¿Eliminar el usuario '{user}'?"
+
+#: src/user_manager/user_manager.py:698
+#, python-brace-format
+msgid ""
+"This will permanently remove the account and its home directory ({home})."
+msgstr ""
+"Esto eliminará permanentemente la cuenta y su directorio personal ({home})."
+
+#: src/user_manager/user_manager.py:702
+msgid "Delete"
+msgstr "Eliminar"
+
+#~ msgid "Administrator privileges (Debian/Ubuntu)"
+#~ msgstr "Privilegios de administrador (Debian/Ubuntu)"
+
+#~ msgid "Administrator privileges (Arch/Fedora)"
+#~ msgstr "Privilegios de administrador (Arch/Fedora)"
+
+#~ msgid "Read system logs"
+#~ msgstr "Leer registros del sistema"
+
+#~ msgid "Manage Docker containers"
+#~ msgstr "Administrar contenedores Docker"
+
+#~ msgid "Manage virtual machines"
+#~ msgstr "Administrar máquinas virtuales"
+
+#~ msgid "Video devices & GPU acceleration"
+#~ msgstr "Dispositivos de vídeo y aceleración GPU"
+
+#~ msgid "Audio devices"
+#~ msgstr "Dispositivos de audio"
+
+#~ msgid "Removable storage & USB devices"
+#~ msgstr "Almacenamiento extraíble y dispositivos USB"
+
+#~ msgid "Network configuration"
+#~ msgstr "Configuración de red"
+
+#~ msgid "Printer administration"
+#~ msgstr "Administración de impresoras"

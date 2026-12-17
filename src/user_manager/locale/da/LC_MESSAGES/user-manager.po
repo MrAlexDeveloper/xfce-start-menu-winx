@@ -1,0 +1,189 @@
+# Danish translations for user-manager package.
+# Copyright (C) 2026 THE user-manager'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the user-manager package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: user-manager 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 20:29+0500\n"
+"Language: da\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/user_manager/user_manager.py:151
+msgid "User Accounts"
+msgstr "Brugerkonti"
+
+#: src/user_manager/user_manager.py:234
+msgid "Add new user..."
+msgstr "Tilføj ny bruger..."
+
+#: src/user_manager/user_manager.py:238
+msgid "Delete selected user..."
+msgstr "Slet valgt bruger..."
+
+#: src/user_manager/user_manager.py:265
+msgid "Change Avatar..."
+msgstr "Skift profilbillede..."
+
+#: src/user_manager/user_manager.py:275
+msgid "Full Name:"
+msgstr "Fulde navn:"
+
+#: src/user_manager/user_manager.py:281
+msgid "Username:"
+msgstr "Brugernavn:"
+
+#: src/user_manager/user_manager.py:285
+msgid "Login Shell:"
+msgstr "Login-shell:"
+
+#: src/user_manager/user_manager.py:298
+msgid "Save Profile"
+msgstr "Gem profil"
+
+#: src/user_manager/user_manager.py:303
+msgid "Change Password..."
+msgstr "Skift adgangskode..."
+
+#: src/user_manager/user_manager.py:307 src/user_manager/user_manager.py:439
+msgid "Lock Account"
+msgstr "Lås konto"
+
+#: src/user_manager/user_manager.py:318
+msgid "System Groups & Privileges"
+msgstr "Systemgrupper & rettigheder"
+
+#: src/user_manager/user_manager.py:322
+msgid "Apply Groups"
+msgstr "Anvend grupper"
+
+#: src/user_manager/user_manager.py:391
+msgid "you"
+msgstr "dig"
+
+#: src/user_manager/user_manager.py:439
+msgid "Unlock Account"
+msgstr "Lås konto op"
+
+#: src/user_manager/user_manager.py:454
+msgid "Operation Failed"
+msgstr "Handlingen mislykkedes"
+
+#: src/user_manager/user_manager.py:466
+msgid "Select Avatar Image"
+msgstr "Vælg profilbillede"
+
+#: src/user_manager/user_manager.py:471 src/user_manager/user_manager.py:535
+#: src/user_manager/user_manager.py:624 src/user_manager/user_manager.py:701
+msgid "Cancel"
+msgstr "Annuller"
+
+#: src/user_manager/user_manager.py:472
+msgid "Select"
+msgstr "Vælg"
+
+#: src/user_manager/user_manager.py:475
+msgid "Images (PNG, JPEG)"
+msgstr "Billeder (PNG, JPEG)"
+
+#: src/user_manager/user_manager.py:532
+msgid "Change Password"
+msgstr "Skift adgangskode"
+
+#: src/user_manager/user_manager.py:536
+msgid "Change"
+msgstr "Skift"
+
+#: src/user_manager/user_manager.py:545
+#, python-brace-format
+msgid "Enter new password for '{user}':"
+msgstr "Indtast ny adgangskode til '{user}':"
+
+#: src/user_manager/user_manager.py:550
+msgid "New password"
+msgstr "Ny adgangskode"
+
+#: src/user_manager/user_manager.py:553
+msgid "Confirm password"
+msgstr "Bekræft adgangskode"
+
+#: src/user_manager/user_manager.py:565
+msgid "Passwords do not match or are empty."
+msgstr "Adgangskoderne stemmer ikke overens eller er tomme."
+
+#: src/user_manager/user_manager.py:621
+msgid "Add New User"
+msgstr "Tilføj ny bruger"
+
+#: src/user_manager/user_manager.py:625
+msgid "Create"
+msgstr "Opret"
+
+#: src/user_manager/user_manager.py:634
+msgid "Username (e.g. alex)"
+msgstr "Brugernavn (f.eks. alex)"
+
+#: src/user_manager/user_manager.py:636
+msgid "Full Name (optional)"
+msgstr "Fulde navn (valgfrit)"
+
+#: src/user_manager/user_manager.py:639
+msgid "Initial password"
+msgstr "Første adgangskode"
+
+#: src/user_manager/user_manager.py:641
+msgid "Grant administrator privileges (sudo)"
+msgstr "Tildel administratorrettigheder (sudo)"
+
+#: src/user_manager/user_manager.py:654
+msgid "Invalid username."
+msgstr "Ugyldigt brugernavn."
+
+#: src/user_manager/user_manager.py:694
+#, python-brace-format
+msgid "Delete user '{user}'?"
+msgstr "Slet brugeren '{user}'?"
+
+#: src/user_manager/user_manager.py:698
+#, python-brace-format
+msgid ""
+"This will permanently remove the account and its home directory ({home})."
+msgstr "Dette vil permanent fjerne kontoen og dens hjemmemappe ({home})."
+
+#: src/user_manager/user_manager.py:702
+msgid "Delete"
+msgstr "Slet"
+
+#~ msgid "Administrator privileges (Debian/Ubuntu)"
+#~ msgstr "Administratorrettigheder (Debian/Ubuntu)"
+
+#~ msgid "Administrator privileges (Arch/Fedora)"
+#~ msgstr "Administratorrettigheder (Arch/Fedora)"
+
+#~ msgid "Read system logs"
+#~ msgstr "Læs systemlogfiler"
+
+#~ msgid "Manage Docker containers"
+#~ msgstr "Administrer Docker-containere"
+
+#~ msgid "Manage virtual machines"
+#~ msgstr "Administrer virtuelle maskiner"
+
+#~ msgid "Video devices & GPU acceleration"
+#~ msgstr "Videoenheder & GPU-acceleration"
+
+#~ msgid "Audio devices"
+#~ msgstr "Lydenheder"
+
+#~ msgid "Removable storage & USB devices"
+#~ msgstr "Flytbare lagre & USB-enheder"
+
+#~ msgid "Network configuration"
+#~ msgstr "Netværkskonfiguration"
+
+#~ msgid "Printer administration"
+#~ msgstr "Printeradministration"
