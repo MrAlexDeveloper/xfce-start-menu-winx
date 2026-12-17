@@ -3,7 +3,7 @@
 WORKDIR=".."
 WORKDIR=$(cd ${WORKDIR} && pwd)
 
-VERSION="$(cat VERSION 2>/dev/null)"
+VERSION="$(cat VERSION | cut -d ' ' -f 1 2>/dev/null)"
 
 DATE="$(date '+%Y%m%d-%H%M%S')"
 PROJECTNAME=$(basename $(pwd))

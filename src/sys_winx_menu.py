@@ -18,7 +18,7 @@ from sys_actions import confirm_power_action, resolve_action, run_command
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".config", "xfce-start-menu")
 WINX_KEYS_FILE = os.path.join(CONFIG_DIR, "winx_keys.json")
 
-# Фиксированные клавиши по умолчанию (эталон Windows 11 Win+X)
+# Фиксированные клавиши по умолчанию (как в Windows 11 Win+X)
 DEFAULT_WINX_KEYS = {
     "installed_apps":   "F",
     "power":            "O",
@@ -35,8 +35,9 @@ DEFAULT_WINX_KEYS = {
     "file_explorer":    "E",
     "search":           "S",
     "run":              "R",
-    "shutdown_menu":    "U",  # открытие подменю "Shutdown or sign out"
-    "logout":           "I",  # внутри подменю выключения
+    "shutdown_menu":    "U",
+    "lock":             "L",
+    "logout":           "I",
     "suspend":          "S",
     "hibernate":        "H",
     "halt":             "U",
@@ -88,6 +89,10 @@ def _parse_key_spec(spec):
 
 
 def _format_global_accel(cmd_key):
+    """Возвращает строку глобального хоткея из DEFAULT_SHORTCUTS (если задан)."""
+    if cmd_key == "lock":
+        return "Win+L"
+
     """Возвращает строку глобального хоткея из DEFAULT_SHORTCUTS (если задан)."""
     entry = DEFAULT_SHORTCUTS.get(cmd_key)
     if entry and entry[0]:
@@ -223,6 +228,7 @@ def get_winx_schema():
         (_("Run"),                  "run"),
         None,
         (_("Sign out"),             ("shutdown_menu", [
+            (_("Lock"),             "lock"),
             (_("Sign out"),         "logout"),
             (_("Sleep"),            "suspend"),
             (_("Hibernate"),        "hibernate"),

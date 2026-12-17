@@ -1,7 +1,10 @@
 # sys_shortcuts.py
-import subprocess
-import gi
 
+import shutil
+import subprocess
+import subprocess
+
+import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 from sys_i18n import _
@@ -23,7 +26,24 @@ DEFAULT_SHORTCUTS = {
     "desktop":       ("<Super>d", ["/commands/default/<Super>d"]),
     "calculator":    ("<Super>c", ["/commands/default/<Super>c"]),
 }
+
+LOCK_CANDIDATES = (
+    ("xfce4-screensaver-command", "xfce4-screensaver-command --lock"),
+    ("light-locker-command",      "light-locker-command --lock"),
+    ("mate-screensaver-command",  "mate-screensaver-command --lock"),
+    ("gnome-screensaver-command", "gnome-screensaver-command --lock"),
+    ("xscreensaver-command",      "xscreensaver-command -lock"),
+)
 # fmt: on
+
+
+def _detect_lock_command():
+    """Возвращает команду блокировки для установленного в системе скринсейвера."""
+    for binary, full_cmd in LOCK_CANDIDATES:
+        if shutil.which(binary):
+            return full_cmd
+    return None
+
 
 _user_dismissed_drift = False
 
@@ -57,6 +77,7 @@ def _xfconf_reset(channel, prop_path):
 
 
 def _xfconf_set(channel, prop_path, value):
+    _xfconf_reset(channel, prop_path)
     try:
         subprocess.run(
             [
@@ -99,7 +120,6 @@ def _humanize_accel(accel):
             formatted = f"{prefix}+{key.upper()}"
     return formatted
 
-
 def check_shortcuts_drift(plugin_name="start-menu", shortcuts_map=None):
     """Возвращает список несоответствий между эталоном и реальным xfconf."""
     if shortcuts_map is None:
@@ -128,6 +148,22 @@ def check_shortcuts_drift(plugin_name="start-menu", shortcuts_map=None):
         for path in custom_conflicts:
             if _xfconf_get("xfce4-keyboard-shortcuts", path) is not None:
                 issues.append(f"• {human_accel}: conflict at {path}")
+
+    # Проверяем работоспособность xflock4 и привязку Win+L
+    detected_lock = _detect_lock_command()
+    if detected_lock and shutil.which("xflock4"):
+        cur_lock_cmd = _xfconf_get("xfce4-session", "/general/LockCommand")
+        if (not cur_lock_cmd or
+            cur_lock_cmd in ("true", "false") or
+            not shutil.which(cur_lock_cmd.split()[0])):
+            issues.append(f"• xflock4 LockCommand: '{cur_lock_cmd or 'None'}' → '{detected_lock}'")
+
+        win_l_custom = _xfconf_get("xfce4-keyboard-shortcuts", "/commands/custom/<Super>l")
+        if win_l_custom != "xflock4":
+            win_l_default = _xfconf_get("xfce4-keyboard-shortcuts", "/commands/default/<Super>l")
+            actual_l = win_l_custom or win_l_default or "None"
+            issues.append(f"• Win+L: '{actual_l}' → 'xflock4'")
+
     return issues
 
 
@@ -150,6 +186,19 @@ def sync_plugin_shortcuts(plugin_name="start-menu", shortcuts_map=None):
         cmd = f"xfce4-panel --plugin-event={plugin_name}:{event_name}:bool:true"
         _xfconf_set("xfce4-keyboard-shortcuts", f"/commands/custom/{accel}", cmd)
 
+    # Настраиваем xflock4 и переводим Win+L на xflock4
+    detected_lock = _detect_lock_command()
+    if detected_lock and shutil.which("xflock4"):
+        cur_lock_cmd = _xfconf_get("xfce4-session", "/general/LockCommand")
+        if (
+            not cur_lock_cmd
+            or cur_lock_cmd in ("true", "false")
+            or not shutil.which(cur_lock_cmd.split()[0])
+        ):
+            _xfconf_reset("xfce4-session", "/general/LockCommand")
+            _xfconf_set("xfce4-session", "/general/LockCommand", detected_lock)
+        _xfconf_reset("xfce4-keyboard-shortcuts", "/xfwm4/custom/<Super>l")
+        _xfconf_set("xfce4-keyboard-shortcuts", "/commands/custom/<Super>l", "xflock4")
 
 def ensure_plugin_shortcuts(plugin_name="start-menu", interactive=True):
     """Проверяет хоткеи и при расхождении предлагает пользователю исправить их."""
@@ -174,9 +223,9 @@ def ensure_plugin_shortcuts(plugin_name="start-menu", interactive=True):
             _(
                 "Fix incompatible shortcuts now?\n\n"
                 "If left as is, system menu hotkeys may work unstably.\n\n"
-                "You can also review them manually in: Settings → Keyboard → Application Shortcuts.\n\n"
+                "You can also review them manually in: \nSettings → Keyboard → Application Shortcuts.\n\n"
             )
-            + "\n".join(issues[:8])
+            + "\n".join(issues[:10])
         ),
         icon_name="dialog-warning",
         buttons=[

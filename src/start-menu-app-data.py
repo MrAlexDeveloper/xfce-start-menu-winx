@@ -1,4 +1,5 @@
 # start-menu-app-data.py
+
 import os
 from gi.repository import Gio, Gtk, GdkPixbuf
 from start_menu_app_constants import IGNORED_CATEGORIES, FIXED_CATEGORIES, _
@@ -87,6 +88,17 @@ class AppRepository:
                 result.append(self.apps_by_id[app_id])
         return result
 
+ICON_FALLBACKS = {
+    "system-suspend-hibernate-symbolic": (
+        "drive-harddisk-symbolic",
+        "system-suspend-hibernate",
+    ),
+    "weather-clear-night-symbolic": (
+        "system-suspend-symbolic",
+        "system-suspend",
+    ),
+}
+
 
 def make_icon_widget(icon_name, pixel_size):
     if os.path.isabs(icon_name) and os.path.exists(icon_name):
@@ -97,6 +109,21 @@ def make_icon_widget(icon_name, pixel_size):
             return Gtk.Image.new_from_pixbuf(pb)
         except Exception:
             pass
-    img = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.DIALOG)
+
+    theme = Gtk.IconTheme.get_default()
+    resolved_name = icon_name
+
+    if theme and not theme.has_icon(resolved_name):
+        candidates = list(ICON_FALLBACKS.get(resolved_name, ()))
+        if resolved_name.endswith("-symbolic"):
+            candidates.append(resolved_name[: -len("-symbolic")])
+
+        for cand in candidates:
+            if theme.has_icon(cand):
+                resolved_name = cand
+                break
+
+    img = Gtk.Image.new_from_icon_name(resolved_name, Gtk.IconSize.DIALOG)
     img.set_pixel_size(pixel_size)
     return img
+

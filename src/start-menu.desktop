@@ -1,14 +1,14 @@
 [Xfce Panel]
 Type=X-XFCE-PanelPlugin
-Name[da]=Startmenu  Ver. 0.1.3
-Name[zh_CN]=开始菜单  Ver. 0.1.3
-Name[ar]=قائمة ابدأ  Ver. 0.1.3
-Name[it]=Menu Start  Ver. 0.1.3
-Name[de]=Startmenü  Ver. 0.1.3
-Name[es]=Menú Inicio  Ver. 0.1.3
-Name[ru]=Меню Пуск  Ver. 0.1.3
-Name[vi]=Menu Bắt đầu  Ver. 0.1.3
-Name=Start Menu  Ver. 0.1.3
+Name[da]=Startmenu  Ver. 0.1.4 Dec 17 2026
+Name[zh_CN]=开始菜单  Ver. 0.1.4 Dec 17 2026
+Name[ar]=قائمة ابدأ  Ver. 0.1.4 Dec 17 2026
+Name[it]=Menu Start  Ver. 0.1.4 Dec 17 2026
+Name[de]=Startmenü  Ver. 0.1.4 Dec 17 2026
+Name[es]=Menú Inicio  Ver. 0.1.4 Dec 17 2026
+Name[ru]=Меню Пуск  Ver. 0.1.4 Dec 17 2026
+Name[vi]=Menu Bắt đầu  Ver. 0.1.4 Dec 17 2026
+Name=Start Menu  Ver. 0.1.4 Dec 17 2026
 Comment[da]=Brugerdefineret startmenu og Win+X-systemmenu
 Comment[zh_CN]=自定义开始菜单和 Win+X 系统弹出菜单
 Comment[ar]=قائمة ابدأ مخصصة وقائمة النظام المنبثقة Win+X

@@ -24,7 +24,6 @@ class MenuConfigManager:
         self.icon_size_preset = "normal"
         self.tile_padding_preset = "normal"
         self.label_size_preset = "normal"
-        self.show_footer = True
         self.confirm_power = True
         self.show_unassigned = False
 
@@ -75,7 +74,6 @@ class MenuConfigManager:
             if data.get("label_size_preset") in ("small", "normal", "large", "huge"):
                 self.label_size_preset = data["label_size_preset"]
 
-            self.show_footer = bool(data.get("show_footer", True))
             self.confirm_power = bool(data.get("confirm_power", True))
             self.show_unassigned = bool(data.get("show_unassigned", False)) 
 
@@ -95,7 +93,6 @@ class MenuConfigManager:
             "icon_size_preset": self.icon_size_preset,
             "tile_padding_preset": self.tile_padding_preset,
             "label_size_preset": self.label_size_preset,
-            "show_footer": self.show_footer,
             "confirm_power": self.confirm_power,
             "show_unassigned": self.show_unassigned,
         }

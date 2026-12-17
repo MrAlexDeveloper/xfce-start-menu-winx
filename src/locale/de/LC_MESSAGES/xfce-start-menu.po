@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:23+0500\n"
+"POT-Creation-Date: 2026-12-17 19:43+0500\n"
 "PO-Revision-Date: 2026-12-13 13:10+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: German\n"
@@ -16,68 +16,72 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/start-menu-app-constants.py:221 src/start-menu-app-window.py:688
-#: src/sys_winx_menu.py:225 src/sys_winx_menu.py:226
+#: src/start-menu-app-constants.py:222 src/sys_winx_menu.py:231
+msgid "Lock"
+msgstr ""
+
+#: src/start-menu-app-constants.py:223 src/sys_winx_menu.py:230
+#: src/sys_winx_menu.py:232
 msgid "Sign out"
 msgstr "Abmelden"
 
-#: src/start-menu-app-constants.py:222 src/sys_actions.py:102
-#: src/sys_actions.py:105 src/sys_winx_menu.py:227
+#: src/start-menu-app-constants.py:224 src/sys_actions.py:103
+#: src/sys_actions.py:106 src/sys_winx_menu.py:233
 msgid "Sleep"
 msgstr "Energie sparen"
 
-#: src/start-menu-app-constants.py:223 src/sys_actions.py:110
-#: src/sys_actions.py:113 src/sys_winx_menu.py:228
+#: src/start-menu-app-constants.py:225 src/sys_actions.py:111
+#: src/sys_actions.py:114 src/sys_winx_menu.py:234
 msgid "Hibernate"
 msgstr "Ruhezustand"
 
-#: src/start-menu-app-constants.py:224 src/sys_actions.py:118
-#: src/sys_actions.py:121 src/sys_winx_menu.py:229
+#: src/start-menu-app-constants.py:226 src/sys_actions.py:119
+#: src/sys_actions.py:122 src/sys_winx_menu.py:235
 msgid "Restart"
 msgstr "Neustart"
 
-#: src/start-menu-app-constants.py:225 src/sys_winx_menu.py:230
+#: src/start-menu-app-constants.py:227 src/sys_winx_menu.py:236
 msgid "Shutdown"
 msgstr "Herunterfahren"
 
-#: src/start-menu-app-constants.py:278 src/start-menu-app-constants.py:293
+#: src/start-menu-app-constants.py:314 src/start-menu-app-constants.py:329
 msgid "Small"
 msgstr "Klein"
 
-#: src/start-menu-app-constants.py:279 src/start-menu-app-constants.py:287
-#: src/start-menu-app-constants.py:294
+#: src/start-menu-app-constants.py:315 src/start-menu-app-constants.py:323
+#: src/start-menu-app-constants.py:330
 msgid "Normal"
 msgstr "Normal"
 
-#: src/start-menu-app-constants.py:280 src/start-menu-app-constants.py:295
+#: src/start-menu-app-constants.py:316 src/start-menu-app-constants.py:331
 msgid "Large"
 msgstr "Groß"
 
-#: src/start-menu-app-constants.py:281 src/start-menu-app-constants.py:296
+#: src/start-menu-app-constants.py:317 src/start-menu-app-constants.py:332
 msgid "Huge"
 msgstr "Sehr groß"
 
-#: src/start-menu-app-constants.py:286
+#: src/start-menu-app-constants.py:322
 msgid "Tight"
 msgstr "Eng"
 
-#: src/start-menu-app-constants.py:288
+#: src/start-menu-app-constants.py:324
 msgid "Relaxed"
 msgstr "Locker"
 
-#: src/start-menu-app-constants.py:289
+#: src/start-menu-app-constants.py:325
 msgid "Wide"
 msgstr "Breit"
 
-#: src/start-menu-app-data.py:61
+#: src/start-menu-app-data.py:62
 msgid "Path not found"
 msgstr "Pfad nicht gefunden"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1056
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1198
 msgid "File:"
 msgstr "Datei:"
 
-#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1057
+#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1199
 msgid "Categories:"
 msgstr "Kategorien:"
 
@@ -89,7 +93,7 @@ msgstr "Angeheftet"
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr "Noch keine angehefteten Apps (Rechtsklick auf eine App zum Anheften)"
 
-#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1179
+#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1321
 msgid "Unpin from top"
 msgstr "Von oben lösen"
 
@@ -101,106 +105,126 @@ msgstr "Nach links verschieben"
 msgid "Move right"
 msgstr "Nach rechts verschieben"
 
-#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1186
+#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1328
 msgid "Move to category:"
 msgstr "In Kategorie verschieben:"
 
-#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1202
+#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1344
 msgid "Reset to automatic"
 msgstr "Auf automatisch zurücksetzen"
 
-#: src/start-menu-app-window.py:124
+#: src/start-menu-app-window.py:130
 msgid "Icon size"
 msgstr "Symbolgröße"
 
-#: src/start-menu-app-window.py:135
+#: src/start-menu-app-window.py:141
 msgid "Item spacing"
 msgstr "Elementabstand"
 
-#: src/start-menu-app-window.py:146
+#: src/start-menu-app-window.py:152
 msgid "Label size"
 msgstr "Beschriftungsgröße"
 
-#: src/start-menu-app-window.py:156
-msgid "Show power buttons"
-msgstr "Ein-/Ausschaltknöpfe anzeigen"
-
-#: src/start-menu-app-window.py:161
+#: src/start-menu-app-window.py:162
 msgid "Confirm power actions"
 msgstr "Energieaktionen bestätigen"
 
-#: src/start-menu-app-window.py:227 src/start-menu-app-window.py:553
+#: src/start-menu-app-window.py:221 src/start-menu-app-window.py:585
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/start-menu-app-window.py:228 src/start-menu-app-window.py:554
+#: src/start-menu-app-window.py:222 src/start-menu-app-window.py:586
 msgid "Category (Grid)"
 msgstr "Kategorie (Raster)"
 
-#: src/start-menu-app-window.py:229 src/start-menu-app-window.py:233
-#: src/start-menu-app-window.py:556
+#: src/start-menu-app-window.py:223 src/start-menu-app-window.py:227
+#: src/start-menu-app-window.py:588
 msgid "List 1"
 msgstr "Liste 1"
 
-#: src/start-menu-app-window.py:230 src/start-menu-app-window.py:557
+#: src/start-menu-app-window.py:224 src/start-menu-app-window.py:589
 msgid "List 2"
 msgstr "Liste 2"
 
-#: src/start-menu-app-window.py:231 src/start-menu-app-window.py:555
+#: src/start-menu-app-window.py:225 src/start-menu-app-window.py:587
 msgid "Grid"
 msgstr "Raster"
 
-#: src/start-menu-app-window.py:236
+#: src/start-menu-app-window.py:230
 msgid "View: Category"
 msgstr "Ansicht: Kategorie"
 
-#: src/start-menu-app-window.py:237
+#: src/start-menu-app-window.py:231
 msgid "View: Category (Grid)"
 msgstr "Ansicht: Kategorie (Raster)"
 
-#: src/start-menu-app-window.py:238 src/start-menu-app-window.py:242
+#: src/start-menu-app-window.py:232 src/start-menu-app-window.py:236
 msgid "View: List 1"
 msgstr "Ansicht: Liste 1"
 
-#: src/start-menu-app-window.py:239
+#: src/start-menu-app-window.py:233
 msgid "View: List 2"
 msgstr "Ansicht: Liste 2"
 
-#: src/start-menu-app-window.py:240
+#: src/start-menu-app-window.py:234
 msgid "View: Grid"
 msgstr "Ansicht: Raster"
 
-#: src/start-menu-app-window.py:276
+#: src/start-menu-app-window.py:270
 msgid "Search for apps..."
 msgstr "Nach Apps suchen..."
 
-#: src/start-menu-app-window.py:282
+#: src/start-menu-app-window.py:276
 msgid "Appearance settings"
 msgstr "Darstellungseinstellungen"
 
-#: src/start-menu-app-window.py:314
+#: src/start-menu-app-window.py:308
 msgid "Back to categories"
 msgstr "Zurück zu den Kategorien"
 
-#: src/start-menu-app-window.py:329 src/start-menu-app-window.py:585
-#: src/start-menu-app-window.py:1128 src/start-menu-app-window.py:1143
-#: src/start-menu-app-window.py:1512
+#: src/start-menu-app-window.py:323 src/start-menu-app-window.py:617
+#: src/start-menu-app-window.py:1270 src/start-menu-app-window.py:1285
+#: src/start-menu-app-window.py:1654
 msgid "All"
 msgstr "Alle"
 
-#: src/start-menu-app-window.py:388
+#: src/start-menu-app-window.py:382
 msgid "Application"
 msgstr "Anwendung"
 
-#: src/start-menu-app-window.py:413
+#: src/start-menu-app-window.py:407
 msgid "Categories"
 msgstr "Kategorien"
 
-#: src/start-menu-app-window.py:1137
+#: src/start-menu-app-window.py:460
+msgid "Account options"
+msgstr ""
+
+#: src/start-menu-app-window.py:497
+msgid "Downloads"
+msgstr ""
+
+#: src/start-menu-app-window.py:498
+msgid "Web Browser"
+msgstr ""
+
+#: src/start-menu-app-window.py:499 src/sys_winx_menu.py:224
+msgid "File Explorer"
+msgstr "Dateimanager"
+
+#: src/start-menu-app-window.py:500 src/sys_winx_menu.py:223
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/start-menu-app-window.py:501
+msgid "Power"
+msgstr ""
+
+#: src/start-menu-app-window.py:1279
 msgid "Search results"
 msgstr "Suchergebnisse"
 
-#: src/start-menu-app-window.py:1179
+#: src/start-menu-app-window.py:1321
 msgid "Pin to top"
 msgstr "Oben anheften"
 
@@ -216,8 +240,8 @@ msgstr "Anwendungsmenü"
 msgid "Right-click"
 msgstr "Rechtsklick"
 
-#: src/start-menu-sys.py:173 src/sys_actions.py:49 src/sys_actions.py:236
-#: src/sys_actions.py:298 src/sys_actions.py:521 src/sys_shortcuts.py:171
+#: src/start-menu-sys.py:173 src/sys_actions.py:49 src/sys_actions.py:237
+#: src/sys_actions.py:299 src/sys_actions.py:522 src/sys_shortcuts.py:220
 msgid "System Menu"
 msgstr "Systemmenü"
 
@@ -234,87 +258,90 @@ msgstr ""
 "Befehl '{cmd}' konnte nicht ausgeführt werden:\n"
 "{err}"
 
-#: src/sys_actions.py:94 src/sys_actions.py:97
+#: src/sys_actions.py:95 src/sys_actions.py:98
 msgid "Log Out"
 msgstr "Abmelden"
 
-#: src/sys_actions.py:95
+#: src/sys_actions.py:96
 msgid "Log out of the current session?"
 msgstr "Von der aktuellen Sitzung abmelden?"
 
-#: src/sys_actions.py:96
+#: src/sys_actions.py:97
 msgid "All open applications will be closed."
 msgstr "Alle geöffneten Anwendungen werden geschlossen."
 
-#: src/sys_actions.py:103
+#: src/sys_actions.py:104
 msgid "Put the computer to sleep?"
 msgstr "Computer in den Energiesparmodus versetzen?"
 
-#: src/sys_actions.py:104
+#: src/sys_actions.py:105
 msgid "The session will remain in memory with minimal power consumption."
 msgstr "Die Sitzung bleibt mit minimalem Stromverbrauch im Arbeitsspeicher."
 
-#: src/sys_actions.py:111
+#: src/sys_actions.py:112
 msgid "Hibernate the computer?"
 msgstr "Computer in den Ruhezustand versetzen?"
 
-#: src/sys_actions.py:112
+#: src/sys_actions.py:113
 msgid "The current session will be saved to disk and power turned off."
-msgstr "Die aktuelle Sitzung wird auf der Festplatte gespeichert und der Computer ausgeschaltet."
+msgstr ""
+"Die aktuelle Sitzung wird auf der Festplatte gespeichert und der Computer "
+"ausgeschaltet."
 
-#: src/sys_actions.py:119
+#: src/sys_actions.py:120
 msgid "Restart the computer?"
 msgstr "Computer neu starten?"
 
-#: src/sys_actions.py:120 src/sys_actions.py:128
+#: src/sys_actions.py:121 src/sys_actions.py:129
 msgid "All unsaved changes in open applications will be lost."
-msgstr "Alle nicht gespeicherten Änderungen in geöffneten Anwendungen gehen verloren."
+msgstr ""
+"Alle nicht gespeicherten Änderungen in geöffneten Anwendungen gehen verloren."
 
-#: src/sys_actions.py:126 src/sys_actions.py:129
+#: src/sys_actions.py:127 src/sys_actions.py:130
 msgid "Shut Down"
 msgstr "Herunterfahren"
 
-#: src/sys_actions.py:127
+#: src/sys_actions.py:128
 msgid "Shut down the computer?"
 msgstr "Computer herunterfahren?"
 
-#: src/sys_actions.py:186
+#: src/sys_actions.py:187
 msgid "OK"
 msgstr "OK"
 
-#: src/sys_actions.py:237
+#: src/sys_actions.py:238
 #, python-brace-format
 msgid "Application '{bin}' is not installed"
 msgstr "Die Anwendung '{bin}' ist nicht installiert"
 
-#: src/sys_actions.py:238
+#: src/sys_actions.py:239
 #, python-brace-format
 msgid "Do you want to install package '{pkg}' now?"
 msgstr "Möchten Sie das Paket '{pkg}' jetzt installieren?"
 
-#: src/sys_actions.py:241 src/sys_actions.py:280 src/sys_actions.py:291
+#: src/sys_actions.py:242 src/sys_actions.py:281 src/sys_actions.py:292
 #: src/sys_cmd.py:147
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/sys_actions.py:242
+#: src/sys_actions.py:243
 msgid "Install"
 msgstr "Installieren"
 
-#: src/sys_actions.py:250
+#: src/sys_actions.py:251
 msgid "Installation complete. You can close this terminal."
 msgstr "Installation abgeschlossen. Sie können dieses Terminal schließen."
 
-#: src/sys_actions.py:251
+#: src/sys_actions.py:252
 msgid "Installation failed! You can close this terminal."
 msgstr "Installation fehlgeschlagen! Sie können dieses Terminal schließen."
 
-#: src/sys_actions.py:294
+#: src/sys_actions.py:295
 #, python-brace-format
 msgid "Continue with '{cmd}'"
 msgstr "Mit '{cmd}' fortfahren"
 
-#: src/sys_actions.py:354
+#: src/sys_actions.py:355
 #, python-brace-format
 msgid ""
 "Command '{bin}' is not installed on your system, and package '{pkg}' was not "
@@ -329,11 +356,11 @@ msgstr ""
 "Überprüfen Sie die Werte für 'cmd' und 'pkg' für '{key}' in:\n"
 "{path}"
 
-#: src/sys_actions.py:358 src/sys_actions.py:515 src/sys_actions.py:537
+#: src/sys_actions.py:359 src/sys_actions.py:516 src/sys_actions.py:538
 msgid "System Menu — Configuration Error"
 msgstr "Systemmenü — Konfigurationsfehler"
 
-#: src/sys_actions.py:395
+#: src/sys_actions.py:396
 #, python-brace-format
 msgid ""
 "Check file:\n"
@@ -348,7 +375,7 @@ msgstr ""
 "(oder löschen Sie die Datei, um die Standardwerte wiederherzustellen)\n"
 "\n"
 
-#: src/sys_actions.py:413
+#: src/sys_actions.py:414
 #, python-brace-format
 msgid ""
 "Failed to read file:\n"
@@ -361,7 +388,7 @@ msgstr ""
 "\n"
 "{err}"
 
-#: src/sys_actions.py:428
+#: src/sys_actions.py:429
 #, python-brace-format
 msgid ""
 "JSON syntax error in configuration file (line {line}, column {col}):\n"
@@ -376,7 +403,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:432
+#: src/sys_actions.py:433
 #, python-brace-format
 msgid ""
 "Configuration error:\n"
@@ -389,7 +416,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:448
+#: src/sys_actions.py:449
 #, python-brace-format
 msgid ""
 "Empty command specified for menu item '{key}'.\n"
@@ -402,7 +429,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:462
+#: src/sys_actions.py:463
 #, python-brace-format
 msgid ""
 "Invalid command ('cmd') for menu item '{key}'.\n"
@@ -415,7 +442,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:472
+#: src/sys_actions.py:473
 #, python-brace-format
 msgid ""
 "Invalid package name ('pkg') for menu item '{key}'.\n"
@@ -428,7 +455,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:490
+#: src/sys_actions.py:491
 #, python-brace-format
 msgid ""
 "Invalid configuration format for menu item '{key}'.\n"
@@ -442,7 +469,7 @@ msgstr ""
 "\n"
 "{hint}"
 
-#: src/sys_actions.py:521
+#: src/sys_actions.py:522
 msgid ""
 "No suitable application.\n"
 "Under developing..."
@@ -450,7 +477,7 @@ msgstr ""
 "Keine passende Anwendung.\n"
 "In Entwicklung..."
 
-#: src/sys_actions.py:532
+#: src/sys_actions.py:533
 #, python-brace-format
 msgid ""
 "Invalid command syntax for menu item '{key}'.\n"
@@ -468,7 +495,7 @@ msgstr ""
 "\n"
 
 #: src/sys_cmd.py:139 src/sys_cmd.py:148 src/sys_cmd.py:335
-#: src/sys_winx_menu.py:223
+#: src/sys_winx_menu.py:228
 msgid "Run"
 msgstr "Ausführen"
 
@@ -485,18 +512,19 @@ msgstr "Befehl... (Tab zum Vervollständigen)"
 msgid "Failed to run '{cmd}'"
 msgstr "Ausführen von '{cmd}' fehlgeschlagen"
 
-#: src/sys_shortcuts.py:172
+#: src/sys_shortcuts.py:221
 msgid "Keyboard shortcuts mismatch detected for Xfce Start Menu."
 msgstr "Tastenkürzel-Konflikt für Xfce Start Menu erkannt."
 
-#: src/sys_shortcuts.py:175
+#: src/sys_shortcuts.py:224
+#, fuzzy
 msgid ""
 "Fix incompatible shortcuts now?\n"
 "\n"
 "If left as is, system menu hotkeys may work unstably.\n"
 "\n"
-"You can also review them manually in: Settings → Keyboard → Application "
-"Shortcuts.\n"
+"You can also review them manually in: \n"
+"Settings → Keyboard → Application Shortcuts.\n"
 "\n"
 msgstr ""
 "Inkompatible Tastenkürzel jetzt beheben?\n"
@@ -508,79 +536,71 @@ msgstr ""
 "Tastenkürzel für Anwendungen.\n"
 "\n"
 
-#: src/sys_shortcuts.py:183
+#: src/sys_shortcuts.py:232
 msgid "Leave as is"
 msgstr "So belassen"
 
-#: src/sys_shortcuts.py:184
+#: src/sys_shortcuts.py:233
 msgid "Open Keyboard..."
 msgstr "Tastatur öffnen..."
 
-#: src/sys_shortcuts.py:185
+#: src/sys_shortcuts.py:234
 msgid "Fix now"
 msgstr "Jetzt beheben"
 
-#: src/sys_winx_menu.py:205
+#: src/sys_winx_menu.py:210
 msgid "Installed apps"
 msgstr "Installierte Apps"
 
-#: src/sys_winx_menu.py:206
+#: src/sys_winx_menu.py:211
 msgid "Power Options"
 msgstr "Energieoptionen"
 
-#: src/sys_winx_menu.py:207
+#: src/sys_winx_menu.py:212
 msgid "Event Viewer"
 msgstr "Ereignisanzeige"
 
-#: src/sys_winx_menu.py:208
+#: src/sys_winx_menu.py:213
 msgid "System"
 msgstr "System"
 
-#: src/sys_winx_menu.py:209
+#: src/sys_winx_menu.py:214
 msgid "Device Manager"
 msgstr "Geräte-Manager"
 
-#: src/sys_winx_menu.py:210
+#: src/sys_winx_menu.py:215
 msgid "Network Connections"
 msgstr "Netzwerkverbindungen"
 
-#: src/sys_winx_menu.py:211
+#: src/sys_winx_menu.py:216
 msgid "Disk Management"
 msgstr "Datenträgerverwaltung"
 
-#: src/sys_winx_menu.py:212
+#: src/sys_winx_menu.py:217
 msgid "Computer Management"
 msgstr "Computerverwaltung"
 
-#: src/sys_winx_menu.py:214
+#: src/sys_winx_menu.py:219
 msgid "Terminal"
 msgstr "Terminal"
 
-#: src/sys_winx_menu.py:215
+#: src/sys_winx_menu.py:220
 msgid "Terminal (Admin)"
 msgstr "Terminal (Administrator)"
 
-#: src/sys_winx_menu.py:217
+#: src/sys_winx_menu.py:222
 msgid "Task Manager"
 msgstr "Task-Manager"
 
-#: src/sys_winx_menu.py:218
-msgid "Settings"
-msgstr "Einstellungen"
-
-#: src/sys_winx_menu.py:219
-msgid "File Explorer"
-msgstr "Dateimanager"
-
-#: src/sys_winx_menu.py:220
+#: src/sys_winx_menu.py:225
 msgid "Desktop"
 msgstr "Schreibtisch"
 
-#: src/sys_winx_menu.py:221
+#: src/sys_winx_menu.py:226
 msgid "Calculator"
 msgstr "Rechner"
 
-#: src/sys_winx_menu.py:222
+#: src/sys_winx_menu.py:227
 msgid "Search"
 msgstr "Suchen"
 
@@ -591,3 +611,6 @@ msgstr "Startmenü"
 #: src/start-menu.desktop.in:4
 msgid "Custom Start Menu and Win+X system popup"
 msgstr "Benutzerdefiniertes Startmenü und Win+X-Systemmenü"
+
+#~ msgid "Show power buttons"
+#~ msgstr "Ein-/Ausschaltknöpfe anzeigen"

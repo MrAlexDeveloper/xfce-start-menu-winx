@@ -1,5 +1,11 @@
 # start-menu-app-window.py
-from gi.repository import Gtk, Gdk, GLib, Pango
+
+import os
+import pwd
+import shlex
+import subprocess
+
+from gi.repository import Gtk, Gdk, Gio, GLib, Pango
 from start_menu_app_constants import (
     APP_VERSION,
     CATEGORY_NAMES,
@@ -153,11 +159,6 @@ class XfceStartMenu(Gtk.Window):
 
         self.settings_menu.append(Gtk.SeparatorMenuItem())
 
-        self.footer_check_btn = Gtk.CheckMenuItem(label=_("Show power buttons"))
-        self.footer_check_btn.set_active(self.config.show_footer)
-        self.footer_check_btn.connect("toggled", self._on_footer_toggled)
-        self.settings_menu.append(self.footer_check_btn)
-
         self.confirm_power_check_btn = Gtk.CheckMenuItem(label=_("Confirm power actions"))
         self.confirm_power_check_btn.set_active(self.config.confirm_power)
         self.confirm_power_check_btn.connect("toggled", self._on_confirm_power_toggled)
@@ -210,13 +211,6 @@ class XfceStartMenu(Gtk.Window):
         self.refresh_current_view()
         self.save_geometry()
 
-    def _on_footer_toggled(self, check_btn):
-        self.config.show_footer = check_btn.get_active()
-        self.footer_box.set_visible(self.config.show_footer)
-        if self.config.view_mode == "category":
-            self.refresh_current_view()
-        self.save_geometry()
-
     def _on_confirm_power_toggled(self, check_btn):
         self.config.confirm_power = check_btn.get_active()
         self.save_geometry()
@@ -263,7 +257,7 @@ class XfceStartMenu(Gtk.Window):
     def setup_ui(self):
         main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         main_box.set_margin_top(12)
-        main_box.set_margin_bottom(10)
+        main_box.set_margin_bottom(4)
         main_box.set_margin_start(14)
         main_box.set_margin_end(14)
         self.add(main_box)
@@ -447,45 +441,83 @@ class XfceStartMenu(Gtk.Window):
         )
         self.stack.add_named(self.grid_view, "grid")
 
-        # 3. Footer (5 icons of power buttons aligned right)
+        # 3. Footer (Windows 11 style)
         self.footer_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        self.footer_box.set_margin_top(2)
-        self.footer_box.set_no_show_all(True)
-        main_box.pack_end(self.footer_box, False, False, 0)
-
-        # pack_end add items in right to lefrt order
-        self.footer_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        self.footer_box.set_margin_top(2)
-        self.footer_box.set_no_show_all(True)
+        self.footer_box.get_style_context().add_class("footer-bar")
+        self.footer_box.set_valign(Gtk.Align.END)
+        self.footer_box.set_vexpand(False)
         main_box.pack_end(self.footer_box, False, False, 0)
 
         self.footer_icons = []
         footer_icon_px = self.config.get_small_icon_pixel_size()
-        reverse_keys = ["halt", "reboot", "hibernate", "suspend", "logout"]
-        items_by_key = {k: (title, icon, cmd) for k, title, icon, cmd in POWER_MENU_ITEMS}
 
-        for key in reverse_keys:
-            if key not in items_by_key:
-                continue
-            title_en, icon_name, fallback_cmd = items_by_key[key]
+        # Слева: кнопка профиля пользователя (прижата к левому краю)
+        user_btn = Gtk.Button()
+        user_btn.set_relief(Gtk.ReliefStyle.NONE)
+        user_btn.set_halign(Gtk.Align.START)
+        user_btn.set_valign(Gtk.Align.CENTER)
+        user_btn.get_style_context().add_class("user-profile-btn")
+        user_btn.set_tooltip_text(_("Account options"))
+
+        user_inner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        user_inner.set_halign(Gtk.Align.START)
+        user_inner.set_valign(Gtk.Align.CENTER)
+
+        avatar_wrap = Gtk.Box()
+        avatar_wrap.get_style_context().add_class("user-avatar-circle")
+        avatar_wrap.set_valign(Gtk.Align.CENTER)
+        avatar_wrap.set_halign(Gtk.Align.CENTER)
+
+        self.avatar_icon = Gtk.Image.new_from_icon_name(
+            "avatar-default-symbolic", Gtk.IconSize.MENU
+        )
+        self.avatar_icon.set_pixel_size(max(16, footer_icon_px - 2))
+        self.avatar_icon.set_halign(Gtk.Align.CENTER)
+        self.avatar_icon.set_valign(Gtk.Align.CENTER)
+        avatar_wrap.add(self.avatar_icon)
+
+        user_lbl = Gtk.Label(label=self._get_current_user_display_name(), xalign=0)
+        user_lbl.set_ellipsize(Pango.EllipsizeMode.END)
+        user_lbl.set_max_width_chars(18)
+        user_lbl.set_valign(Gtk.Align.CENTER)
+
+        user_inner.pack_start(avatar_wrap, False, False, 0)
+        user_inner.pack_start(user_lbl, False, False, 0)
+        user_btn.add(user_inner)
+        user_btn.connect("clicked", self._on_user_profile_clicked)
+        user_btn.show_all()
+        self.footer_box.pack_start(user_btn, False, False, 0)
+
+        # Справа: Downloads, Browser, File Explorer, Settings, Power
+        right_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        right_box.set_halign(Gtk.Align.END)
+        right_box.set_valign(Gtk.Align.CENTER)
+
+        right_actions = [
+            ("folder-download-symbolic", _("Downloads"), self._on_footer_downloads_clicked),
+            ("web-browser-symbolic", _("Web Browser"), self._on_footer_browser_clicked),
+            ("system-file-manager-symbolic", _("File Explorer"), lambda w: self._run_sys_action("file_explorer", "thunar")),
+            ("emblem-system-symbolic", _("Settings"), lambda w: self._run_sys_action("settings", "xfce4-settings-manager")),
+            ("system-shutdown-symbolic", _("Power"), self._on_footer_power_clicked),
+        ]
+
+        for icon_name, tooltip, callback in right_actions:
             btn = Gtk.Button()
             btn.set_relief(Gtk.ReliefStyle.NONE)
-            btn.set_tooltip_text(_(title_en))
-            btn.get_style_context().add_class("section-header-btn")
+            btn.set_valign(Gtk.Align.CENTER)
+            btn.set_tooltip_text(tooltip)
+            btn.get_style_context().add_class("footer-action-btn")
+
             icon_w = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.MENU)
             icon_w.set_pixel_size(footer_icon_px)
             self.footer_icons.append(icon_w)
-            btn.add(icon_w)
-            btn.connect(
-                "clicked",
-                self._on_power_item_activated,
-                key,
-                fallback_cmd,
-            )
-            btn.show_all()
-            self.footer_box.pack_end(btn, False, False, 0)
 
-        self.footer_box.set_visible(self.config.show_footer)
+            btn.add(icon_w)
+            btn.connect("clicked", callback)
+            right_box.pack_start(btn, False, False, 0)
+
+        right_box.show_all()
+        self.footer_box.pack_end(right_box, False, False, 0)
 
     # --- Сброс скролла и выделения ---
 
@@ -673,24 +705,6 @@ class XfceStartMenu(Gtk.Window):
                 on_click_cb=None,
             )
             self.cat_list_box.pack_start(row_btn, False, False, 0)
-
-        # Показываем разделитель и пункт «Выход» только если футер скрыт
-        if not self.config.show_footer:
-            sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-            sep.set_margin_top(6)
-            sep.set_margin_bottom(6)
-            sep.set_margin_start(6)
-            sep.set_margin_end(6)
-            self.cat_list_box.pack_start(sep, False, False, 0)
-
-            sign_out_btn = self._create_classic_cat_row(
-                icon_name="system-log-out",
-                title=_("Sign out"),
-                icon_px=icon_px,
-                menu_builder=lambda px=icon_px: self._build_power_cascade_menu(px),
-                on_click_cb=None,
-            )
-            self.cat_list_box.pack_start(sign_out_btn, False, False, 0)
 
     def _create_classic_cat_row(
         self, icon_name, title, icon_px, menu_builder, on_click_cb=None
@@ -942,6 +956,134 @@ class XfceStartMenu(Gtk.Window):
 
         return popup
 
+    def _get_current_user_display_name(self):
+        try:
+            pw = pwd.getpwuid(os.getuid())
+            gecos = pw.pw_gecos.split(",")[0].strip()
+            if gecos:
+                return gecos
+            if pw.pw_name:
+                return pw.pw_name
+        except Exception:
+            pass
+        return os.environ.get("USER", "User")
+
+    def _run_sys_action(self, action_key, fallback_cmd=None):
+        self._close_cascade_menu()
+        self.hide_menu()
+        try:
+            if execute_winx_key(action_key):
+                return
+        except Exception:
+            pass
+        if fallback_cmd:
+            subprocess.Popen(
+                shlex.split(fallback_cmd),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+
+    def _on_footer_downloads_clicked(self, button):
+        self._close_cascade_menu()
+        self.hide_menu()
+        downloads_dir = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        if not downloads_dir or not os.path.isdir(downloads_dir):
+            home = os.path.expanduser("~")
+            for candidate in ("Загрузки", "Downloads"):
+                path = os.path.join(home, candidate)
+                if os.path.isdir(path):
+                    downloads_dir = path
+                    break
+            else:
+                downloads_dir = home
+
+        try:
+            Gio.AppInfo.launch_default_for_uri(
+                GLib.filename_to_uri(downloads_dir, None), None
+            )
+        except Exception:
+            subprocess.Popen(
+                ["xdg-open", downloads_dir],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+
+    def _on_footer_browser_clicked(self, button):
+        self._close_cascade_menu()
+        self.hide_menu()
+        try:
+            browser_info = Gio.AppInfo.get_default_for_uri_scheme("https")
+            if browser_info is None:
+                browser_info = Gio.AppInfo.get_default_for_uri_scheme("http")
+            if browser_info is not None:
+                browser_info.launch([], None)
+                return
+        except Exception:
+            pass
+
+        for cmd in (["exo-open", "--launch", "WebBrowser"], ["x-www-browser"]):
+            try:
+                subprocess.Popen(
+                    cmd,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                return
+            except OSError:
+                continue
+
+    def _show_footer_popup_menu(self, anchor_btn, items):
+        self._close_cascade_menu()
+        menu = Gtk.Menu()
+        icon_px = self.config.get_small_icon_pixel_size()
+
+        for action_key, title_en, icon_name, fallback_cmd in items:
+            item = Gtk.MenuItem()
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            icon_w = make_icon_widget(icon_name, icon_px)
+            lbl = Gtk.Label(label=_(title_en), xalign=0)
+            row.pack_start(icon_w, False, False, 0)
+            row.pack_start(lbl, True, True, 0)
+            item.add(row)
+            item.connect(
+                "activate",
+                self._on_power_item_activated,
+                action_key,
+                fallback_cmd,
+            )
+            menu.append(item)
+
+        self._is_context_menu_open = True
+
+        def _on_menu_deactivate(m):
+            self._is_context_menu_open = False
+            GLib.idle_add(m.destroy)
+            if self.get_visible():
+                GLib.idle_add(lambda: (self.grab_seat(), False)[-1])
+
+        menu.connect("deactivate", _on_menu_deactivate)
+        menu.show_all()
+        menu.popup_at_widget(
+            anchor_btn,
+            Gdk.Gravity.NORTH_WEST,
+            Gdk.Gravity.SOUTH_WEST,
+            None,
+        )
+
+    def _on_user_profile_clicked(self, button):
+        user_items = [
+            item for item in POWER_MENU_ITEMS if item[0] in ("lock", "logout")
+        ]
+        self._show_footer_popup_menu(button, user_items)
+
+    def _on_footer_power_clicked(self, button):
+        power_items = [
+            item for item in POWER_MENU_ITEMS if item[0] != "logout"
+        ]
+        self._show_footer_popup_menu(button, power_items)
 
     def _on_power_item_activated(self, widget, action_key, fallback_cmd):
         self._close_cascade_menu()
@@ -1522,8 +1664,6 @@ class XfceStartMenu(Gtk.Window):
             self.position_near_button(*anchor)
 
         self.show_all()
-        self.footer_box.set_visible(self.config.show_footer)
-        self.footer_check_btn.set_active(self.config.show_footer)
         self.confirm_power_check_btn.set_active(self.config.confirm_power)
 
         for pid, item in self.icon_size_checks.items():
@@ -1532,9 +1672,6 @@ class XfceStartMenu(Gtk.Window):
             item.set_active(pid == self.config.tile_padding_preset)
         for pid, item in self.label_size_checks.items():
             item.set_active(pid == self.config.label_size_preset)
-
-        if hasattr(self, "footer_check_btn"):
-            self.footer_check_btn.set_active(self.config.show_footer)
 
         if not self.active_category_filter:
             self.back_btn.hide()

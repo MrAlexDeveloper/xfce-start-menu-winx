@@ -203,27 +203,31 @@ FIXED_CATEGORIES = [
 
 CATEGORY_NAMES = [name for name, _ in FIXED_CATEGORIES]
 
+# fmt: off
 CATEGORY_ICONS = {
-    "Terminal": "utilities-terminal",
-    "Development": "applications-development",
-    "Games": "applications-games",
-    "Graphics & Design": "applications-graphics",
-    "Multimedia": "applications-multimedia",
-    "Internet & Network": "applications-internet",
-    "Office & Productivity": "applications-office",
-    "Education & Science": "applications-science",
-    "System": "applications-system",
-    "Utilities": "applications-utilities",
-    "Other": "applications-other",
+    "Terminal":                 "utilities-terminal",
+    "Development":              "applications-development",
+    "Games":                    "applications-games",
+    "Graphics & Design":        "applications-graphics",
+    "Multimedia":               "applications-multimedia",
+    "Internet & Network":       "applications-internet",
+    "Office & Productivity":    "applications-office",
+    "Education & Science":      "applications-science",
+    "System":                   "applications-system",
+    "Utilities":                "applications-utilities",
+    "Other":                    "applications-other",
 }
 
 POWER_MENU_ITEMS = [
-    ("logout", _("Sign out"), "system-log-out", "xfce4-session-logout --logout"),
-    ("suspend", _("Sleep"), "system-suspend", "xfce4-session-logout --suspend"),
-    ("hibernate", _("Hibernate"), "system-suspend-hibernate", "xfce4-session-logout --hibernate"),
-    ("reboot", _("Restart"), "system-reboot", "xfce4-session-logout --reboot"),
-    ("halt", _("Shutdown"), "system-shutdown", "xfce4-session-logout --halt"),
+    ("lock",      _("Lock"),     "system-lock-screen-symbolic", "xflock4"),
+    ("logout",    _("Sign out"), "system-log-out-symbolic", "xfce4-session-logout --logout"),
+    ("suspend",   _("Sleep"),    "weather-clear-night-symbolic", "xfce4-session-logout --suspend"),
+    ("hibernate", _("Hibernate"),"system-suspend-hibernate-symbolic", "xfce4-session-logout --hibernate"),
+    ("reboot",    _("Restart"),  "system-reboot-symbolic", "xfce4-session-logout --reboot"),
+    ("halt",      _("Shutdown"), "system-shutdown-symbolic", "xfce4-session-logout --halt"),
 ]
+
+# fmt: on
 
 APP_CSS = b"""
 window {
@@ -271,6 +275,38 @@ button.pinned-item:hover, button.grid-item:hover {
 .pinned-drop-target {
     border: 1px dashed @theme_selected_bg_color;
     background-color: alpha(@theme_selected_bg_color, 0.15);
+}
+.footer-bar {
+    border-top: 1px solid alpha(@borders, 0.45);
+    padding-top: 4px;
+    padding-bottom: 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+.user-avatar-circle {
+    background-color: alpha(@theme_fg_color, 0.12);
+    border-radius: 999px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 3px;
+}
+button.footer-action-btn {
+    border-radius: 6px;
+    padding: 4px 6px;
+    min-width: 0;
+    min-height: 0;
+}
+button.footer-action-btn:hover {
+    background-color: alpha(@theme_fg_color, 0.08);
+}
+button.user-profile-btn {
+    border-radius: 6px;
+    padding: 2px 8px 2px 2px;
+    min-width: 0;
+    min-height: 0;
+}
+button.user-profile-btn:hover {
+    background-color: alpha(@theme_fg_color, 0.08);
 }
 """
 

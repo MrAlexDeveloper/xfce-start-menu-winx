@@ -78,6 +78,7 @@ DEFAULT_WINX_COMMANDS = {
     "file_explorer":    {"cmd": "thunar", "pkg": "thunar"},
     "search":           {"cmd": "xfce4-appfinder", "pkg": "xfce4-appfinder"},
     "run":              {"cmd": "@builtin:run", "pkg": None},
+    "lock":             {"cmd": "xflock4", "pkg": "xfce4-session"},
     "logout":           {"cmd": "xfce4-session-logout --logout", "pkg": "xfce4-session"},
     "suspend":          {"cmd": "xfce4-session-logout --suspend", "pkg": "xfce4-session"},
     "hibernate":        {"cmd": "xfce4-session-logout --hibernate", "pkg": "xfce4-session"},
