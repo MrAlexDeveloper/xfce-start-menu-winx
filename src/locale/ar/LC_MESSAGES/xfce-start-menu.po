@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:48+0500\n"
+"POT-Creation-Date: 2026-12-17 20:15+0500\n"
 "PO-Revision-Date: 2026-12-13 13:15+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Arabic\n"
@@ -78,11 +78,11 @@ msgstr "واسع"
 msgid "Path not found"
 msgstr "المسار غير موجود"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1198
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1256
 msgid "File:"
 msgstr "الملف:"
 
-#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1199
+#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1257
 msgid "Categories:"
 msgstr "الفئات:"
 
@@ -94,7 +94,7 @@ msgstr "المثبتة"
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr "لا توجد تطبيقات مثبتة بعد (انقر بزر الفأرة الأيمن على التطبيق لتثبيته)"
 
-#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1321
+#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1379
 msgid "Unpin from top"
 msgstr "إزالة التثبيت من الأعلى"
 
@@ -106,11 +106,11 @@ msgstr "نقل لليسار"
 msgid "Move right"
 msgstr "نقل لليمين"
 
-#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1328
+#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1386
 msgid "Move to category:"
 msgstr "نقل إلى الفئة:"
 
-#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1344
+#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1402
 msgid "Reset to automatic"
 msgstr "إعادة الضبط إلى تلقائي"
 
@@ -184,8 +184,8 @@ msgid "Back to categories"
 msgstr "العودة إلى الفئات"
 
 #: src/start-menu-app-window.py:323 src/start-menu-app-window.py:617
-#: src/start-menu-app-window.py:1270 src/start-menu-app-window.py:1285
-#: src/start-menu-app-window.py:1654
+#: src/start-menu-app-window.py:1328 src/start-menu-app-window.py:1343
+#: src/start-menu-app-window.py:1712
 msgid "All"
 msgstr "الكل"
 
@@ -221,11 +221,15 @@ msgstr "الإعدادات"
 msgid "Power"
 msgstr ""
 
-#: src/start-menu-app-window.py:1279
+#: src/start-menu-app-window.py:1085
+msgid "Change account"
+msgstr ""
+
+#: src/start-menu-app-window.py:1337
 msgid "Search results"
 msgstr "نتائج البحث"
 
-#: src/start-menu-app-window.py:1321
+#: src/start-menu-app-window.py:1379
 msgid "Pin to top"
 msgstr "تثبيت في الأعلى"
 

@@ -3,6 +3,13 @@ LOCALE_DIR = src/locale
 POT_FILE = $(LOCALE_DIR)/$(DOMAIN).pot
 LANGS = da zh_CN ar it de es ru vi
 
+# Independent localization settings for user_manager
+UM_DOMAIN = user-manager
+UM_DIR = src/user_manager
+UM_LOCALE_DIR = $(UM_DIR)/locale
+UM_POT_FILE = $(UM_LOCALE_DIR)/$(UM_DOMAIN).pot
+UM_PY_FILES = $(wildcard $(UM_DIR)/*.py)
+
 VERSION := $(strip $(shell cat VERSION 2>/dev/null || echo "0.0.0"))
 
 # System installation paths (override with PREFIX=/usr/local if needed)
@@ -45,11 +52,7 @@ CFLAGS = -Wall -O2 -fPIC \
          $(shell pkg-config --cflags $(PKGS))
 LDFLAGS = -shared $(shell pkg-config --libs $(PKGS))
 
-### # Python modules & Localization files
-### SYS_MODULES = $(wildcard src/sys_*.py)
-### PY_TRANSLATABLE = src/start-menu-sys.py src/start-menu-app.py $(SYS_MODULES)
-
-# Python modules & Localization files
+# Python modules & Localization files (excluding user_manager from main domain)
 ALL_PY_FILES = $(wildcard src/*.py)
 PY_MODULES   = $(filter-out src/start-menu-app.py, $(ALL_PY_FILES))
 PY_TRANSLATABLE = $(ALL_PY_FILES)
@@ -69,8 +72,8 @@ $(PLUGIN_LIB): $(PLUGIN_SRC)
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS)
 	@echo "Built $(PLUGIN_LIB)"
 
-# 2. Extract translatable strings from all Python files and .desktop.in
-pot: $(PY_TRANSLATABLE) $(DESKTOP_IN)
+# 2. Extract translatable strings for main plugin and user_manager
+pot: $(PY_TRANSLATABLE) $(DESKTOP_IN) $(UM_PY_FILES)
 	@mkdir -p $(LOCALE_DIR)
 	xgettext --language=Python --keyword=_ --from-code=UTF-8 \
 		--package-name=$(DOMAIN) \
@@ -78,6 +81,13 @@ pot: $(PY_TRANSLATABLE) $(DESKTOP_IN)
 	xgettext --language=Desktop --join-existing --from-code=UTF-8 \
 		--output=$(POT_FILE) $(DESKTOP_IN)
 	@echo "Updated template $(POT_FILE)"
+	@if [ -n "$(UM_PY_FILES)" ]; then \
+		mkdir -p $(UM_LOCALE_DIR); \
+		xgettext --language=Python --keyword=_ --from-code=UTF-8 \
+			--package-name=$(UM_DOMAIN) \
+			--output=$(UM_POT_FILE) $(UM_PY_FILES); \
+		echo "Updated template $(UM_POT_FILE)"; \
+	fi
 
 # 3. Initialize or update .po files without losing existing translations
 po: pot
@@ -91,6 +101,17 @@ po: pot
 			msginit --no-translator --input=$(POT_FILE) --locale=$$lang.UTF-8 --output="$$po_file"; \
 			echo "Created $$po_file"; \
 		fi; \
+		if [ -f "$(UM_POT_FILE)" ]; then \
+			um_po="$(UM_LOCALE_DIR)/$$lang/LC_MESSAGES/$(UM_DOMAIN).po"; \
+			mkdir -p "$$(dirname $$um_po)"; \
+			if [ -f "$$um_po" ]; then \
+				msgmerge --update --backup=none "$$um_po" $(UM_POT_FILE); \
+				echo "Updated $$um_po"; \
+			else \
+				msginit --no-translator --input=$(UM_POT_FILE) --locale=$$lang.UTF-8 --output="$$um_po"; \
+				echo "Created $$um_po"; \
+			fi; \
+		fi; \
 	done
 
 # 4. Compile .po files into binary .mo files
@@ -101,6 +122,12 @@ mo:
 		if [ -f "$$po_file" ]; then \
 			msgfmt "$$po_file" -o "$$mo_file"; \
 			echo "Compiled $$mo_file"; \
+		fi; \
+		um_po="$(UM_LOCALE_DIR)/$$lang/LC_MESSAGES/$(UM_DOMAIN).po"; \
+		um_mo="$(UM_LOCALE_DIR)/$$lang/LC_MESSAGES/$(UM_DOMAIN).mo"; \
+		if [ -f "$$um_po" ]; then \
+			msgfmt "$$um_po" -o "$$um_mo"; \
+			echo "Compiled $$um_mo"; \
 		fi; \
 	done
 
@@ -116,7 +143,7 @@ desktop: mo $(DESKTOP_IN) VERSION
 	sed -i -E 's/^(Name(\[[^]]+\])?=.*)$$/\1  Ver. $(VERSION)/' $(DESKTOP_OUT)
 	@echo "Generated $(DESKTOP_OUT) (v$(VERSION))"
 
-# 6. Install plugin, scripts, desktop file, and compiled locales to the system
+# 6. Install plugin, scripts, desktop file, user_manager, and compiled locales
 install: all
 	install -Dm755 $(PLUGIN_LIB) $(DESTDIR)$(LIBDIR)/$(notdir $(PLUGIN_LIB))
 	install -Dm644 $(DESKTOP_OUT) $(DESTDIR)$(DATADIR)/$(notdir $(DESKTOP_OUT))
@@ -124,17 +151,25 @@ install: all
 	@for mod in $(PY_MODULES); do \
 	    install -Dm644 "$$mod" "$(DESTDIR)$(PLUGIN_DIR)/$$(basename $$mod)"; \
 	done
+	@for um_mod in $(UM_PY_FILES); do \
+	    install -Dm755 "$$um_mod" "$(DESTDIR)$(PLUGIN_DIR)/user_manager/$$(basename $$um_mod)"; \
+	done
 	install -Dm644 VERSION $(DESTDIR)$(PLUGIN_DIR)/VERSION
 	@for lang in $(LANGS); do \
 	    mo_file="$(LOCALE_DIR)/$$lang/LC_MESSAGES/$(DOMAIN).mo"; \
 	    if [ -f "$$mo_file" ]; then \
 	        install -v -Dm644 "$$mo_file" "$(DESTDIR)$(LOCALEDIR_SYS)/$$lang/LC_MESSAGES/$(DOMAIN).mo"; \
 	    fi; \
+	    um_mo="$(UM_LOCALE_DIR)/$$lang/LC_MESSAGES/$(UM_DOMAIN).mo"; \
+	    if [ -f "$$um_mo" ]; then \
+	        install -v -Dm644 "$$um_mo" "$(DESTDIR)$(PLUGIN_DIR)/user_manager/locale/$$lang/LC_MESSAGES/$(UM_DOMAIN).mo"; \
+	    fi; \
 	done
 	@echo ""
 	@ls -la $(DESTDIR)$(LIBDIR)/$(notdir $(PLUGIN_LIB)) \
 	        $(DESTDIR)$(DATADIR)/$(notdir $(DESKTOP_OUT)) \
-	        $(DESTDIR)$(PLUGIN_DIR)/*.py
+	        $(DESTDIR)$(PLUGIN_DIR)/*.py \
+	        $(DESTDIR)$(PLUGIN_DIR)/user_manager/*.py
 	@for lang in $(LANGS); do \
 	    ls -la "$(DESTDIR)$(LOCALEDIR_SYS)/$$lang/LC_MESSAGES/$(DOMAIN).mo" ; \
 	done
@@ -157,5 +192,6 @@ uninstall:
 
 # Clean generated build artifacts (keeps .po files intact)
 clean:
-	rm -f $(PLUGIN_LIB) $(POT_FILE) $(DESKTOP_OUT) $(LOCALE_DIR)/LINGUAS $(LOCALE_DIR)/*/LC_MESSAGES/*.mo
+	rm -f $(PLUGIN_LIB) $(POT_FILE) $(DESKTOP_OUT) $(LOCALE_DIR)/LINGUAS $(LOCALE_DIR)/*/LC_MESSAGES/*.mo \
+	      $(UM_POT_FILE) $(UM_LOCALE_DIR)/*/LC_MESSAGES/*.mo
 	@echo "Cleaned build artifacts."

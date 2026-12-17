@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:48+0500\n"
+"POT-Creation-Date: 2026-12-17 20:15+0500\n"
 "PO-Revision-Date: 2026-12-13 12:45+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -77,11 +77,11 @@ msgstr "宽松"
 msgid "Path not found"
 msgstr "未找到路径"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1198
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1256
 msgid "File:"
 msgstr "文件："
 
-#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1199
+#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1257
 msgid "Categories:"
 msgstr "分类："
 
@@ -93,7 +93,7 @@ msgstr "已固定"
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr "暂无固定的应用（右键单击应用即可固定）"
 
-#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1321
+#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1379
 msgid "Unpin from top"
 msgstr "从顶部取消固定"
 
@@ -105,11 +105,11 @@ msgstr "向左移动"
 msgid "Move right"
 msgstr "向右移动"
 
-#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1328
+#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1386
 msgid "Move to category:"
 msgstr "移动到分类："
 
-#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1344
+#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1402
 msgid "Reset to automatic"
 msgstr "重置为自动"
 
@@ -183,8 +183,8 @@ msgid "Back to categories"
 msgstr "返回分类"
 
 #: src/start-menu-app-window.py:323 src/start-menu-app-window.py:617
-#: src/start-menu-app-window.py:1270 src/start-menu-app-window.py:1285
-#: src/start-menu-app-window.py:1654
+#: src/start-menu-app-window.py:1328 src/start-menu-app-window.py:1343
+#: src/start-menu-app-window.py:1712
 msgid "All"
 msgstr "全部"
 
@@ -220,11 +220,15 @@ msgstr "设置"
 msgid "Power"
 msgstr ""
 
-#: src/start-menu-app-window.py:1279
+#: src/start-menu-app-window.py:1085
+msgid "Change account"
+msgstr ""
+
+#: src/start-menu-app-window.py:1337
 msgid "Search results"
 msgstr "搜索结果"
 
-#: src/start-menu-app-window.py:1321
+#: src/start-menu-app-window.py:1379
 msgid "Pin to top"
 msgstr "固定到顶部"
 

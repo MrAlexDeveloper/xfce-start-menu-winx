@@ -1074,10 +1074,68 @@ class XfceStartMenu(Gtk.Window):
         )
 
     def _on_user_profile_clicked(self, button):
+        self._close_cascade_menu()
+        menu = Gtk.Menu()
+        icon_px = self.config.get_small_icon_pixel_size()
+
+        # 1. Открытие модуля управления учётными записями
+        acc_item = Gtk.MenuItem()
+        acc_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        acc_icon = make_icon_widget("avatar-default-symbolic", icon_px)
+        acc_lbl = Gtk.Label(label=_("Change account"), xalign=0)
+        acc_row.pack_start(acc_icon, False, False, 0)
+        acc_row.pack_start(acc_lbl, True, True, 0)
+        acc_item.add(acc_row)
+        acc_item.connect("activate", self._on_open_user_manager)
+        menu.append(acc_item)
+
+        menu.append(Gtk.SeparatorMenuItem())
+
+        # 2. Пункты Lock и Sign out
         user_items = [
             item for item in POWER_MENU_ITEMS if item[0] in ("lock", "logout")
         ]
-        self._show_footer_popup_menu(button, user_items)
+        for action_key, title_en, icon_name, fallback_cmd in user_items:
+            item = Gtk.MenuItem()
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            icon_w = make_icon_widget(icon_name, icon_px)
+            lbl = Gtk.Label(label=_(title_en), xalign=0)
+            row.pack_start(icon_w, False, False, 0)
+            row.pack_start(lbl, True, True, 0)
+            item.add(row)
+            item.connect(
+                "activate",
+                self._on_power_item_activated,
+                action_key,
+                fallback_cmd,
+            )
+            menu.append(item)
+
+        self._is_context_menu_open = True
+
+        def _on_menu_deactivate(m):
+            self._is_context_menu_open = False
+            GLib.idle_add(m.destroy)
+            if self.get_visible():
+                GLib.idle_add(lambda: (self.grab_seat(), False)[-1])
+
+        menu.connect("deactivate", _on_menu_deactivate)
+        menu.show_all()
+        menu.popup_at_widget(
+            button,
+            Gdk.Gravity.NORTH_WEST,
+            Gdk.Gravity.SOUTH_WEST,
+            None,
+        )
+
+    def _on_open_user_manager(self, widget):
+        self.hide_menu()
+        import sys
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        if base_dir not in sys.path:
+            sys.path.insert(0, base_dir)
+        from user_manager.user_manager import show_user_manager
+        show_user_manager()
 
     def _on_footer_power_clicked(self, button):
         power_items = [

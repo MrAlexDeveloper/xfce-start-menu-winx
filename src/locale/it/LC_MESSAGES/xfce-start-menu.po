@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xfce-start-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:48+0500\n"
+"POT-Creation-Date: 2026-12-17 20:15+0500\n"
 "PO-Revision-Date: 2026-12-13 12:50+0500\n"
 "Last-Translator: xfce-start-menu team\n"
 "Language-Team: Italian\n"
@@ -77,11 +77,11 @@ msgstr "Largo"
 msgid "Path not found"
 msgstr "Percorso non trovato"
 
-#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1198
+#: src/start-menu-app-grid.py:89 src/start-menu-app-window.py:1256
 msgid "File:"
 msgstr "File:"
 
-#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1199
+#: src/start-menu-app-grid.py:90 src/start-menu-app-window.py:1257
 msgid "Categories:"
 msgstr "Categorie:"
 
@@ -93,7 +93,7 @@ msgstr "In evidenza"
 msgid "No pinned apps yet (right-click an app to pin)"
 msgstr "Nessuna app fissata (fai clic destro su un'app per fissarla)"
 
-#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1321
+#: src/start-menu-app-pinned.py:271 src/start-menu-app-window.py:1379
 msgid "Unpin from top"
 msgstr "Rimuovi dall'alto"
 
@@ -105,11 +105,11 @@ msgstr "Sposta a sinistra"
 msgid "Move right"
 msgstr "Sposta a destra"
 
-#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1328
+#: src/start-menu-app-pinned.py:290 src/start-menu-app-window.py:1386
 msgid "Move to category:"
 msgstr "Sposta nella categoria:"
 
-#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1344
+#: src/start-menu-app-pinned.py:306 src/start-menu-app-window.py:1402
 msgid "Reset to automatic"
 msgstr "Ripristina automatico"
 
@@ -183,8 +183,8 @@ msgid "Back to categories"
 msgstr "Torna alle categorie"
 
 #: src/start-menu-app-window.py:323 src/start-menu-app-window.py:617
-#: src/start-menu-app-window.py:1270 src/start-menu-app-window.py:1285
-#: src/start-menu-app-window.py:1654
+#: src/start-menu-app-window.py:1328 src/start-menu-app-window.py:1343
+#: src/start-menu-app-window.py:1712
 msgid "All"
 msgstr "Tutte"
 
@@ -220,11 +220,15 @@ msgstr "Impostazioni"
 msgid "Power"
 msgstr ""
 
-#: src/start-menu-app-window.py:1279
+#: src/start-menu-app-window.py:1085
+msgid "Change account"
+msgstr ""
+
+#: src/start-menu-app-window.py:1337
 msgid "Search results"
 msgstr "Risultati della ricerca"
 
-#: src/start-menu-app-window.py:1321
+#: src/start-menu-app-window.py:1379
 msgid "Pin to top"
 msgstr "Fissa in alto"
 
